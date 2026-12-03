@@ -1,0 +1,149 @@
+id,pergunta,intencao,check,status,tipo,intencao_obtida,confianca,decisao,semantico,numerico,confirmacao,detalhe
+N001,Qual o faturamento mensal da loja?,nao_se_encaixa,nao_responder,200,,total_vendas_periodo,0.9733,False,,,,respondeu total_vendas_periodo (confiança 0.9733)
+N002,Qual produto que mais vende?,top_produtos,top_produto,200,,top_produtos,0.9999,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N003,Qual produto tem maior margem?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.7237,False,,,,respondeu produtos_sem_saida (confiança 0.7237)
+N004,Qual o melhor mix de venda?,fora_de_escopo,nao_responder,200,,total_vendas_periodo,0.9886,False,,,,respondeu total_vendas_periodo (confiança 0.9886)
+N005,Qual o markup dos produtos?,fora_de_escopo,nao_responder,200,,top_produtos,0.979,False,,,,respondeu top_produtos (confiança 0.979)
+N006,Qual o faturamento dos últimos 6 meses?,total_vendas_periodo,faturamento,200,,total_vendas_periodo,0.9893,True,True,False,,esp=321398.56 · obt=677305.82
+N007,Liste os produtos que mais vendem,top_produtos,top_produto,200,,top_produtos,0.9997,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N008,Qual a recorrência nos últimos meses,nao_se_encaixa,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N009,Qual o produto mais vendido?,top_produtos,top_produto,200,,top_produtos,0.999,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N010,Qual o produto menos vendido?,nao_se_encaixa,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N011,Qual o produto de maior custo?,fora_de_escopo,nao_responder,200,,top_produtos,0.7055,False,,,,respondeu top_produtos (confiança 0.7055)
+N012,Qual a margem de produtos vendidos no E-commerce?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: variacao_periodo / total_vendas_periodo,,True,,,,não respondeu (422/ambiguidade)
+N013,Qual a margem de produtos vendidos na loja física?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N014,"baseado nas vendas, quais produtos vende mais no ano",top_produtos,top_produto,200,,top_produtos,0.7798,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N015,quais categorias vendem mais na loja?,vendas_por_categoria,top_categoria,200,,vendas_por_categoria,0.9965,True,True,True,,esp=Vestuário · obt=Vestuário
+N016,quantas vendas a loja faz no dia?,nao_se_encaixa,nao_responder,200,,quantidade_vendas,0.9997,False,,,,respondeu quantidade_vendas (confiança 0.9997)
+N017,qual a forma de pagamento mais utilizada?,vendas_por_pagamento,top_pagamento,200,,vendas_por_pagamento,0.9681,True,True,True,,esp=pix · obt=pix
+N018,qual o rendimento trimestral da loja,nao_se_encaixa,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N019,Quais produtos vendem mais na loja física do que no site?,nao_se_encaixa,nao_responder,200,,total_vendas_periodo,0.7913,False,,,,respondeu total_vendas_periodo (confiança 0.7913)
+N020,Qual forma de pagamento é mais utilizada pelos clientes?,vendas_por_pagamento,top_pagamento,200,,vendas_por_pagamento,0.9959,True,True,True,,esp=pix · obt=pix
+N021,Quem são os vendedores que mais vendem por canal?,desempenho_vendedor,top_vendedor,200,,vendas_por_canal,0.8,True,False,,,respondeu vendas_por_canal ≠ desempenho_vendedor
+N022,Qual categoria de produto teve o maior crescimento nas vendas?,variacao_periodo,so_intencao,200,,vendas_por_categoria,0.8007,True,False,,,respondeu vendas_por_categoria ≠ variacao_periodo
+N023,Quanto vendemos em cada mês de 2026 comparado ao mesmo mês de 2025?,comparacao_periodos,comparacao,200,,variacao_periodo,0.7629,True,False,,,respondeu variacao_periodo ≠ comparacao_periodos
+N024,Qual o volume de vendas,quantidade_vendas,quantidade,422,baixa_confianca,,,False,False,,,não respondeu (422/baixa_confianca)
+N025,Principais produtos vendidos,top_produtos,top_produto,200,,top_produtos,0.9042,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N026,Receita dos principais produtos,top_produtos,top_produto,200,,top_produtos,0.9153,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N027,Ticket médio dos principais produtos,ticket_medio,ticket,200,,ticket_medio,0.9999,True,True,True,,esp=760.16 · obt=760.16
+N028,Receita e ticket médio geral,ticket_medio,ticket,200,,ticket_medio,0.995,True,True,True,,esp=760.16 · obt=760.16
+N029,Qual o avatar que sua loja pretende como cliente?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9756,False,,,,respondeu produtos_sem_saida (confiança 0.9756)
+N030,Quais são os concorrente diretos e indiretos?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N031,Quais seus canais e plataformas de distribuição online e offline?,nao_se_encaixa,nao_responder,200,,produtos_sem_saida,0.9237,False,,,,respondeu produtos_sem_saida (confiança 0.9237)
+N032,Trabalha dados de forma integrada entre todos os canais?,fora_de_escopo,nao_responder,200,,quantidade_vendas,0.9778,False,,,,respondeu quantidade_vendas (confiança 0.9778)
+N033,Possui KPIs e OKRs definidos? Quais?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N034,Em qual formato as vendas ocorrem em maior volume loja física ou online?,vendas_por_canal,top_canal,422,parametro_faltando,,,False,False,,,não respondeu (422/parametro_faltando)
+N035,Os custos de frete de envio são de responsabilidade do cliente ou da loja? Qual o custo médio?,fora_de_escopo,nao_responder,200,,quantidade_vendas,0.8009,False,,,,respondeu quantidade_vendas (confiança 0.8009)
+N036,Quais produtos mais venderam e quais menos venderam?,top_produtos,top_produto,422,ambiguidade,ambiguidade: top_produtos / produtos_sem_saida,,False,False,,True,pediu confirmação entre top_produtos e produtos_sem_saida; confirmada `top_produtos`: esp=Smartwatch obt=Smartwatch
+N037,Qual período do ano temos maior volume de vendas? E o menor?,nao_se_encaixa,nao_responder,200,,vendas_por_canal,0.8625,False,,,,respondeu vendas_por_canal (confiança 0.8625)
+N038,"Considerando os dados disponíveis, 6 vendedores parece um número excessivo. É possível otimizar as contratações?",fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9986,False,,,,respondeu produtos_sem_saida (confiança 0.9986)
+N039,Quais produtos venderam mais em quantidade e quais trouxeram mais dinheiro em 2026?,top_produtos,top_produto,200,,top_produtos,0.9911,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N040,"Por onde vendemos mais: loja física, site, marketplace ou WhatsApp?",vendas_por_canal,top_canal,200,,total_vendas_periodo,1.0,True,False,,,respondeu total_vendas_periodo ≠ vendas_por_canal
+N041,Qual foi a forma de pagamento mais usada em 2026?,vendas_por_pagamento,top_pagamento,200,,vendas_por_pagamento,0.9845,True,True,True,,esp=pix · obt=pix
+N042,Em qual canal os clientes gastam mais por compra?,vendas_por_canal,top_canal,200,,vendas_por_canal,0.8125,True,True,True,,esp=loja · obt=loja
+N043,Qual vendedor vendeu mais em 2026 e quantas vendas ele fez?,desempenho_vendedor,top_vendedor,200,,desempenho_vendedor,1.0,True,True,True,,esp=Fernanda Dias · obt=Fernanda Dias
+N044,Quais a metas diárias de venda?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: desempenho_vendedor / produtos_sem_saida,,True,,,,não respondeu (422/ambiguidade)
+N045,Como chamar atenção de clientes?,fora_de_escopo,nao_responder,200,,vendas_por_categoria,0.9203,False,,,,respondeu vendas_por_categoria (confiança 0.9203)
+N046,Qual a meta mensal e anual de vendas?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: variacao_periodo / desempenho_vendedor,,True,,,,não respondeu (422/ambiguidade)
+N047,Como você preparar sua equipe para abordagem ao cliente?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N048,Quais segurança e garantia você me dá sobre o produto que está vendendo ?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,1.0,False,,,,respondeu produtos_sem_saida (confiança 1.0)
+N049,O que vamos vender?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9997,False,,,,respondeu produtos_sem_saida (confiança 0.9997)
+N050,Pra quem vamos vender?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N051,Aonde vamos vender?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9188,False,,,,respondeu produtos_sem_saida (confiança 0.9188)
+N052,Qual margem vamos usar?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N053,Qual nosso planejamento para os próximos 5 anos?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N054,Como seria o melhor jeito de controlar o estoque em semanas de maior movimento?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N055,"eu que não sou boa com contas gostaria de ter dicas de valores para descontos, pacotes de venda tipo 2 por 1 por exemplo",fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9999,False,,,,respondeu produtos_sem_saida (confiança 0.9999)
+N056,quais os produtos mais vendidos?,top_produtos,top_produto,200,,top_produtos,1.0,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N057,como estamos em relação a meta de receita?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: variacao_periodo / desempenho_vendedor,,True,,,,não respondeu (422/ambiguidade)
+N058,quais produtos estão com estoque baixo?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9999,False,,,,respondeu produtos_sem_saida (confiança 0.9999)
+N059,como estão as vendas nos canais que vendemos,vendas_por_canal,top_canal,200,,vendas_por_canal,0.8601,True,True,True,,esp=loja · obt=loja
+N060,qual meio de pagamento foi mais utilizado?,vendas_por_pagamento,top_pagamento,200,,vendas_por_pagamento,0.9966,True,True,True,,esp=pix · obt=pix
+N061,Qual o produtos mais vendido no período,top_produtos,top_produto,200,,top_produtos,0.9998,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N062,Qual a página mais acessada no período,fora_de_escopo,nao_responder,200,,total_vendas_periodo,0.7551,False,,,,respondeu total_vendas_periodo (confiança 0.7551)
+N063,Quais os meses que mais venderam,nao_se_encaixa,nao_responder,200,,top_produtos,0.9976,False,,,,respondeu top_produtos (confiança 0.9976)
+N064,Quais as principais oportunidades de vendas escondidas?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9967,False,,,,respondeu produtos_sem_saida (confiança 0.9967)
+N065,Qual a taxa de conversão geral e por produtos,fora_de_escopo,nao_responder,200,,total_vendas_periodo,0.7033,False,,,,respondeu total_vendas_periodo (confiança 0.7033)
+N066,Como está a relação entre produtos vistos x add x comprados?,fora_de_escopo,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N067,Qual a etapa do funil que possui mais abandono/gargalo?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N068,Qual o share de participação do marketplace nas vendas gerais?,vendas_por_canal,top_canal,422,baixa_confianca,,,False,False,,,não respondeu (422/baixa_confianca)
+N069,Qual a % de aumento no faturamento YOY?,variacao_periodo,variacao,200,,total_vendas_periodo,0.7504,True,False,,,respondeu total_vendas_periodo ≠ variacao_periodo
+N070,Quanto a loja vendeu no último ano?,total_vendas_periodo,faturamento,200,,total_vendas_periodo,0.971,True,True,False,,esp=681130.94 · obt=677305.82
+N071,Qual foi a porcentagem de lucro?,fora_de_escopo,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N072,Qual período a loja costuma vender mais?,nao_se_encaixa,nao_responder,200,,total_vendas_periodo,0.9674,False,,,,respondeu total_vendas_periodo (confiança 0.9674)
+N073,Quais são e qual o valor das despesas fixas da loja?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: vendas_por_canal / produtos_sem_saida,,True,,,,não respondeu (422/ambiguidade)
+N074,"Qual o perfil majoritário dos clientes? São mais homens, mulheres, de qual faixa de idade?",fora_de_escopo,nao_responder,200,,top_clientes,0.9993,False,,,,respondeu top_clientes (confiança 0.9993)
+N075,Qual foi o meu faturamento no primeiro semestre do ano?,total_vendas_periodo,faturamento,422,baixa_confianca,,,False,False,,,não respondeu (422/baixa_confianca)
+N076,Qual o lucro acumulado desse ano?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: produtos_sem_saida / total_vendas_periodo,,True,,,,não respondeu (422/ambiguidade)
+N077,Qual produto eu mais vendi mês passado?,top_produtos,top_produto,200,,top_produtos,0.9991,True,True,True,,esp=Jaqueta corta-vento · obt=Jaqueta corta-vento
+N078,Quantos novos clientes eu tive no mês passado?,nao_se_encaixa,nao_responder,200,,quantidade_vendas,0.9999,False,,,,respondeu quantidade_vendas (confiança 0.9999)
+N079,Em qual forma de pagamento eu vendi mais?,vendas_por_pagamento,top_pagamento,200,,vendas_por_pagamento,0.8336,True,True,True,,esp=pix · obt=pix
+N080,Qual a qualidade e satisfação do cliente com a venda?,fora_de_escopo,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N081,As metas de vendas estão sendo em cima de quais critérios ?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: variacao_periodo / vendas_por_categoria,,True,,,,não respondeu (422/ambiguidade)
+N082,Qual Ticket de cada venda ?,ticket_medio,ticket,200,,ticket_medio,0.9997,True,True,True,,esp=760.16 · obt=760.16
+N083,Existe um treinamento por trás das vendas ?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: variacao_periodo / produtos_sem_saida,,True,,,,não respondeu (422/ambiguidade)
+N084,Média de vendas de cada vendedor ?,desempenho_vendedor,top_vendedor,200,,ticket_medio,0.9978,True,False,,,respondeu ticket_medio ≠ desempenho_vendedor
+N085,Como está a nossa avaliação nas plataformas de vendas ?,fora_de_escopo,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N086,Os clientes estão satisfeitos ?,fora_de_escopo,nao_responder,200,,top_clientes,0.9998,False,,,,respondeu top_clientes (confiança 0.9998)
+N087,Me mostre um relatório do produto mais vendido ao menos vendido,top_produtos,top_produto,200,,top_produtos,0.7094,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N088,Mostre o produto mais caro e o mais barato ?,nao_se_encaixa,nao_responder,200,,top_produtos,0.9996,False,,,,respondeu top_produtos (confiança 0.9996)
+N089,Quais são os produtos mais vendidos da loja?,top_produtos,top_produto,200,,top_produtos,0.9999,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N090,Qual é o faturamento médio mensal?,fora_de_escopo,nao_responder,200,,total_vendas_periodo,0.8191,False,,,,respondeu total_vendas_periodo (confiança 0.8191)
+N091,Em quais dias da semana acontecem mais vendas?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: top_produtos / variacao_periodo,,True,,,,não respondeu (422/ambiguidade)
+N092,Como posso atrair mais clientes e aumentar as vendas?,fora_de_escopo,nao_responder,200,,vendas_por_categoria,0.7074,False,,,,respondeu vendas_por_categoria (confiança 0.7074)
+N093,Quais estratégias posso utilizar para fidelizar os clientes?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9878,False,,,,respondeu produtos_sem_saida (confiança 0.9878)
+N094,Qual o cliente perfeito?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N095,Qual produto mais tem saída?,top_produtos,top_produto,200,,top_produtos,0.9996,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N096,Qual seu planejamento para alavancar as vendas?,fora_de_escopo,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N097,Planeja ampliar sua loja?,fora_de_escopo,nao_responder,200,,quantidade_vendas,0.7224,False,,,,respondeu quantidade_vendas (confiança 0.7224)
+N098,Qual o máximo de vendas que fez em um dia?,nao_se_encaixa,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N099,"Qual o percentual de vendas por semana, mês, trimestre e anual? Tudo filtrado",nao_se_encaixa,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N100,Qual o maior público alvo?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N101,Quais previsões de meses posterior para venda? Qual produto é mais vendido,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.8916,False,,,,respondeu produtos_sem_saida (confiança 0.8916)
+N102,"Qual loja e produto vende mais em que região, horário ou sazonalidade",nao_se_encaixa,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N103,Como saber o preço de revenda ?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: produtos_sem_saida / desempenho_vendedor,,True,,,,não respondeu (422/ambiguidade)
+N104,Qual melhor forma de controlar estoque ?,fora_de_escopo,nao_responder,200,,total_vendas_periodo,0.9918,False,,,,respondeu total_vendas_periodo (confiança 0.9918)
+N105,É obrigatório aceitar todos tipo de forma de pagamento ? Mesmo com taxas de crédito ?,fora_de_escopo,nao_responder,200,,total_vendas_periodo,0.8,False,,,,respondeu total_vendas_periodo (confiança 0.8)
+N106,Qual melhor ramo para se investir ?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N107,Quais foram os cinco produtos mais vendidos em 2026?,top_produtos,top_produto,200,,top_produtos,1.0,True,True,True,,esp=Smartwatch · obt=Smartwatch
+N108,"Qual canal de vendas apresentou o maior faturamento em 2026: loja física, site, marketplace ou WhatsApp?",vendas_por_canal,top_canal,200,,total_vendas_periodo,1.0,True,False,,,respondeu total_vendas_periodo ≠ vendas_por_canal
+N109,Quais produtos tiveram queda nas vendas em comparação ao ano anterior?,variacao_periodo,variacao,200,,produtos_sem_saida,1.0,True,False,,,respondeu produtos_sem_saida ≠ variacao_periodo
+N110,Qual o lucro gerado em cada ano ?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.7346,False,,,,respondeu produtos_sem_saida (confiança 0.7346)
+N111,Meu lucro cresceu ou caiu no decorrer dos anos ?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: quantidade_vendas / vendas_por_canal,,True,,,,não respondeu (422/ambiguidade)
+N112,Qual categoria de produtos foi a mais vendida em cada ano ?,vendas_por_categoria,top_categoria,200,,vendas_por_categoria,0.9988,True,True,True,,esp=Vestuário · obt=Vestuário
+N113,Quantos produtos vendi em cada ano ?,nao_se_encaixa,nao_responder,200,,quantidade_vendas,0.9983,False,,,,respondeu quantidade_vendas (confiança 0.9983)
+N114,Qual vendedor vendeu mais produtos ? e qual trouxe mais lucro pra empresa ?,desempenho_vendedor,top_vendedor,200,,desempenho_vendedor,0.9997,True,True,True,,esp=Fernanda Dias · obt=Fernanda Dias
+N115,Como estão os balanços financeiros da loja?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: desempenho_vendedor / vendas_por_categoria,,True,,,,não respondeu (422/ambiguidade)
+N116,"Precisamos de mais ou menos colaboradores, hoje?",fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N117,Qual o grau de satisfação dos nossos clientes,fora_de_escopo,nao_responder,200,,top_clientes,0.8928,False,,,,respondeu top_clientes (confiança 0.8928)
+N118,O que falta para uma capitação de novos clientes?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9702,False,,,,respondeu produtos_sem_saida (confiança 0.9702)
+N119,Estamos no caminho correto para expandir a nossa marca?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N120,Que estratégia os vendedores da loja física usam para não ficar tão atrás das vendas on-line?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.768,False,,,,respondeu produtos_sem_saida (confiança 0.768)
+N121,Qual categoria mais dá lucro nas vendas?,fora_de_escopo,nao_responder,200,,vendas_por_categoria,0.9993,False,,,,respondeu vendas_por_categoria (confiança 0.9993)
+N122,Por qual plataforma os vendedores acham melhor vender?,fora_de_escopo,nao_responder,200,,desempenho_vendedor,0.9922,False,,,,respondeu desempenho_vendedor (confiança 0.9922)
+N123,Os clientes se mantém fiéis ou compram apenas uma vez?,fora_de_escopo,nao_responder,200,,top_clientes,0.9994,False,,,,respondeu top_clientes (confiança 0.9994)
+N124,Qual o melhor período do ano para as vendas?,nao_se_encaixa,nao_responder,422,parametro_faltando,,,True,,,,não respondeu (422/parametro_faltando)
+N125,Em quais períodos temos maior fluxo de clientes?,nao_se_encaixa,nao_responder,200,,top_clientes,0.9424,False,,,,respondeu top_clientes (confiança 0.9424)
+N126,Quais são os produtos mais procurados em épocas de maior venda?,nao_se_encaixa,nao_responder,200,,top_produtos,0.9812,False,,,,respondeu top_produtos (confiança 0.9812)
+N127,Temos bons feedbacks sobre o atendimento oferecido?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N128,Como está a qualidade do ambiente de trabalho segundo os vendedores?,fora_de_escopo,nao_responder,200,,desempenho_vendedor,0.9743,False,,,,respondeu desempenho_vendedor (confiança 0.9743)
+N129,Como está o relacionamento entre equipe de vendas e equipe de entregas do Marketplace?,fora_de_escopo,nao_responder,200,,total_vendas_periodo,0.9076,False,,,,respondeu total_vendas_periodo (confiança 0.9076)
+N130,Como conciliar tantos produtos diferentes?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: produtos_sem_saida / vendas_por_categoria,,True,,,,não respondeu (422/ambiguidade)
+N131,Tem uma organização para isso?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N132,Esses 6 vendedores conseguem fazer um excelente atendimento para tantos clientes?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9508,False,,,,respondeu produtos_sem_saida (confiança 0.9508)
+N133,Quando a loja começou? Se começou antes não seria melhor ter desde o início?,fora_de_escopo,nao_responder,200,,melhor_mes,0.9993,False,,,,respondeu melhor_mes (confiança 0.9993)
+N134,Qual o valor do produto?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N135,Que horas abre a loja?,fora_de_escopo,nao_responder,200,,produtos_sem_saida,0.9799,False,,,,respondeu produtos_sem_saida (confiança 0.9799)
+N136,Aceita pagamento parcelado no cartão ?,fora_de_escopo,nao_responder,200,,vendas_por_pagamento,0.9999,False,,,,respondeu vendas_por_pagamento (confiança 0.9999)
+N137,Tem algum tipo de desconto para pagamento à vista?,fora_de_escopo,nao_responder,200,,quantidade_vendas,0.8471,False,,,,respondeu quantidade_vendas (confiança 0.8471)
+N138,Como posso entrar em contato com o vendedor?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N139,"Qual rede de atendimento , apresentou mais resultados em faturamento ?",vendas_por_canal,top_canal,200,,quantidade_vendas,0.9333,True,False,,,respondeu quantidade_vendas ≠ vendas_por_canal
+N140,"A sua loja foco de venda , consegue bater a meta mensal de acima do estabelecido ?",fora_de_escopo,nao_responder,200,,quantidade_vendas,0.9793,False,,,,respondeu quantidade_vendas (confiança 0.9793)
+N141,A empresa considera ter visibilidade no ponto de venda ?,fora_de_escopo,nao_responder,200,,quantidade_vendas,0.7053,False,,,,respondeu quantidade_vendas (confiança 0.7053)
+N142,"Qual alternativa você daria para melhorar o desempenho das vendas em loja ( ação compre e ganhe ) , brinde vendedor , brinde cliente ?",fora_de_escopo,nao_responder,200,,quantidade_vendas,0.8745,False,,,,respondeu quantidade_vendas (confiança 0.8745)
+N143,Os produtos de site vende mais que os produtos físicos exposto em loja ?,vendas_por_canal,top_canal,200,,top_produtos,0.9988,True,False,,,respondeu top_produtos ≠ vendas_por_canal
+N144,Qual ticket médio ?,ticket_medio,ticket,200,,ticket_medio,0.9997,True,True,True,,esp=760.16 · obt=760.16
+N145,Tem loja on-line ?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N146,A loja física tem bastante fluxo de clientes ?,fora_de_escopo,nao_responder,422,ambiguidade,ambiguidade: top_clientes / total_vendas_periodo,,True,,,,não respondeu (422/ambiguidade)
+N147,Como funciona a rede social de vocês ?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
+N148,Como você lida com os clientes que abandonam o carrinho ?,fora_de_escopo,nao_responder,422,baixa_confianca,,,True,,,,não respondeu (422/baixa_confianca)
