@@ -407,7 +407,24 @@ function Mensagem({ msg, ultima, perguntaAnterior, onPerguntar, ocupado }) {
         <AvatarMarca />
         <div className="mensagem mensagem-erro">
           <p>{msg.mensagem}</p>
-          {msg.exemplos?.length > 0 && (
+          {/* Ambiguidade (Quadro 11): o sistema não escolhe entre as duas
+              leituras; o usuário confirma uma e a mesma pergunta é respondida. */}
+          {msg.opcoes?.length > 0 ? (
+            <ul className="perguntas-clicaveis">
+              {msg.opcoes.map((o) => (
+                <li key={o.intencao}>
+                  <button
+                    type="button"
+                    onClick={() => onPerguntar(msg.pergunta, { confirmacao: { intencao: o.intencao, titulo: o.titulo } })}
+                    disabled={ocupado}
+                  >
+                    {o.titulo}
+                    <Icone nome="seta-direita" size={13} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : msg.exemplos?.length > 0 && (
             <>
               <p className="mensagem-erro-dica">Você pode tentar, por exemplo:</p>
               <PerguntasClicaveis perguntas={msg.exemplos} onPerguntar={onPerguntar} desativado={ocupado} />
@@ -553,7 +570,9 @@ export default function Chat({
   }
 
   const perguntaDe = (i) => {
-    for (let j = i - 1; j >= 0; j--) if (mensagens[j].tipo === "usuario") return mensagens[j].texto;
+    // Mensagem de confirmação de ambiguidade mostra a opção escolhida, mas a
+    // pergunta que foi ao servidor é a original.
+    for (let j = i - 1; j >= 0; j--) if (mensagens[j].tipo === "usuario") return mensagens[j].pergunta || mensagens[j].texto;
     return null;
   };
 

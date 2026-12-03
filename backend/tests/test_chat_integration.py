@@ -138,3 +138,36 @@ def test_nome_que_nao_existe_no_cadastro_nao_filtra():
     r = _perguntar("quanto vendi de patinete em 2025")
     assert r.status_code == 200
     assert "produto" not in r.json()["parametros"]
+
+
+def test_chat_ambiguidade_oferece_duas_opcoes_e_aceita_confirmacao():
+    # Quadro 11, política 5: a rede fica entre duas intenções; o sistema não
+    # escolhe, pergunta. A mesma pergunta com a intenção confirmada responde.
+    if os.environ.get("NLU_BACKEND") != "modelo":
+        pytest.skip("a política de ambiguidade usa as candidatas da rede (NLU_BACKEND=modelo)")
+    pergunta = "Quem foram os cinco maiores compradores de 2025?"
+    r = client.post("/chat", json={"pergunta": pergunta})
+    d = r.json()["detail"]
+    assert r.status_code == 422 and d["tipo"] == "ambiguidade"
+    opcoes = [o["intencao"] for o in d["opcoes"]]
+    assert "top_clientes" in opcoes
+    r2 = client.post("/chat", json={"pergunta": pergunta, "intencao_confirmada": "top_clientes"})
+    assert r2.status_code == 200
+    assert r2.json()["intencao"] == "top_clientes"
+    assert r2.json()["confianca"] == 1.0
+
+
+def test_chat_intencao_confirmada_desconhecida_e_ignorada():
+    r = client.post("/chat", json={"pergunta": "quanto faturei em março de 2024",
+                                    "intencao_confirmada": "apagar_tudo"})
+    assert r.status_code == 200
+    assert r.json()["intencao"] == "total_vendas_periodo"
+
+
+def test_chat_vendedor_inexistente_sugere_nome_parecido():
+    # Quadro 11, política 6
+    r = client.post("/chat", json={"pergunta": "Como foi o desempenho da Fernada em março de 2024?"})
+    assert r.status_code == 404
+    d = r.json()["detail"]
+    assert d["tipo"] == "sem_resultado" and d["motivo"] == "entidade_inexistente"
+    assert d["sugestoes"] == ["Fernanda Dias"]

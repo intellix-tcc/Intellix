@@ -384,6 +384,7 @@ class ModeloTreinadoNLU:
                     entidades=entidades,
                     texto_original=texto,
                     entidades_modelo=r["entidades"],
+                    candidatas=r.get("candidatas", []),
                 )
             # Os slots são resolvidos mesmo assim (é determinístico e barato):
             # a confiança baixa continua barrando a resposta, mas o contexto da
@@ -397,6 +398,9 @@ class ModeloTreinadoNLU:
                 entidades=entidades,
                 texto_original=texto,
                 entidades_modelo=r["entidades"],
+                # Só com termo do domínio: fora dele não há o que desambiguar,
+                # a recusa continua sendo de baixa confiança.
+                candidatas=r.get("candidatas", []) if _tem_termo_dominio(texto) else [],
             )
 
         # item 6: mesmo confiante, rejeita se a frase não tem termo do domínio.
@@ -420,4 +424,23 @@ class ModeloTreinadoNLU:
             entidades=entidades,
             texto_original=texto,
             entidades_modelo=r["entidades"],
+            candidatas=r.get("candidatas", []),
         )
+
+
+def confirmar_intencao(interp: Interpretacao, intencao: str) -> Interpretacao:
+    """Fixa a intenção escolhida pelo usuário numa pergunta de ambiguidade.
+
+    O usuário confirmou entre as opções oferecidas (app/fallbacks.py); a
+    intenção deixa de depender da rede e os parâmetros são resolvidos de novo,
+    pelas mesmas regras determinísticas, para a intenção confirmada. A
+    confiança passa a 1,0 porque a decisão é do usuário, não do modelo. Se
+    faltar algum parâmetro, o executor pede (422 parametro_faltando)."""
+    texto = interp.texto_original
+    entidades = _resolver_entidades(intencao, texto.lower(), interp.entidades_modelo, texto)
+    return interp.model_copy(update={
+        "intencao": intencao,
+        "confianca": 1.0,
+        "entidades": entidades,
+        "candidatas": [],
+    })

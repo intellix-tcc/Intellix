@@ -181,6 +181,16 @@ class ModeloIntellix:
         conf, idx = probs.max(0)
         conf = conf.item()
 
+        # As intenções mais prováveis, em ordem: base da política de
+        # ambiguidade (Quadro 11 do TCC; ver app/fallbacks.py). Já estavam na
+        # saída da rede; antes só a primeira era repassada.
+        k = min(3, probs.shape[0])
+        valores, indices = torch.topk(probs, k)
+        candidatas = [
+            {"intencao": self.id2intent[i], "confianca": round(v, 4)}
+            for v, i in zip(valores.tolist(), indices.tolist())
+        ]
+
         tags = [self.id2tag[i] for i in logits_t.argmax(-1)[0].tolist()]
         entidades = self._agrupar_entidades(tokens, tags)
 
@@ -189,6 +199,7 @@ class ModeloIntellix:
             "intencao": self.id2intent[idx.item()],
             "confianca": round(conf, 4),
             "entidades": entidades,
+            "candidatas": candidatas,
             "fallback": fallback,
             "motivo": "baixa confiança" if fallback else None,
         }

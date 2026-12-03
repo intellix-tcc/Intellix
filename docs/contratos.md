@@ -22,6 +22,7 @@ class Interpretacao(BaseModel):
     entidades: dict[str, Any] = {}
     texto_original: str
     entidades_modelo: dict[str, Any] = {}
+    candidatas: list[dict[str, Any]] = []
 ```
 
 | Campo | Tipo | Observação |
@@ -31,6 +32,7 @@ class Interpretacao(BaseModel):
 | `entidades` | `dict` | Só o que o template correspondente precisa (`periodo_inicio`, `periodo_fim`, `limite`, ...). |
 | `texto_original` | `str` | Pergunta como o usuário digitou, sem normalização. |
 | `entidades_modelo` | `dict` | Trechos que o modelo marcou na frase (tags BIO), crus: `{"PRODUTO": "botas de couro"}`. Não vão para o SQL; servem de pista para `app/filtros.py` achar o valor exato no catálogo. |
+| `candidatas` | `list` | As três intenções mais prováveis segundo a rede, em ordem: `[{"intencao": "...", "confianca": 0.64}, ...]`. Vazia no baseline de regras e quando o filtro de domínio recusa a frase. Usada só pela política de ambiguidade; nunca escolhe uma consulta sozinha. |
 
 ## 2. `ResultSet` — fronteira Backend → Frontend
 
@@ -151,9 +153,15 @@ Requisição — modelo `Pergunta`:
 {
   "pergunta": "e em abril?",
   "empresa_id": "opcional",
-  "contexto": { "intencao": "total_vendas_periodo", "entidades": { "periodo_inicio": "2024-03-01", "periodo_fim": "2024-03-31" } }
+  "contexto": { "intencao": "total_vendas_periodo", "entidades": { "periodo_inicio": "2024-03-01", "periodo_fim": "2024-03-31" } },
+  "intencao_confirmada": "opcional"
 }
 ```
+`intencao_confirmada` é a resposta do usuário a um `422 ambiguidade` (abaixo):
+a mesma pergunta volta com a intenção escolhida entre as duas opções. Só a
+intenção é fixada; os parâmetros continuam resolvidos pelas regras, e a
+`confianca` da resposta vem `1.0` (a decisão foi do usuário). Chave que não é
+um template é ignorada.
 `pergunta` tem de 1 a 500 caracteres. `contexto` é opcional: é o resumo da
 resposta anterior (`intencao` + `parametros`), que permite perguntas como
 "e em abril?" ou "e de calçados?" (ver [`app/contexto.py`](../backend/app/contexto.py)).
@@ -188,6 +196,45 @@ implementado em [`app/fallbacks.py`](../backend/app/fallbacks.py):
 }
 ```
 
+Pergunta ambígua entre duas intenções — `422`, tipo `ambiguidade` (política
+5 do Quadro 11). Acontece só quando a primeira intenção fica abaixo do limiar
+(0,70), a segunda tem pelo menos 0,20 e as duas juntas somam pelo menos 0,80.
+O sistema não escolhe: devolve as duas leituras e o usuário confirma uma.
+```json
+{
+  "detail": {
+    "tipo": "ambiguidade",
+    "mensagem": "Sua pergunta pode ser lida de duas formas: “Desempenho do vendedor” ou “Clientes que mais compraram”. Qual delas você quer?",
+    "opcoes": [
+      {"intencao": "desempenho_vendedor", "titulo": "Desempenho do vendedor", "confianca": 0.6396},
+      {"intencao": "top_clientes", "titulo": "Clientes que mais compraram", "confianca": 0.2633}
+    ],
+    "exemplos": ["Quanto faturei em março?", "Quais os 5 produtos mais vendidos?"]
+  }
+}
+```
+
+Nome que não existe na base — `404`, tipo `sem_resultado` com
+`motivo: "entidade_inexistente"` (política 6 do Quadro 11). Vale para o
+vendedor de `desempenho_vendedor` (sempre) e para produto, categoria e cliente
+marcados pelo modelo quando há valor parecido no catálogo (similaridade textual
+≥ 0,70). O `tipo` continua `sem_resultado`, então quem já tratava esse caso não
+quebra; `sugestoes` traz os valores próximos e `exemplos`, a pergunta reescrita
+com cada um, pronta para clicar.
+```json
+{
+  "detail": {
+    "tipo": "sem_resultado",
+    "motivo": "entidade_inexistente",
+    "entidade": "vendedor(a)",
+    "valor_informado": "Fernada",
+    "mensagem": "Não encontrei o(a) vendedor(a) “Fernada” nesta base. Você quis dizer “Fernanda Dias”?",
+    "sugestoes": ["Fernanda Dias"],
+    "exemplos": ["Como foi o desempenho da Fernanda Dias em março de 2024?"]
+  }
+}
+```
+
 Os demais erros do `/chat` seguem o mesmo formato (`detail.tipo` +
 `detail.mensagem`):
 
@@ -196,6 +243,8 @@ Os demais erros do `/chat` seguem o mesmo formato (`detail.tipo` +
 | Falta um dado obrigatório (período, vendedor, quantos no ranking) | `422` | `parametro_faltando` (com `faltando` e uma pergunta de esclarecimento em `mensagem`) |
 | Valor impossível vindo da pergunta ou do contexto | `422` | `parametro_invalido` |
 | Nenhum registro no período/filtro | `404` | `sem_resultado` |
+| Nome citado não existe na base | `404` | `sem_resultado` com `motivo: "entidade_inexistente"` e `sugestoes` |
+| Dúvida entre duas intenções | `422` | `ambiguidade` (com `opcoes`) |
 | Dataset de outra pessoa, inexistente ou malformado | `404` | `dataset_nao_encontrado` |
 | Banco fora do ar | `503` | `banco_indisponivel` |
 | Limite de requisições | `429` | `limite_requisicoes` |

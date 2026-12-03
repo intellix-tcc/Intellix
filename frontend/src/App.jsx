@@ -456,7 +456,10 @@ export default function App() {
   // `nova`: começa uma conversa em vez de continuar a aberta — é o caso das
   // perguntas disparadas pela Início, que não têm nada a ver com a última
   // conversa do chat.
-  async function perguntarTexto(pergunta, { nova = false } = {}) {
+  // `confirmacao` ({ intencao, titulo }): o usuário escolheu uma das duas
+  // leituras de uma pergunta ambígua. A pergunta original volta ao backend com
+  // a intenção fixada; na conversa aparece a escolha (o título da opção).
+  async function perguntarTexto(pergunta, { nova = false, confirmacao } = {}) {
     if (!pergunta?.trim() || carregando) return;
 
     // Pergunta disparada da Home leva o usuário junto para o chat.
@@ -466,7 +469,12 @@ export default function App() {
     const idConversa = nova ? novoId() : atualId ?? novoId();
     const primeiraPergunta = base.length === 0;
 
-    const comUsuario = [...base, { tipo: "usuario", texto: pergunta }];
+    const comUsuario = [
+      ...base,
+      confirmacao
+        ? { tipo: "usuario", texto: confirmacao.titulo, pergunta, intencaoConfirmada: confirmacao.intencao }
+        : { tipo: "usuario", texto: pergunta },
+    ];
     setMensagens(comUsuario);
     sincronizarHistorico(
       idConversa,
@@ -487,7 +495,7 @@ export default function App() {
       const contexto = anterior
         ? { intencao: anterior.dados.intencao, entidades: anterior.dados.parametros || {} }
         : undefined;
-      const dados = await perguntar(pergunta, contexto);
+      const dados = await perguntar(pergunta, contexto, confirmacao?.intencao);
       const comResultado = [...comUsuario, { tipo: "resultado", dados }];
       setMensagens(comResultado);
       sincronizarHistorico(idConversa, comResultado);
@@ -498,6 +506,8 @@ export default function App() {
           tipo: "erro",
           mensagem: err.mensagem || "Algo deu errado.",
           exemplos: err.exemplos,
+          // Pergunta ambígua: as duas leituras possíveis, para o usuário escolher.
+          ...(err.tipo === "ambiguidade" && err.opcoes?.length ? { opcoes: err.opcoes, pergunta } : {}),
         },
       ];
       setMensagens(comErro);

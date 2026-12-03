@@ -69,6 +69,11 @@ class Interpretacao(BaseModel):
     # Trechos que o modelo marcou na frase (tags BIO), crus: {"PRODUTO": "botas de couro"}.
     # Não vão para o SQL; servem de pista para app/filtros.py achar o valor no catálogo.
     entidades_modelo: dict[str, Any] = {}
+    # Intenções mais prováveis segundo o modelo, em ordem decrescente:
+    # [{"intencao": "...", "confianca": 0.64}, ...]. Vazia no baseline de regras
+    # e quando o filtro de domínio recusa a frase. Usada só pela política de
+    # ambiguidade (app/fallbacks.py): nunca escolhe sozinha uma consulta.
+    candidatas: list[dict[str, Any]] = []
 
 
 class ResultSet(BaseModel):
@@ -140,3 +145,8 @@ class Pergunta(BaseModel):
     # Contexto da pergunta anterior, para resolver frases elípticas como
     # "e em abril?". Ausente (None) = pergunta tratada isoladamente.
     contexto: Contexto | None = None
+    # Resposta do usuário a uma pergunta de ambiguidade (422 "ambiguidade"):
+    # a mesma pergunta é reenviada com a intenção que ele escolheu entre as
+    # opções oferecidas. Só a intenção é fixada; os parâmetros continuam sendo
+    # resolvidos pelas regras determinísticas. Chave desconhecida é ignorada.
+    intencao_confirmada: str | None = Field(default=None, max_length=40, pattern=r"^[a-z_]+$")
