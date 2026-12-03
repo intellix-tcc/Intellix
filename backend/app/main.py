@@ -14,12 +14,13 @@ from app.conversas import excluir as excluir_conversa
 from app.conversas import listar as listar_conversas
 from app.conversas import salvar as salvar_conversa
 from app.db import fechar_pool, get_connection
-from app.fallbacks import CONFIANCA_MINIMA, verificar_confianca
+from app.fallbacks import CONFIANCA_MINIMA, verificar_confianca, verificar_entidades
 from app.filtros import aplicar_filtros, carregar_catalogo, sem_acento
 from app.importacao.etl import importar
 from app.importacao.leitor_excel import TAMANHO_MAX_MB, ErroImportacao
 from app.limite import LimiteDeRequisicoes
 from app.models import ConversaPayload, Pergunta, ResultSet
+from app.nlu.adaptador_modelo import confirmar_intencao
 from app.nlu.regras import RuleBasedNLU, usar_referencia
 from app.periodo_dataset import data_referencia, tem_ano_explicito
 from app.planilhas import excluir as excluir_planilha
@@ -27,6 +28,7 @@ from app.planilhas import listar as listar_planilhas
 from app.refino import pede_refino, refinar
 from app.resumo import montar_resumo
 from app.sql.executor import executar_template
+from app.sql.templates import TEMPLATES
 
 # Usuário logado (ou None, com AUTH_OBRIGATORIA=false). Annotated é a forma
 # recomendada pelo FastAPI para dependências, e não esbarra na regra B008 do
@@ -146,9 +148,17 @@ def capacidades() -> dict:
 def chat(pergunta: Pergunta, usuario: UsuarioAtual) -> ResultSet:
     inicio = time.perf_counter()
     texto = pergunta.pergunta
+    # Resposta a uma pergunta de ambiguidade (Quadro 11): o usuário escolheu
+    # uma das duas intenções oferecidas. Chave que não é consulta é ignorada.
+    confirmada = pergunta.intencao_confirmada if pergunta.intencao_confirmada in TEMPLATES else None
+
+    def ler(frase: str):
+        interp = nlu.parse(frase)
+        return confirmar_intencao(interp, confirmada) if confirmada else interp
+
     # 1. O modelo (ou o baseline de regras) lê a frase: intenção, confiança e
     #    os trechos que marcou (período, produto, vendedor...).
-    interpretacao = nlu.parse(texto)
+    interpretacao = ler(texto)
     # Sem confiança e sem conversa anterior não há o que completar: pede para
     # reformular sem nem abrir conexão com o banco.
     if (
@@ -176,16 +186,21 @@ def chat(pergunta: Pergunta, usuario: UsuarioAtual) -> ResultSet:
                 # A leitura de antes do banco serviu só de triagem; sem ano na
                 # frase, o período depende de "hoje", então a frase é lida de novo.
                 if not tem_ano_explicito(texto):
-                    interpretacao = nlu.parse(texto)
+                    interpretacao = ler(texto)
                 # 2. Detalhes: o trecho que o modelo marcou ("botas de couro") vira
                 #    o valor exato do catálogo desse dataset ("Bota couro").
-                interpretacao = aplicar_filtros(interpretacao, texto, carregar_catalogo(conn, empresa))
+                catalogo = carregar_catalogo(conn, empresa)
+                interpretacao = aplicar_filtros(interpretacao, texto, catalogo)
                 # 3. Conversa: "e de calçados?", "e em 2025?", "e qual mês vendeu
                 #    mais?" completam a pergunta anterior (ver app/contexto.py).
                 interpretacao = aplicar_contexto(interpretacao, pergunta.contexto, texto, ref.year)
                 # 4. Refino: mês de maior venda, unidades, total de um recorte.
                 interpretacao = refinar(interpretacao, texto)
             verificar_confianca(interpretacao)
+            # Nome citado que não existe nesta base: informa e sugere os
+            # valores próximos do catálogo (Quadro 11), em vez de responder
+            # vazio ou sem o recorte pedido.
+            verificar_entidades(interpretacao, catalogo)
             resultado = executar_template(interpretacao, empresa, conn)
             # Auditoria (F09): registra a consulta que de fato executou. É
             # best-effort e vai na mesma transação (commit ao sair do `with`).

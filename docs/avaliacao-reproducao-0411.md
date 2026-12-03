@@ -9,7 +9,7 @@ O modelo 1.0.0 foi treinado no Google Colab em 08/09/2026 e retreinado em
 mesmo número de versão**. Os dois arquivos ficam agora versionados com nomes
 distintos:
 
-| Arquivo em `ia training/modelos/` | Treino | MD5 | Teste real: intenção · F1 entidades | Usado em |
+| Arquivo em `ia training/modelos/` | Treino | MD5 | Teste manual independente: intenção · F1 entidades | Usado em |
 |---|---|---|---|---|
 | `intellix_nlu_v1.0.0_2026-09-08.pt` | 08/09/2026 (commit `cb070bc`) | `8794d5ff…` | 93,3% · 0,838 | seção 5.5 do TCC; avaliação de 13/10 (58%) |
 | `intellix_nlu_v1.0.0_2026-10-21_retreino.pt` | 21/10/2026 (commit `22f0d17`) | `26805e17…` | 90,0% · 0,868 | avaliação de 04/11 (73%) |
@@ -54,7 +54,7 @@ migrations 001 a 004 do commit `3097356` e `database/seed.py` (3.527 vendas,
 
 | Métrica | Valor | Onde está registrada |
 |---|---|---|
-| Acurácia de intenção e F1 de entidades no teste real | 93,3% · 0,838 | metadados do modelo de 08/09 (`metricas`) |
+| Acurácia de intenção e F1 de entidades no teste manual independente | 93,3% · 0,838 | metadados do modelo de 08/09 (`metricas`) |
 | Acurácia e F1 no teste sintético; acurácia de validação | 0,996 · 0,996 · 1,000 | idem |
 | Tempo de inferência | 1,72 ms | idem |
 | Parâmetros, vocabulário, tamanho do arquivo | 283.887 · 404 · 1,09 MB | o próprio arquivo do modelo |

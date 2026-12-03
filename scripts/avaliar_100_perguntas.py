@@ -268,6 +268,10 @@ def classificar_causa(r: dict) -> tuple[str, str, bool]:
             return ("intencao_errada", "modelo", False)
         if obtido == "baixa_confianca":
             return ("baixa_confianca", "modelo/limiar", False)
+        if obtido == "ambiguidade":
+            # pediu ao usuário que escolhesse entre duas intenções (Quadro 11);
+            # o critério de status e tipo conta como erro: não respondeu sozinho.
+            return ("ambiguidade_pede_confirmacao", "modelo/limiar", False)
         if obtido == "parametro_faltando":
             return ("parametro_faltando", "regra/slot", True)
         if obtido == "sem_resultado":

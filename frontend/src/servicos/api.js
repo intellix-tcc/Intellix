@@ -86,9 +86,36 @@ function erroDeRede(causa) {
   };
 }
 
-export async function perguntar(pergunta, contexto) {
+// `intencaoConfirmada`: resposta do usuário a uma pergunta de ambiguidade
+// (422 "ambiguidade"): a mesma pergunta volta com a intenção escolhida entre
+// as duas opções que o backend ofereceu (Quadro 11 do TCC).
+export async function perguntar(pergunta, contexto, intencaoConfirmada) {
   if (MOCK) {
     await new Promise((r) => setTimeout(r, 600)); // simula a espera real
+    // Política de ambiguidade (mesmo formato do backend): duas leituras, o
+    // usuário escolhe; com a escolha, responde.
+    if (/compradores/i.test(pergunta) && !intencaoConfirmada)
+      throw {
+        tipo: "ambiguidade",
+        mensagem:
+          "Sua pergunta pode ser lida de duas formas: “Desempenho do vendedor” ou " +
+          "“Clientes que mais compraram”. Qual delas você quer?",
+        opcoes: [
+          { intencao: "desempenho_vendedor", titulo: "Desempenho do vendedor", confianca: 0.64 },
+          { intencao: "top_clientes", titulo: "Clientes que mais compraram", confianca: 0.26 },
+        ],
+        exemplos: ["Quanto faturei em março?", "Quais os 5 produtos mais vendidos?"],
+      };
+    if (intencaoConfirmada === "top_clientes")
+      return {
+        titulo: "Clientes que mais compraram",
+        colunas: ["cliente", "faturamento"],
+        linhas: [["Ana Ribeiro", 23430.83], ["Rafael Barbosa", 22933.26], ["Isabela Ferreira", 21876.4]],
+        tipo_visualizacao: "barra",
+        confianca: 1.0,
+        intencao: "top_clientes",
+        gerado_em: new Date().toISOString(),
+      };
     if (/produto|vendidos/i.test(pergunta)) return { ...FALSAS.barra, intencao: "top_produtos" };
     if (/ticket/i.test(pergunta)) return { ...FALSAS.ticket, intencao: "ticket_medio" };
     if (/canal/i.test(pergunta)) return { ...FALSAS.canal, intencao: "vendas_por_canal" };
@@ -108,6 +135,7 @@ export async function perguntar(pergunta, contexto) {
   // Continuidade da conversa: manda o contexto da resposta anterior (intenção
   // + parâmetros) para o backend resolver frases elípticas como "e em abril?".
   if (contexto?.intencao) corpo.contexto = contexto;
+  if (intencaoConfirmada) corpo.intencao_confirmada = intencaoConfirmada;
   return chamar("/chat", { metodo: "POST", corpo });
 }
 

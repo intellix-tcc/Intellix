@@ -25,6 +25,7 @@ pytestmark = pytest.mark.skipif(
 
 def _base_semeada(dsn) -> bool:
     import psycopg
+
     from scripts.gabarito_numerico import EMPRESA
     with psycopg.connect(dsn, prepare_threshold=None) as conn, conn.cursor() as cur:
         cur.execute("select count(*) from fato_item_venda where empresa_id=%s", (EMPRESA,))

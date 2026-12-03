@@ -208,6 +208,11 @@ class R:
         self.tecnico = self.semantico = self.numerico = False
         self.obt_int = "-"
         self.detalhe = ""
+        # Política de ambiguidade (Quadro 11): None = não houve pergunta de
+        # ambiguidade; True/False = a intenção certa estava entre as duas
+        # opções e, confirmada, o valor conferiu. Métrica SEPARADA: não entra
+        # no acerto combinado (que mede o sistema respondendo sozinho).
+        self.confirmacao = None
     REFUSAL = {"recusa", "param_faltando", "sem_resultado"}
 
 
@@ -218,8 +223,13 @@ def _git(*a):
         return "-"
 
 
+def _caminho_modelo() -> Path:
+    # o mesmo que o backend carrega: NLU_MODELO, ou o padrão (v1.2.0)
+    return Path(os.environ.get("NLU_MODELO") or RAIZ / "backend" / "app" / "nlu" / "intellix_nlu_v1.2.0.pt")
+
+
 def _sha_modelo():
-    p = RAIZ / "backend" / "app" / "nlu" / "intellix_nlu_v1.2.0.pt"
+    p = _caminho_modelo()
     h = hashlib.sha256()
     with open(p, "rb") as f:
         for b in iter(lambda: f.read(1 << 16), b""):
@@ -234,6 +244,10 @@ def carregar(arq: Path = ARQ):
 def avaliar_app(perguntas):
     import warnings
     warnings.filterwarnings("ignore")
+    # A bateria sai toda do mesmo "cliente" em poucos segundos; com as
+    # confirmações da política de ambiguidade passa de 30 perguntas e o
+    # limitador (30/min) responderia 429. O limite não é o que se mede aqui.
+    os.environ.setdefault("LIMITE_REQUISICOES", "0")
     from fastapi.testclient import TestClient
     from app.main import app
     c = TestClient(app)
@@ -273,6 +287,25 @@ def avaliar_app(perguntas):
                     r.detalhe = f"erro ao extrair valor: {type(e).__name__}"
                 r.numerico = confere_valor(q["check"], esp, obt)
                 r.detalhe = f"esp={esp} obt={obt}" if not r.detalhe else r.detalhe
+            elif st == 422 and tipo == "ambiguidade":
+                opcoes = [o.get("intencao") for o in d["detail"].get("opcoes", [])]
+                r.obt_int = "ambiguidade: " + " / ".join(opcoes)
+                r.confirmacao = False
+                r.detalhe = f"pediu confirmação entre {' e '.join(opcoes)}"
+                if q["intencao"] in opcoes:
+                    # o usuário escolhe a opção certa: a mesma pergunta volta
+                    # com intencao_confirmada e o valor é conferido no oráculo
+                    d2 = c.post("/chat", json={"pergunta": q["pergunta"],
+                                               "intencao_confirmada": q["intencao"]}).json()
+                    esp = esperado(q["check"], q["params"], orac)
+                    try:
+                        obt = obtido(q["check"], d2)
+                    except Exception:  # noqa: BLE001
+                        obt = None
+                    r.confirmacao = confere_valor(q["check"], esp, obt)
+                    r.detalhe += f"; confirmada `{q['intencao']}`: esp={esp} obt={obt}"
+                else:
+                    r.detalhe += " (a certa não estava entre as opções)"
             else:
                 r.detalhe = f"intenção {r.obt_int} ≠ {q['intencao']}"
         out.append(r)
@@ -334,7 +367,7 @@ def relatorio_md(res, modo, alvo):
         "",
         f"- **Data:** {agora}  ·  **modo:** `{modo}`  ·  **alvo:** {alvo}",
         f"- **Congelamento:** commit `{_git('rev-parse', '--short', 'HEAD')}` · "
-        f"modelo `intellix_nlu_v1.2.0.pt` SHA-256 `{_sha_modelo()[:16]}…` · limiar {LIMIAR}",
+        f"modelo `{_caminho_modelo().name}` SHA-256 `{_sha_modelo()[:16]}…` · limiar {LIMIAR}",
         f"- **Perguntas:** {n} ({len(respondiveis)} respondíveis + {len(recusas)} de recusa)",
         "",
         "## Resumo",
@@ -350,6 +383,26 @@ def relatorio_md(res, modo, alvo):
         "> O intervalo de Wilson é largo de propósito: a amostra é pequena. Ele",
         "> expressa a incerteza honesta sobre a generalização, não um ponto único.",
         "",
+    ]
+    ambiguas = [r for r in res if r.confirmacao is not None]
+    if ambiguas:
+        resolvidas = sum(bool(r.confirmacao) for r in ambiguas)
+        k2 = k + resolvidas
+        lo2, hi2 = wilson(k2, n)
+        L += [
+            "### Política de ambiguidade (Quadro 11)",
+            "",
+            f"- Perguntas em que o sistema ofereceu duas interpretações: **{len(ambiguas)}**; "
+            f"em **{resolvidas}** a intenção certa estava entre as opções e, confirmada, "
+            "o valor conferiu com o gabarito.",
+            f"- Acerto **com uma confirmação do usuário**: **{k2}/{n} ({100*k2/n:.1f}%)** · "
+            f"IC95% Wilson [{100*lo2:.1f}% – {100*hi2:.1f}%].",
+            "- Métrica separada de propósito: o acerto combinado acima mede o sistema",
+            "  respondendo sozinho; esta mede o sistema com a confirmação prevista na",
+            "  política (o usuário escolhe uma das duas leituras, nada é adivinhado).",
+            "",
+        ]
+    L += [
         "## Por pergunta",
         "",
         "| ID | Intenção esperada | Téc | Sem | Num | Obtido / detalhe |",

@@ -191,7 +191,7 @@ evidências.
 `vendas_por_pagamento` (4 erros), `comparacao_periodos` e `variacao_periodo` confundidas
 entre si e com `total_vendas_periodo`, e `vendas_por_categoria`/`vendas_por_canal`
 confundidas com `top_produtos` ("Quais categorias mais venderam"). O modelo obteve 93,3%
-de acurácia no conjunto de teste real (120 frases); nas 100 perguntas, 74,4%. A diferença
+de acurácia no conjunto de teste manual independente (120 frases); nas 100 perguntas, 74,4%. A diferença
 indica que as perguntas de validação usam formulações pouco representadas no treino
 (por exemplo "pix", "método de pagamento", "versus", "ranking").
 
@@ -228,8 +228,8 @@ de chegar ao banco.
 
 | Indicador | Meta | Resultado | Situação |
 |---|---|---|---|
-| Acurácia de intenção (conjunto de teste real) | ≥ 85% | 93,3% | atingida |
-| F1 de entidades (conjunto de teste real) | ≥ 0,80 | 0,838 | atingida |
+| Acurácia de intenção (teste manual independente) | ≥ 85% | 93,3% | atingida |
+| F1 de entidades (teste manual independente) | ≥ 0,80 | 0,838 | atingida |
 | Taxa de acerto funcional ponta a ponta | ≥ 80% | **58,0%** (100 perguntas) | **não atingida** |
 | Tempo médio de resposta | < 3 s | com pool: local 52 ms; **produção 0,96 s** (100/100 abaixo de 3 s) | atingida |
 | Memória em produção | ≤ 512 MB (Render) | 222 MB (local); sem reinício por memória no Render | atingida |

@@ -157,6 +157,39 @@ def _perguntas_proibidas() -> set[str]:
     return proibidas
 
 
+def _chave_estrita(texto: str) -> str:
+    """Forma de comparação rígida: minúsculas, sem acento e sem pontuação.
+    "Qual o ticket médio de janeiro?" e "qual o ticket medio de janeiro" viram
+    a mesma chave, e uma frase que difere só nisso conta como a mesma frase."""
+    s = unicodedata.normalize("NFKD", texto.lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return " ".join(re.findall(r"\w+", s))
+
+
+def _frases_de_avaliacao() -> dict[str, str]:
+    """Chave estrita -> origem, de TODA frase usada para avaliar o modelo: o
+    conjunto de teste manual independente (teste_manual.jsonl, 120 frases) e
+    as 100 perguntas de validação. Nenhuma delas pode estar no treino, nem com
+    diferença só de acento, maiúscula ou pontuação (parecer da banca: eliminar
+    as frases coincidentes entre o treino e o teste manual)."""
+    chaves: dict[str, str] = {}
+    teste = Path(__file__).resolve().parent / "teste_manual.jsonl"
+    if teste.exists():
+        for linha in teste.read_text(encoding="utf-8").splitlines():
+            if linha.strip():
+                chaves[_chave_estrita(json.loads(linha)["texto"])] = "teste_manual"
+    else:
+        print("  (aviso: teste_manual.jsonl nao encontrado; filtro do teste desligado)")
+    md = Path(__file__).resolve().parent.parent / "docs" / "perguntas_validacao.md"
+    if md.exists():
+        for linha in md.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^\d+\.\s+(.*)$", linha)
+            if m:
+                chaves.setdefault(_chave_estrita(re.sub(r"\*\(.*?\)\*", "", m.group(1))), "validacao")
+    chaves.pop("", None)
+    return chaves
+
+
 def gerar_tudo() -> list[dict]:
     exemplos = []
     for intencao, lista_moldes in MOLDES.items():
@@ -183,6 +216,21 @@ def gerar_tudo() -> list[dict]:
         exemplos = [ex for ex in exemplos if " ".join(ex["tokens"]) not in proibidas]
         removidos = antes - len(exemplos)
         print(f"  filtro de vazamento: {removidos} exemplo(s) iguais a perguntas de validacao removido(s)")
+
+    # ---- FILTRO DE VAZAMENTO ESTRITO (teste manual + validação) ----
+    # O filtro acima comparava só com as 100 perguntas e por tokens exatos. O
+    # conjunto de teste manual independente também é avaliação: frases curtas
+    # como "quais produtos tão parados" saíam iguais dos moldes e ficavam no
+    # treino (no modelo 1.2.0, 6 idênticas e 9 contando as que diferem só no
+    # acento). Aqui sai toda frase cuja chave estrita coincide com uma frase de
+    # avaliação; o relatório lista as removidas, para documentar a eliminação.
+    avaliacao = _frases_de_avaliacao()
+    removidas = sorted({(avaliacao[_chave_estrita(ex["texto"])], ex["texto"])
+                        for ex in exemplos if _chave_estrita(ex["texto"]) in avaliacao})
+    exemplos = [ex for ex in exemplos if _chave_estrita(ex["texto"]) not in avaliacao]
+    print(f"  filtro estrito: {len(removidas)} frase(s) distinta(s) coincidentes com avaliacao removida(s)")
+    for origem, texto in removidas:
+        print(f"    - [{origem}] {texto}")
 
     # ---- BALANCEAMENTO ----
     # Moldes com dois buracos ({periodo} e {periodo2}) geram muito mais

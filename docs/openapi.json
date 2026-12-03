@@ -647,6 +647,19 @@
                 "type": "null"
               }
             ]
+          },
+          "intencao_confirmada": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "pattern": "^[a-z_]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intencao Confirmada"
           }
         },
         "type": "object",

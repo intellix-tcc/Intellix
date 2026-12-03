@@ -35,9 +35,11 @@ export DATABASE_URL='postgresql://postgres:<senha>@localhost:5432/intellix'
 | **Isolamento** com empresas fictícias (F05/F09) | `python scripts/demo_isolamento.py --saida docs/evidencias` | **6/6** passos |
 | **Reconciliação** de carga (F06) | `python scripts/reconciliacao_carga.py --saida docs/evidencias` | reconciliação completa (vendas 3, itens 5, faturamento 290, ticket 96,67) |
 | **Manifesto** de reprodução (F07) | `python scripts/manifesto_reproducao.py --saida docs/evidencias` | hashes dos pesos + fingerprint `58d126cf…` do dataset |
-| **Generalização** — perguntas inéditas (F01) | `NLU_BACKEND=modelo EMPRESA_ID=00000000-0000-0000-0000-000000000001 python scripts/avaliar_ineditas.py --modo app --saida docs/evidencias` | **13/30** (IC95% 27–61%) |
+| **Generalização** — perguntas inéditas (F01) | `NLU_BACKEND=modelo EMPRESA_ID=00000000-0000-0000-0000-000000000001 python scripts/avaliar_ineditas.py --modo app --saida docs/evidencias` | **13/30** (IC95% 27–61%) no commit `4338282`; **18/30** com o código atual (camada de sinônimos), **21/30** após uma confirmação de ambiguidade |
 | **Ablação** v1.2.0, corpus externo (F03) | `EMPRESA_ID=00000000-0000-0000-0000-000000000001 python "ia training/ablacao_nlu_externa.py" --saida docs/evidencias` | cabeça BIO **+0** de valor |
-| **100 perguntas** (regressão) | iniciar a API (abaixo) e `python scripts/avaliar_100_perguntas.py --modo api --url http://127.0.0.1:8000` | **88/100** com v1.2.0 |
+| **100 perguntas** (regressão) | iniciar a API (abaixo) e `python scripts/avaliar_100_perguntas.py --modo api --url http://127.0.0.1:8000` | **88/100** com v1.2.0 na versão publicada em 09/11; **90/100** com o código atual (rodar com `LIMITE_REQUISICOES=0` na API, senão o limitador de 30/min responde 429) |
+| **Fallbacks do Quadro 11** (ambiguidade e entidade inexistente) | `cd backend && pytest tests/test_fallbacks.py tests/test_chat_integration.py` | todos aprovados; ver `docs/evidencias/fallbacks_quadro11_2026-12-03.md` |
+| **Sobreposição treino × teste manual** | `cd "ia training" && python gerar_dataset.py` e `python "ia training/avaliar_teste_real.py" --modelos backend/app/nlu/intellix_nlu_v1.2.0.pt --dataset "ia training/dados/dataset.jsonl"` | gerador lista as 29 formas removidas; **0** frases do teste no dataset novo; ver `docs/evidencias/eliminacao_sobreposicao_2026-12-03.md` |
 
 Para os ensaios que precisam da API no ar (100 perguntas; carga em config normal):
 

@@ -22,8 +22,9 @@ pytestmark = pytest.mark.skipif(
 
 
 def test_reconciliacao_valor_e_grao():
-    from scripts.reconciliacao_carga import _esperado, _xlsx_bytes, _carregado
     from app.importacao.etl import importar
+
+    from scripts.reconciliacao_carga import _carregado, _esperado, _xlsx_bytes
 
     dsn = os.environ["DATABASE_URL"]
     esp = _esperado()
