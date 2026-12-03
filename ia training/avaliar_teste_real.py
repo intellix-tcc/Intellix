@@ -1,4 +1,7 @@
-"""Avalia modelos de NLU no conjunto de teste real (frases escritas à mão).
+"""Avalia modelos de NLU no conjunto de teste manual independente (frases
+escritas à mão, fora do treino). Antes chamado de "teste real"; o nome mudou
+para não ser confundido com dados comerciais reais. O nome do arquivo foi
+mantido porque o TCC (Apêndice C) o cita.
 
 Mede, para cada .pt informado, as métricas do Quadro 12 do TCC:
   - acurácia de intenção e precisão/revocação/F1 por intenção (scikit-learn);
@@ -89,14 +92,35 @@ def num(x: float) -> str:
     return f"{x:.3f}".replace(".", ",")
 
 
-def relatorio(caminho_teste: Path, resultados: list[tuple[str, dict, dict]]) -> str:
+def coincidencias(exemplos: list[dict], caminho_dataset: Path) -> tuple[int, int]:
+    """Quantas frases do teste aparecem no dataset de treino: (idênticas por
+    tokens, iguais ignorando acento/maiúscula/pontuação). Mesma chave estrita
+    do filtro de gerar_dataset.py."""
+    import re
+    import unicodedata
+
+    def estrita(t: str) -> str:
+        t = unicodedata.normalize("NFKD", t.lower())
+        return " ".join(re.findall(r"\w+", "".join(c for c in t if not unicodedata.combining(c))))
+
+    treino = carregar(caminho_dataset)
+    por_tokens = {" ".join(d["tokens"]) for d in treino}
+    por_chave = {estrita(d["texto"]) for d in treino}
+    exatas = sum(" ".join(ex["tokens"]) in por_tokens for ex in exemplos)
+    estritas = sum(estrita(ex["texto"]) in por_chave for ex in exemplos)
+    return exatas, estritas
+
+
+def relatorio(caminho_teste: Path, resultados: list[tuple[str, dict, dict]],
+              sobreposicao: str | None = None) -> str:
     agora = dt.datetime.now().strftime("%d/%m/%Y %H:%M")
     linhas = [
-        "# Avaliação dos modelos no conjunto de teste real",
+        "# Avaliação dos modelos no conjunto de teste manual independente",
         "",
         f"- **Data:** {agora}",
         f"- **Conjunto:** `{caminho_teste.as_posix()}` ({resultados[0][1]['n']} frases escritas à mão, "
         "10 por intenção). Confira se alguma também aparece no treino: o gerador tem semente fixa.",
+        *([f"- **Sobreposição com o treino:** {sobreposicao}"] if sobreposicao else []),
         "- **Procedimento:** o mesmo do notebook de treino (tokens e tags do arquivo entram direto no "
         "modelo); intenção com scikit-learn, entidades por entidade completa com seqeval.",
         "- **Script:** `ia training/avaliar_teste_real.py`",
@@ -137,6 +161,8 @@ def main() -> None:
     ap.add_argument("--teste", default=str(RAIZ / "ia training" / "teste_manual.jsonl"))
     ap.add_argument("--modelos", nargs="+", required=True)
     ap.add_argument("--saida", default=str(RAIZ / "docs" / "evidencias"))
+    ap.add_argument("--dataset", default=None,
+                    help="dataset de treino para contar frases do teste que também estão nele")
     args = ap.parse_args()
 
     caminho_teste = Path(args.teste)
@@ -152,8 +178,17 @@ def main() -> None:
         resultados.append((modelo.versao, m, c))
         print(f"{modelo.versao}: acurácia {pct(m['acuracia_intencao'])} · F1 entidades {num(m['f1_entidades_micro'])}")
 
-    destino = Path(args.saida) / f"avaliacao_teste_real_{dt.datetime.now():%Y-%m-%d_%H%M}.md"
-    destino.write_text(relatorio(caminho_teste.relative_to(RAIZ) if caminho_teste.is_absolute() and RAIZ in caminho_teste.parents else caminho_teste, resultados), encoding="utf-8")
+    sobreposicao = None
+    if args.dataset:
+        exatas, estritas = coincidencias(exemplos, Path(args.dataset))
+        sobreposicao = (f"{exatas} frase(s) idêntica(s) por tokens e {estritas} igual(is) ignorando "
+                        f"acento, maiúscula e pontuação, em `{Path(args.dataset).name}`")
+        print(f"sobreposição com o treino: {sobreposicao}")
+
+    # Relatórios até 06/11/2026 saíam como avaliacao_teste_real_*; o nome mudou
+    # com o termo ("teste manual independente"), os antigos ficam como estão.
+    destino = Path(args.saida) / f"avaliacao_teste_manual_{dt.datetime.now():%Y-%m-%d_%H%M}.md"
+    destino.write_text(relatorio(caminho_teste.relative_to(RAIZ) if caminho_teste.is_absolute() and RAIZ in caminho_teste.parents else caminho_teste, resultados, sobreposicao), encoding="utf-8")
     print(f"Relatório: {destino}")
 
 
