@@ -69,7 +69,7 @@ Um molde vira ~45 frases diferentes. 200 moldes viram 4.800 exemplos. **O trabal
 
 ---
 
-## O conjunto de teste real (a parte que não dá pra pular)
+## O conjunto de teste manual independente (a parte que não dá pra pular)
 
 Este é o coração científico do TCC.
 
@@ -132,7 +132,7 @@ Rodando o gerador pela primeira vez, o validador pegou três problemas reais:
 
 | Sintoma | Causa provável | Conserto |
 |---|---|---|
-| Acurácia < 85% no teste real, mas alta no sintético | Falta variedade nos moldes | Mais moldes, mais informais |
+| Acurácia < 85% no teste manual independente, mas alta no sintético | Falta variedade nos moldes | Mais moldes, mais informais |
 | Duas intenções se confundem na matriz | Os moldes delas são parecidos demais | Moldes que marquem a diferença |
 | F1 de uma entidade baixo | Poucos exemplos dela | Mais valores em `VALORES` |
 | Muita palavra virando `<UNK>` no teste | Vocabulário pobre | Mais valores e moldes |

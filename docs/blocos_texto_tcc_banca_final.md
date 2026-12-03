@@ -7,7 +7,7 @@ marcados **`[CONFERIR]`** dependem de conferência de vocês no próprio documen
 (números de figura, preços/datas de planos, usos de IA). Register formal, ABNT.
 
 > Base factual destes textos (de `docs/evidencias/`): modelo v1.0.0 de 08/09 —
-> 93,3% de acurácia de intenção e F1 0,838 (teste real); v1.2.0 — acurácia de
+> 93,3% de acurácia de intenção e F1 0,838 (teste manual independente); v1.2.0 — acurácia de
 > validação 0,9986, F1 de entidades 0,831; agente ponta a ponta — 58/100
 > (13/10), 83/100 (05/11, v1.2.0), 88/100 (06/11, após correções), confirmado na
 > versão publicada de 09/11; generalização em conjunto inédito — ~43% (13/30);

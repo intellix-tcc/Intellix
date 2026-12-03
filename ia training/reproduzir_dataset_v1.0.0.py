@@ -10,7 +10,7 @@ Prova de que é o mesmo conjunto: refazendo a divisão do notebook de treino
 2 no treino), o vocabulário sai IDÊNTICO ao gravado no modelo 1.0.0.
 
 Gera o relatório com as estatísticas do TCC (seção 5.2, Tabelas 2 e 3) e a
-taxa de palavras do teste real fora do vocabulário.
+taxa de palavras do teste manual independente fora do vocabulário.
 
 Uso (na raiz do repositório, com o histórico do git disponível):
     python "ia training/reproduzir_dataset_v1.0.0.py" \
@@ -138,7 +138,7 @@ def main() -> None:
         "",
         f"Razão entre a entidade mais frequente e a segunda: {b[ordem[0]] / b[ordem[1]]:.1f} vezes.",
         "",
-        "## Teste real: palavras fora do vocabulário",
+        "## Teste manual independente: palavras fora do vocabulário",
         "",
         f"{len(fora)} de {len(palavras)} palavras distintas do `teste_manual.jsonl` ({100 * len(fora) / len(palavras):.1f}%)",
         "não estão no vocabulário do modelo 1.0.0:",
@@ -148,7 +148,7 @@ def main() -> None:
         f"Dessas, {len(fora_em_entidade)} fazem parte de algum valor de entidade anotado no teste"
         + (f": {', '.join(fora_em_entidade)}." if fora_em_entidade else "."),
         "",
-        "## Teste real: valores de entidade já vistos no treino",
+        "## Teste manual independente: valores de entidade já vistos no treino",
         "",
         "Valores distintos de cada entidade anotados no `teste_manual.jsonl` e quantos deles também aparecem,",
         "com a mesma grafia, como valor da mesma entidade no conjunto de treino:",

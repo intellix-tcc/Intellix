@@ -4,7 +4,7 @@ moldes.py — VERSÃO 2 (turbinada com linguagem informal)
 
 O que mudou da v1 para a v2:
   - MUITO mais moldes informais ("tá vendendo", "o povo paga", "encalhado")
-  - Reforço pesado nas 4 intenções que zeraram no teste real:
+  - Reforço pesado nas 4 intenções que zeraram no teste manual independente:
     desempenho_vendedor, produtos_sem_saida, vendas_por_canal, vendas_por_pagamento
   - Mais valores nas entidades fracas (cliente, vendedor, canal, pagamento)
 
