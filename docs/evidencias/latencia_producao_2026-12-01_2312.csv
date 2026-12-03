@@ -1,0 +1,137 @@
+fase,n,pergunta,estado,ms
+fria,1,Quanto faturei em março?,200,92901.8
+normal,1,Quanto faturei em março?,200,479.5
+normal,2,Quanto faturei em março de 2024?,200,493.5
+normal,3,Qual foi o faturamento de 2024?,200,363.8
+normal,4,Quanto vendi no mês passado?,200,967.8
+normal,5,Qual o faturamento total desse ano?,200,1356.7
+normal,6,Quanto a loja faturou em janeiro de 2024?,200,364.8
+normal,7,"Faturamento de dezembro de 2023, por favor.",200,286.9
+normal,8,Quais os 5 produtos mais vendidos?,200,454.8
+normal,9,Quais os 10 produtos mais vendidos em março de 2024?,200,493.5
+normal,10,Top 3 produtos do ano?,200,472.2
+normal,11,Quais produtos mais venderam em 2024?,200,764.0
+normal,12,Me mostra os produtos mais vendidos.,200,1356.7
+normal,13,Quais os produtos mais vendidos no último mês?,200,467.1
+normal,14,Top produtos de fevereiro de 2024?,200,377.6
+normal,15,Qual o ticket médio em março?,200,557.7
+normal,16,Qual o ticket médio de 2024?,200,371.8
+normal,17,Qual foi o ticket médio esse ano?,200,854.0
+normal,18,Qual o valor médio das vendas em março de 2024?,200,684.0
+normal,19,Qual o ticket médio do mês passado?,200,347.5
+normal,20,Ticket médio de janeiro de 2024?,200,1654.7
+normal,21,Qual o ticket médio geral?,200,645.7
+normal,22,Quantas vendas eu fiz em março?,200,575.8
+normal,23,Quantas vendas tiveram em 2024?,200,347.3
+normal,24,Quantas vendas foram feitas em março de 2024?,200,477.3
+normal,25,Qual a quantidade de vendas do último mês?,422 baixa_confianca,357.4
+normal,26,Quantas vendas a loja fez esse ano?,200,554.6
+normal,27,Número de vendas em janeiro de 2024?,200,549.0
+normal,28,Quantas vendas eu tive no primeiro trimestre?,200,450.3
+normal,29,Quais os clientes que mais compraram?,200,576.7
+normal,30,Quem são os 5 clientes que mais compraram em 2024?,200,348.4
+normal,31,Top 10 clientes do ano?,200,557.9
+normal,32,Quais clientes mais gastaram em março de 2024?,200,363.1
+normal,33,Meus melhores clientes desse ano?,200,557.5
+normal,34,Quem comprou mais em janeiro de 2024?,200,344.0
+normal,35,Ranking de clientes por faturamento?,200,647.7
+normal,36,Como foi o desempenho da Fernanda em março?,200,1243.6
+normal,37,Quanto o vendedor João vendeu em 2024?,404 sem_resultado,713.9
+normal,38,Desempenho de vendas da Maria em janeiro de 2024?,404 sem_resultado,434.0
+normal,39,Como está o vendedor Carlos esse ano?,200,852.7
+normal,40,Quanto a vendedora Ana faturou em março de 2024?,404 sem_resultado,333.5
+normal,41,Performance do time de vendas em fevereiro?,200,502.6
+normal,42,Quem vendeu mais entre os vendedores?,200,439.5
+normal,43,Quais produtos não venderam em março?,200,531.4
+normal,44,Quais produtos ficaram parados esse ano?,200,435.7
+normal,45,Produtos sem venda em 2024?,200,349.0
+normal,46,O que não saiu do estoque no último mês?,200,928.8
+normal,47,Quais itens não tiveram saída em janeiro de 2024?,200,349.7
+normal,48,Produtos parados no ano?,200,441.1
+normal,49,Quais produtos estão encalhados?,200,441.2
+normal,50,Compare o faturamento de março com abril de 2024.,200,333.8
+normal,51,Como foi o faturamento de 2023 comparado com 2024?,200,333.8
+normal,52,Compare as vendas do primeiro trimestre com o segundo.,200,542.6
+normal,53,Faturamento de janeiro versus fevereiro de 2024?,200,327.8
+normal,54,Compare esse mês com o mês passado.,422 baixa_confianca,251.8
+normal,55,Como as vendas de 2024 se comparam com 2023?,200,329.9
+normal,56,Compare o desempenho de março e junho.,200,824.3
+normal,57,Qual foi a variação do faturamento em relação ao mês anterior?,200,635.8
+normal,58,Quanto cresceu o faturamento de março para abril de 2024?,200,342.8
+normal,59,Qual a variação percentual das vendas esse ano?,200,523.8
+normal,60,As vendas cresceram ou caíram em relação ao ano passado?,200,440.7
+normal,61,Qual o crescimento do faturamento em março de 2024?,200,338.0
+normal,62,Quanto caiu o faturamento comparado ao mês anterior?,200,940.1
+normal,63,Qual a variação de vendas entre os trimestres?,200,423.9
+normal,64,Quanto vendi por canal em março de 2024?,200,324.9
+normal,65,Qual canal vendeu mais esse ano?,200,626.1
+normal,66,Vendas por canal de venda em 2024?,200,337.7
+normal,67,Como estão as vendas online comparadas às vendas físicas?,422 baixa_confianca,257.5
+normal,68,Qual o faturamento por canal no último mês?,200,515.9
+normal,69,Quais canais mais venderam em janeiro de 2024?,200,322.1
+normal,70,Desempenho de vendas por canal esse trimestre?,200,1135.9
+normal,71,Quais categorias mais venderam em 2024?,200,325.1
+normal,72,Faturamento por categoria de produto em março?,200,523.2
+normal,73,Qual categoria vendeu mais esse ano?,200,949.3
+normal,74,Vendas por categoria no último mês?,200,620.6
+normal,75,Quais categorias tiveram queda de vendas?,200,520.5
+normal,76,Desempenho das categorias em janeiro de 2024?,200,338.4
+normal,77,Qual categoria de produto é mais lucrativa?,200,512.7
+normal,78,Quais formas de pagamento mais usadas em março?,200,420.2
+normal,79,Vendas por forma de pagamento em 2024?,200,723.6
+normal,80,Quanto foi pago no cartão em março de 2024?,200,328.2
+normal,81,Qual forma de pagamento é mais usada pelos clientes?,200,618.2
+normal,82,Faturamento por método de pagamento esse ano?,200,930.8
+normal,83,Quantas vendas no pix em janeiro de 2024?,200,313.9
+normal,84,Como estão distribuídas as formas de pagamento das vendas?,200,408.2
+normal,85,Qual a capital da França?,422 baixa_confianca,246.5
+normal,86,Que dia é hoje?,422 baixa_confianca,262.2
+normal,87,Como está o tempo hoje?,422 baixa_confianca,303.0
+normal,88,Me conta uma piada.,422 baixa_confianca,279.9
+normal,89,Qual o sentido da vida?,422 baixa_confianca,264.0
+normal,90,Quem descobriu o Brasil?,422 baixa_confianca,263.6
+normal,91,Como foi o desempenho do vendedor?,422 parametro_faltando,403.4
+normal,92,Compare os períodos.,422 parametro_faltando,1001.5
+normal,93,Qual a variação?,422 parametro_faltando,302.0
+normal,94,Quanto vendi?,200,518.2
+normal,95,Mostra os dados de vendas.,422 baixa_confianca,259.0
+normal,96,Quanto faturei em janeiro de 2020?,404 sem_resultado,714.3
+normal,97,Quais produtos mais venderam em 2019?,404 sem_resultado,300.0
+normal,98,Qual o ticket médio de 2018?,404 sem_resultado,403.4
+normal,99,"Como foi o desempenho do vendedor ""Roberto"" em 2015?",404 sem_resultado,313.3
+normal,100,Quantas vendas tivemos em 2030?,404 sem_resultado,324.6
+rajada,1,Quanto faturei em março?,200,430.1
+rajada,2,Quanto faturei em março de 2024?,200,382.3
+rajada,3,Qual foi o faturamento de 2024?,200,2091.8
+rajada,4,Quanto vendi no mês passado?,200,395.5
+rajada,5,Qual o faturamento total desse ano?,200,615.4
+rajada,6,Quanto a loja faturou em janeiro de 2024?,200,301.6
+rajada,7,"Faturamento de dezembro de 2023, por favor.",200,302.7
+rajada,8,Quais os 5 produtos mais vendidos?,200,674.6
+rajada,9,Quais os 10 produtos mais vendidos em março de 2024?,200,308.2
+rajada,10,Top 3 produtos do ano?,200,512.7
+rajada,11,Quais produtos mais venderam em 2024?,200,411.1
+rajada,12,Me mostra os produtos mais vendidos.,200,388.0
+rajada,13,Quais os produtos mais vendidos no último mês?,200,480.1
+rajada,14,Top produtos de fevereiro de 2024?,200,319.4
+rajada,15,Qual o ticket médio em março?,200,387.4
+rajada,16,Qual o ticket médio de 2024?,200,295.1
+rajada,17,Qual foi o ticket médio esse ano?,200,506.4
+rajada,18,Qual o valor médio das vendas em março de 2024?,200,701.0
+rajada,19,Qual o ticket médio do mês passado?,200,505.3
+rajada,20,Ticket médio de janeiro de 2024?,200,290.8
+rajada,21,Qual o ticket médio geral?,200,392.9
+rajada,22,Quantas vendas eu fiz em março?,200,426.2
+rajada,23,Quantas vendas tiveram em 2024?,200,1704.8
+rajada,24,Quantas vendas foram feitas em março de 2024?,200,287.9
+rajada,25,Qual a quantidade de vendas do último mês?,422 baixa_confianca,716.1
+rajada,26,Quantas vendas a loja fez esse ano?,200,290.8
+rajada,27,Número de vendas em janeiro de 2024?,200,295.5
+rajada,28,Quantas vendas eu tive no primeiro trimestre?,200,487.2
+rajada,29,Quais os clientes que mais compraram?,200,410.0
+rajada,30,Quem são os 5 clientes que mais compraram em 2024?,200,306.4
+rajada,31,Top 10 clientes do ano?,200,497.6
+rajada,32,Quais clientes mais gastaram em março de 2024?,200,709.3
+rajada,33,Meus melhores clientes desse ano?,200,589.1
+rajada,34,Quem comprou mais em janeiro de 2024?,200,289.1
+rajada,35,Ranking de clientes por faturamento?,200,391.3
