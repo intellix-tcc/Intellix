@@ -52,7 +52,7 @@ def importar():
     yield _importar
     with _conectar() as conn:
         for emp in criadas:
-            for tabela in ("fato_item_venda", "staging_venda", "importacao",
+            for tabela in ("fato_recebimento", "fato_item_venda", "staging_venda", "importacao",
                            "dim_produto", "dim_cliente", "dim_vendedor", "log_consulta"):
                 conn.execute(f"delete from {tabela} where empresa_id = %s", (emp,))
             conn.execute("delete from empresa where id = %s", (emp,))

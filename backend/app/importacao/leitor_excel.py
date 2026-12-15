@@ -37,10 +37,18 @@ COLUNAS_CONHECIDAS = [
     "desconto",
     "valor_total",
     "venda_id",
+    "tipo_lancamento",
 ]
 
 COLUNAS_OBRIGATORIAS = ["data_venda", "produto", "quantidade"]
 COLUNAS_VALOR = ["valor_unitario", "valor_total"]  # pelo menos uma
+# Caderno de fiado (data, cliente, valor, tipo): sem produto/quantidade, mas
+# com cliente, a planilha também é aceita (ver importacao/fiado.py).
+COLUNAS_OBRIGATORIAS_FIADO = ["data_venda", "cliente"]
+
+# O cabeçalho é procurado nas primeiras linhas: planilha de gestor costuma ter
+# título ("Registro de vendas — Outubro"), data de geração e totais antes dele.
+LINHAS_PROCURA_CABECALHO = 30
 
 # Sinônimos aceitos (mesmo conjunto do frontend + "venda_id").
 SINONIMOS = {
@@ -56,6 +64,9 @@ SINONIMOS = {
     "desconto": ["descontos", "abatimento"],
     "valor_total": ["total", "valor", "valor da venda", "faturamento"],
     "venda_id": ["id venda", "id da venda", "pedido", "nota", "cupom", "numero da venda"],
+    # venda | pagamento (fiado). Opcional; ver importacao/fiado.py.
+    "tipo_lancamento": ["tipo", "tipo de lancamento", "lancamento", "operacao", "movimento",
+                        "tipo de operacao", "tipo do lancamento"],
 }
 
 # .xlsx é um ZIP -> começa com "PK\x03\x04".
@@ -99,6 +110,45 @@ def mapear_coluna(cabecalho: Any) -> str | None:
         if any(normalizar(a) == alvo for a in apelidos):
             return coluna
     return None
+
+
+def _faltando(encontradas: list[str]) -> list[str]:
+    """Colunas obrigatórias que faltam ([] = cabeçalho aceito)."""
+    tem_valor = any(c in encontradas for c in COLUNAS_VALOR)
+    if all(c in encontradas for c in COLUNAS_OBRIGATORIAS_FIADO) and tem_valor:
+        return []  # caderno de fiado: produto e quantidade são opcionais
+    faltando = [c for c in COLUNAS_OBRIGATORIAS if c not in encontradas]
+    if not tem_valor:
+        faltando.append("valor_total")
+    return faltando
+
+
+def _escolher_cabecalho(linhas_brutas: list[tuple[int, tuple]]) -> int:
+    """Índice (em linhas_brutas) da linha de cabeçalho.
+
+    A primeira linha, entre as primeiras LINHAS_PROCURA_CABECALHO, que tem
+    todas as colunas obrigatórias. Sem nenhuma assim, a que mais reconhece
+    colunas (para a mensagem de erro dizer o que falta nela); empate fica com a
+    primeira, que era o comportamento antigo."""
+    melhor, melhor_qtd = 0, -1
+    for i, (_, linha) in enumerate(linhas_brutas[:LINHAS_PROCURA_CABECALHO]):
+        encontradas = [m for m in (mapear_coluna(c) for c in linha) if m]
+        if len(encontradas) >= 2 and not _faltando(encontradas):
+            return i
+        if len(encontradas) > melhor_qtd:
+            melhor, melhor_qtd = i, len(encontradas)
+    return melhor
+
+
+def _linha_de_total(linha: tuple) -> bool:
+    """"TOTAL GERAL", "Total", "Subtotal" na primeira célula preenchida: é a
+    linha de soma que o gestor põe no fim, não uma venda."""
+    for c in linha:
+        if c is None or str(c).strip() == "":
+            continue
+        t = normalizar(c)
+        return t in ("total", "totais", "subtotal", "soma") or t.startswith(("total_", "subtotal_"))
+    return False
 
 
 def _assinatura_valida(conteudo: bytes) -> bool:
@@ -181,18 +231,23 @@ def ler_planilha(conteudo: bytes, nome_arquivo: str = "") -> dict:
         raise ErroImportacao(
             f'A aba "{aba}" está vazia. Salve a planilha com os dados e tente de novo.'
         )
-    if len(linhas_brutas) == 1:
+    # Cabeçalho pode não estar na 1ª linha (título, totais acima dele): as
+    # linhas antes dele são descartadas, e as de "TOTAL" depois, ignoradas.
+    i_cab = _escolher_cabecalho(linhas_brutas)
+    linha_cabecalho = linhas_brutas[i_cab][0]
+    cabecalho = list(linhas_brutas[i_cab][1])
+    corpo = linhas_brutas[i_cab + 1:]
+    linhas_total = sum(1 for _, linha in corpo if _linha_de_total(linha))
+    corpo = [(n, linha) for n, linha in corpo if not _linha_de_total(linha)]
+
+    if not corpo:
         raise ErroImportacao(
             f'A aba "{aba}" só tem o cabeçalho, sem nenhuma linha de venda.'
         )
 
-    cabecalho = list(linhas_brutas[0][1])
     mapa = [mapear_coluna(c) for c in cabecalho]
     encontradas = [c for c in mapa if c]
-
-    faltando = [c for c in COLUNAS_OBRIGATORIAS if c not in encontradas]
-    if not any(c in encontradas for c in COLUNAS_VALOR):
-        faltando.append("valor_total")
+    faltando = _faltando(encontradas)
 
     extras = [str(c) for c, m in zip(cabecalho, mapa) if c and not m]
 
@@ -205,7 +260,7 @@ def ler_planilha(conteudo: bytes, nome_arquivo: str = "") -> dict:
 
     linhas: list[dict] = []
     # _linha = número da linha no Excel (a mesma que a pessoa vê na planilha).
-    for n, linha in linhas_brutas[1:]:
+    for n, linha in corpo:
         registro: dict[str, Any] = {"_linha": n}
         for idx, coluna in enumerate(mapa):
             if coluna and idx < len(linha):
@@ -220,4 +275,8 @@ def ler_planilha(conteudo: bytes, nome_arquivo: str = "") -> dict:
         "extras": extras,
         "linhas": linhas,
         "total_linhas": len(linhas),
+        # nº da linha do cabeçalho no Excel (1 = primeira) e linhas de total
+        # ignoradas, para o relatório explicar o que não foi lido
+        "linha_cabecalho": linha_cabecalho,
+        "linhas_total_ignoradas": linhas_total,
     }

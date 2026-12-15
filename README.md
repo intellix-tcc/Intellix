@@ -41,6 +41,10 @@ Trabalho de Conclusão de Curso em Ciência da Computação, UNIP, 2026.
   [modelo para baixar](docs/templates/template_importacao_intellix.xlsx)),
   com relatório das linhas aceitas e rejeitadas e o motivo de cada rejeição.
   Sem importar nada, o sistema responde sobre uma base de demonstração.
+- **Fiado** — vendas a prazo e pagamentos de fiado vindos da planilha viram
+  uma caderneta: quem está devendo, quanto, há quanto tempo, e o extrato de
+  cada cliente. Pagamento de fiado não conta como faturamento
+  ([como funciona](docs/fiado.md)).
 - **Minhas planilhas** e **histórico de conversas** guardados na conta, para
   reencontrar em outro aparelho.
 - **O que posso perguntar** — os 14 tipos de pergunta, com exemplos, e o que

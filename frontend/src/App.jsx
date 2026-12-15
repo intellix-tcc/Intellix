@@ -59,6 +59,7 @@ const carregar = {
   home: comRecarga(() => import("./paginas/Home")),
   chat: comRecarga(() => import("./paginas/Chat")),
   importar: comRecarga(() => import("./paginas/Importar")),
+  fiado: comRecarga(() => import("./paginas/Fiado")),
   capacidades: comRecarga(() => import("./paginas/Capacidades")),
   sobre: comRecarga(() => import("./paginas/Sobre")),
   perfil: comRecarga(() => import("./paginas/Perfil")),
@@ -69,6 +70,7 @@ const carregar = {
 const Home = lazy(carregar.home);
 const Chat = lazy(carregar.chat);
 const Importar = lazy(carregar.importar);
+const Fiado = lazy(carregar.fiado);
 const Capacidades = lazy(carregar.capacidades);
 const Sobre = lazy(carregar.sobre);
 const Perfil = lazy(carregar.perfil);
@@ -98,11 +100,12 @@ import {
 import "./estilos/App.css";
 import "./estilos/visual.css";
 
-const ROTAS = ["home", "chat", "importar", "capacidades", "sobre", "perfil", ...ROTAS_PUBLICAS];
+const ROTAS = ["home", "chat", "importar", "fiado", "capacidades", "sobre", "perfil", ...ROTAS_PUBLICAS];
 const TITULOS = {
   home: "Início",
   chat: "Perguntar",
   importar: "Importar dados",
+  fiado: "Fiado",
   capacidades: "O que posso perguntar",
   sobre: "Sobre",
   perfil: "Meu perfil",
@@ -720,7 +723,13 @@ export default function App() {
             />
           )}
           {rota === "sobre" && <Sobre onIrParaImportar={() => irPara("importar")} />}
-          {rota === "importar" && <Importar onIrParaChat={() => irPara("chat")} />}
+          {rota === "importar" && <Importar onIrParaChat={() => irPara("chat")} onIrParaFiado={() => irPara("fiado")} />}
+          {rota === "fiado" && (
+            <Fiado
+              onPerguntar={(p) => perguntarTexto(p, { nova: true })}
+              onIrParaImportar={() => irPara("importar")}
+            />
+          )}
           {rota === "capacidades" && (
             <Capacidades
               onPerguntar={(p) => perguntarTexto(p, { nova: true })}

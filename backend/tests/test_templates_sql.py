@@ -24,9 +24,13 @@ INTENCOES_ESPERADAS = {
 # Refinamentos sobre a intenção do modelo (app/refino.py), sem classe própria.
 REFINAMENTOS = {"unidades_vendidas", "melhor_mes"}
 
+# Fiado (migration 009): também escolhidas pelo refino. Leem dívidas e
+# pagamentos, não o faturamento: só o recorte por cliente faz sentido.
+FIADO = {"contas_a_receber", "recebimentos_periodo"}
+
 
 def test_todas_as_12_intencoes_tem_template():
-    assert TEMPLATES.keys() == INTENCOES_ESPERADAS | REFINAMENTOS
+    assert TEMPLATES.keys() == INTENCOES_ESPERADAS | REFINAMENTOS | FIADO
 
 
 def test_toda_consulta_sobre_vendas_aceita_os_filtros():
@@ -35,6 +39,9 @@ def test_toda_consulta_sobre_vendas_aceita_os_filtros():
     # recorte da venda (vendedor, cliente, canal, pagamento) na checagem de
     # "teve venda?"; produto não se aplica (é o próprio item listado).
     for nome, template in TEMPLATES.items():
+        if nome in FIADO:
+            assert "%(cliente)s::text is null" in template["sql"], nome
+            continue
         if nome == "produtos_sem_saida":
             assert "%(categoria)s" in template["sql"]
             for filtro in ("vendedor", "cliente", "canal", "forma_pagamento"):

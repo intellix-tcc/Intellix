@@ -283,6 +283,57 @@ TEMPLATES: dict[str, dict] = {
         # composição do todo: rosca, com cor fixa por fatia no frontend
         "visual": "pizza",
     },
+    # ---- fiado (migration 009; app/fiado.py) --------------------------------
+    # Refinamentos sem retreino, como unidades_vendidas e melhor_mes: o modelo
+    # não tem essas classes; app/refino.py escolhe estas consultas quando a
+    # frase fala de fiado/dívida. Não usam a âncora dos filtros (FILTROS_SQL):
+    # aqui só o cliente faz sentido como recorte, e vai escrito à mão.
+    "contas_a_receber": {
+        "sql": """
+            with compras as (
+                select f.cliente_id, sum(f.valor_total) as comprado
+                from fato_item_venda f
+                where f.a_prazo and f.empresa_id = %(empresa_id)s
+                group by f.cliente_id
+            ), pagos as (
+                select r.cliente_id, sum(r.valor) as pago
+                from fato_recebimento r
+                where r.empresa_id = %(empresa_id)s
+                group by r.cliente_id
+            )
+            select coalesce(c.nome, 'Cliente não identificado') as cliente,
+                   co.comprado as comprado_a_prazo,
+                   coalesce(p.pago, 0) as pago,
+                   co.comprado - coalesce(p.pago, 0) as saldo_devedor
+            from compras co
+            left join pagos p on p.cliente_id is not distinct from co.cliente_id
+            left join dim_cliente c on c.id = co.cliente_id
+            where co.comprado - coalesce(p.pago, 0) > 0.005
+              and (%(cliente)s::text is null or c.nome = %(cliente)s)
+            order by saldo_devedor desc, cliente
+        """,
+        # posição de hoje: não depende de período
+        "obrigatorios": [],
+        "titulo": "Fiado a receber (quem está devendo)",
+        "visual": "barra",
+    },
+    "recebimentos_periodo": {
+        "sql": """
+            select to_char(d.data, 'YYYY-MM') as periodo,
+                   sum(r.valor) as recebido_fiado
+            from fato_recebimento r
+            join dim_data d on d.id = r.data_id
+            left join dim_cliente c on c.id = r.cliente_id
+            where r.empresa_id = %(empresa_id)s
+              and d.data between %(periodo_inicio)s and %(periodo_fim)s
+              and (%(cliente)s::text is null or c.nome = %(cliente)s)
+            group by 1
+            order by 1
+        """,
+        "obrigatorios": ["periodo_inicio", "periodo_fim"],
+        "titulo": "Pagamentos de fiado recebidos",
+        "visual": "numero",
+    },
 }
 
 

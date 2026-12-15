@@ -16,7 +16,7 @@
 // que o endpoint devolve.
 
 export const CAPACIDADES_ESTATICAS = {
-  total_intencoes: 14,
+  total_intencoes: 16,
   intencoes: [
     { chave: "total_vendas_periodo", titulo: "Faturamento no período", exemplos: ["Quanto faturei em março de 2024?", "Qual o faturamento de 2024?"] },
     { chave: "top_produtos", titulo: "Produtos mais vendidos", exemplos: ["Quais os 5 produtos mais vendidos?", "Top 3 produtos de março de 2024?"] },
@@ -32,6 +32,8 @@ export const CAPACIDADES_ESTATICAS = {
     { chave: "vendas_por_pagamento", titulo: "Vendas por forma de pagamento", exemplos: ["Vendas por forma de pagamento em 2024?", "Quanto foi pago no pix em março de 2024?"] },
     { chave: "unidades_vendidas", titulo: "Unidades vendidas", exemplos: ["Quantas botas de couro vendemos em 2025?", "Quantos itens vendi em março de 2024?"] },
     { chave: "melhor_mes", titulo: "Mês com mais vendas", exemplos: ["Qual foi o melhor mês de 2025?", "Em que mês mais vendemos smartwatch em 2025?"] },
+    { chave: "contas_a_receber", titulo: "Fiado a receber (quem está devendo)", exemplos: ["Quem está me devendo?", "Quanto a Maria ainda deve de fiado?"] },
+    { chave: "recebimentos_periodo", titulo: "Pagamentos de fiado recebidos", exemplos: ["Quanto recebi de fiado em outubro?", "Quanto os clientes pagaram de fiado em 2026?"] },
   ],
   limitacoes: [
     "Só respondo sobre os dados de vendas carregados (base demo ou planilha importada).",
@@ -72,6 +74,12 @@ const TEMAS = [
     tema: "Canais e pagamento",
     icone: "cartao",
     chaves: ["vendas_por_canal", "vendas_por_pagamento"],
+  },
+  {
+    id: "fiado",
+    tema: "Fiado e contas a receber",
+    icone: "calendario",
+    chaves: ["contas_a_receber", "recebimentos_periodo"],
   },
 ];
 

@@ -24,6 +24,7 @@ from typing import Any
 import psycopg
 
 from app.db import declarar_empresa
+from app.importacao import fiado
 from app.importacao.leitor_excel import ler_planilha
 
 
@@ -94,6 +95,10 @@ def _texto(valor: Any) -> str:
     return "" if valor is None else str(valor).strip()
 
 
+# Nome usado quando a venda a prazo não diz o que foi vendido ("Fiado: R$ 50").
+PRODUTO_SEM_DESCRICAO = "Venda sem descrição"
+
+
 def importar(
     conteudo: bytes, nome_arquivo: str, conn: psycopg.Connection, dono_id: str | None = None
 ) -> dict:
@@ -135,8 +140,15 @@ def importar(
 
         # ---- valida/transforma cada linha em memória ----
         validas: list[dict] = []
+        recebimentos: list[dict] = []
         staging_rows: list[tuple] = []
         motivos: dict[str, int] = {}
+        # avisos: linha aceita, mas com algo que o gestor deveria saber
+        avisos: dict[str, int] = {}
+        # como as linhas foram classificadas (ver importacao/fiado.py)
+        regras_fiado: dict[str, int] = {}
+        # Sem coluna de quantidade (caderno de fiado), cada linha com produto é 1 item.
+        tem_coluna_qtd = "quantidade" in leitura["colunas_encontradas"]
 
         # Calendário do banco (dim_data). Carregado ANTES de validar as linhas
         # para que uma data fora dele seja rejeitada com motivo, gravado em
@@ -149,13 +161,59 @@ def importar(
         for reg in linhas:
             n = reg["_linha"]
             d = _parse_data(reg.get("data_venda"))
-            produto = _texto(reg.get("produto"))
+            # "0", "-" e afins em colunas de texto = célula vazia (fiado.texto_util)
+            produto = fiado.texto_util(reg.get("produto"))
+            cliente = fiado.texto_util(reg.get("cliente"))
+            forma = fiado.texto_util(reg.get("forma_pagamento"))
             qtd = _parse_int(reg.get("quantidade"))
             v_unit = _parse_numero(reg.get("valor_unitario"))
             desconto = _parse_numero(reg.get("desconto")) or 0.0
             v_total = _parse_numero(reg.get("valor_total"))
 
+            tipo, regra = fiado.classificar(
+                tipo=reg.get("tipo_lancamento"), produto=produto, quantidade=qtd,
+                forma_pagamento=forma,
+                tem_valor=bool(v_total) or bool(v_unit),
+            )
+            a_prazo = tipo == fiado.VENDA and fiado.eh_a_prazo(forma)
+            if regra == "venda a prazo sem produto":
+                produto, qtd = PRODUTO_SEM_DESCRICAO, 1
+            if tipo == fiado.VENDA and produto and qtd is None and not tem_coluna_qtd:
+                qtd = 1
+
             erro = None
+            if tipo == fiado.RECEBIMENTO:
+                # Pagamento: o valor recebido é o total (ou o unitário, se só ele veio)
+                valor = v_total if v_total else v_unit
+                if d is None:
+                    erro = "data inválida ou ausente"
+                elif valor is None or valor <= 0:
+                    erro = "pagamento sem valor"
+                elif not cliente:
+                    erro = "pagamento sem cliente identificado"
+                elif cal_ini is None or not (cal_ini <= d <= cal_fim):
+                    erro = (
+                        f"data fora do período aceito ({cal_ini.year} a {cal_fim.year})"
+                        if cal_ini else "calendário do banco vazio"
+                    )
+                staging_rows.append((
+                    importacao_id, empresa_id, n,
+                    _texto(reg.get("data_venda")), produto, _texto(reg.get("categoria")),
+                    cliente, _texto(reg.get("vendedor")), _texto(reg.get("canal")), forma,
+                    _texto(reg.get("quantidade")), _texto(reg.get("valor_unitario")),
+                    _texto(reg.get("desconto")), _texto(reg.get("valor_total")),
+                    erro, tipo,
+                ))
+                if erro:
+                    motivos[erro] = motivos.get(erro, 0) + 1
+                    continue
+                regras_fiado[regra] = regras_fiado.get(regra, 0) + 1
+                recebimentos.append({
+                    "linha": n, "data": d, "cliente": cliente,
+                    "forma_pagamento": forma or None, "valor": round(valor, 2),
+                })
+                continue
+
             if d is None:
                 erro = "data inválida ou ausente"
             elif not produto:
@@ -191,26 +249,33 @@ def importar(
                 _texto(reg.get("canal")), _texto(reg.get("forma_pagamento")),
                 _texto(reg.get("quantidade")), _texto(reg.get("valor_unitario")),
                 _texto(reg.get("desconto")), _texto(reg.get("valor_total")),
-                erro,
+                erro, tipo,
             ))
 
             if erro:
                 motivos[erro] = motivos.get(erro, 0) + 1
                 continue
 
+            if regra != "padrão":
+                regras_fiado[regra] = regras_fiado.get(regra, 0) + 1
+            if a_prazo and not cliente:
+                aviso = "venda a prazo sem cliente (não entra no saldo de ninguém)"
+                avisos[aviso] = avisos.get(aviso, 0) + 1
+
             validas.append({
                 "venda_id": venda_id,
                 "data": d,
                 "produto": produto,
-                "categoria": _texto(reg.get("categoria")) or None,
-                "cliente": _texto(reg.get("cliente")) or None,
-                "vendedor": _texto(reg.get("vendedor")) or None,
-                "canal": _texto(reg.get("canal")) or None,
-                "forma_pagamento": _texto(reg.get("forma_pagamento")) or None,
+                "categoria": fiado.texto_util(reg.get("categoria")) or None,
+                "cliente": cliente or None,
+                "vendedor": fiado.texto_util(reg.get("vendedor")) or None,
+                "canal": fiado.texto_util(reg.get("canal")) or None,
+                "forma_pagamento": forma or None,
                 "quantidade": qtd,
                 "valor_unitario": v_unit,
                 "desconto": desconto,
                 "valor_total": v_total,
+                "a_prazo": a_prazo,
             })
 
         # ---- staging: grava tudo como texto (auditoria) ----
@@ -219,8 +284,8 @@ def importar(
                 "insert into staging_venda "
                 "(importacao_id, empresa_id, linha_origem, data_venda, produto, categoria, "
                 " cliente, vendedor, canal, forma_pagamento, quantidade, valor_unitario, "
-                " desconto, valor_total, erros) "
-                "values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+                " desconto, valor_total, erros, tipo_lancamento) "
+                "values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
                 staging_rows,
             )
 
@@ -229,6 +294,7 @@ def importar(
         for r in validas:
             produtos.setdefault(r["produto"], r["categoria"])
         clientes = {r["cliente"] for r in validas if r["cliente"]}
+        clientes |= {r["cliente"] for r in recebimentos}
         vendedores = {r["vendedor"] for r in validas if r["vendedor"]}
 
         if produtos:
@@ -274,6 +340,7 @@ def importar(
                 itens[chave] = dict(r)
                 continue
             atual["quantidade"] += r["quantidade"]
+            atual["a_prazo"] = atual["a_prazo"] or r["a_prazo"]
             atual["desconto"] = round(atual["desconto"] + r["desconto"], 2)
             atual["valor_total"] = round(atual["valor_total"] + r["valor_total"], 2)
             atual["valor_unitario"] = round(
@@ -290,7 +357,7 @@ def importar(
                 vend_id.get(_norm_key(r["vendedor"])) if r["vendedor"] else None,
                 r["canal"], r["forma_pagamento"], r["quantidade"],
                 r["valor_unitario"], r["desconto"], r["valor_total"],
-                importacao_id,
+                importacao_id, r["a_prazo"],
             ))
 
         if fato_rows:
@@ -298,15 +365,30 @@ def importar(
                 "insert into fato_item_venda "
                 "(empresa_id, venda_id, data_id, produto_id, cliente_id, vendedor_id, "
                 " canal, forma_pagamento, quantidade, valor_unitario, desconto, valor_total, "
-                " origem_importacao) "
-                "values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) "
+                " origem_importacao, a_prazo) "
+                "values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) "
                 "on conflict (empresa_id, venda_id, produto_id) do nothing",
                 fato_rows,
             )
 
+        # ---- recebimentos (pagamentos de fiado): NÃO são faturamento ----
+        if recebimentos:
+            cur.executemany(
+                "insert into fato_recebimento "
+                "(empresa_id, data_id, cliente_id, forma_pagamento, valor, "
+                " origem_importacao, linha_origem) "
+                "values (%s,%s,%s,%s,%s,%s,%s) "
+                "on conflict (empresa_id, origem_importacao, linha_origem) do nothing",
+                [
+                    (empresa_id, data_id[r["data"]], cli_id.get(_norm_key(r["cliente"])),
+                     r["forma_pagamento"], r["valor"], importacao_id, r["linha"])
+                    for r in recebimentos
+                ],
+            )
+
         # linhas da planilha aproveitadas (as agrupadas contam: os valores delas
         # estão no item somado)
-        linhas_validas = len(validas)
+        linhas_validas = len(validas) + len(recebimentos)
         linhas_rejeitadas = leitura["total_linhas"] - linhas_validas
 
         cur.execute(
@@ -336,4 +418,18 @@ def importar(
         "motivos_rejeicao": motivos,
         # linhas que repetiam produto na mesma venda e foram somadas
         "linhas_agrupadas": linhas_agrupadas,
+        # ---- fiado (ver importacao/fiado.py) ----
+        # vendas: linhas de venda aceitas; recebimentos: pagamentos de fiado
+        # aceitos (não entram no faturamento)
+        "vendas": len(validas),
+        "faturamento": round(sum(r["valor_total"] for r in validas), 2),
+        "vendas_a_prazo": sum(1 for r in validas if r["a_prazo"]),
+        "valor_a_prazo": round(sum(r["valor_total"] for r in validas if r["a_prazo"]), 2),
+        "recebimentos": len(recebimentos),
+        "valor_recebimentos": round(sum(r["valor"] for r in recebimentos), 2),
+        # por que linhas viraram pagamento ("linha sem produto": 33)
+        "regras_fiado": regras_fiado,
+        "avisos": avisos,
+        "linha_cabecalho": leitura.get("linha_cabecalho", 1),
+        "linhas_total_ignoradas": leitura.get("linhas_total_ignoradas", 0),
     }

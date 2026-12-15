@@ -8,7 +8,16 @@
 const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
 /** "valor_total" -> "Valor total" (tira o snake_case; alguns nomes têm acento). */
-const NOMES_COLUNA = { periodo: "Mês", unidades: "Unidades vendidas", ticket_medio: "Ticket médio" };
+const NOMES_COLUNA = {
+  periodo: "Mês",
+  unidades: "Unidades vendidas",
+  ticket_medio: "Ticket médio",
+  // fiado (contas_a_receber, recebimentos_periodo)
+  comprado_a_prazo: "Levou fiado",
+  pago: "Já pagou",
+  saldo_devedor: "Saldo devedor",
+  recebido_fiado: "Recebido de fiado",
+};
 
 export function humanizarColuna(nome) {
   if (NOMES_COLUNA[nome]) return NOMES_COLUNA[nome];

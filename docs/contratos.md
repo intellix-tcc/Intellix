@@ -282,9 +282,26 @@ Resposta — `200 OK`:
   "colunas_encontradas": ["data_venda", "produto", "quantidade", "valor_total"],
   "colunas_ignoradas": ["observacao"],
   "motivos_rejeicao": { "data inválida ou ausente": 9 },
-  "linhas_agrupadas": 0
+  "linhas_agrupadas": 0,
+  "vendas": 1195,
+  "faturamento": 182340.5,
+  "vendas_a_prazo": 40,
+  "valor_a_prazo": 6210.0,
+  "recebimentos": 36,
+  "valor_recebimentos": 5010.0,
+  "regras_fiado": { "linha sem produto": 36 },
+  "avisos": { "venda a prazo sem cliente (não entra no saldo de ninguém)": 1 },
+  "linha_cabecalho": 4,
+  "linhas_total_ignoradas": 1
 }
 ```
+Campos de fiado (migration 009, ver [`fiado.md`](fiado.md)): `vendas` e
+`faturamento` contam só as linhas de venda; `recebimentos` são pagamentos de
+fiado (não entram no faturamento); `regras_fiado` diz por qual regra as linhas
+viraram pagamento; `avisos` lista linhas aceitas com algo a conferir;
+`linha_cabecalho` é a linha do Excel onde o cabeçalho foi achado (título e
+totais acima dele são ignorados), e `linhas_total_ignoradas`, as linhas de
+"TOTAL" depois dele.
 `motivos_rejeicao` explica, por motivo, quantas linhas ficaram de fora;
 `linhas_agrupadas` conta as linhas que repetiam o mesmo produto na mesma venda
 e foram somadas. Limite de 10 MB por arquivo.
@@ -300,7 +317,8 @@ Planilha inválida (colunas obrigatórias faltando, arquivo ilegível) — `422`
 Banco fora do ar — `503` com `tipo: "banco_indisponivel"` (mesmo padrão do `/chat`).
 
 Colunas obrigatórias: `data_venda`, `produto`, `quantidade` e pelo menos uma de
-`valor_unitario`/`valor_total`. Sinônimos aceitos (ex.: `qtd`, `preço`, `total`)
+`valor_unitario`/`valor_total` — ou, num caderno de fiado, `data_venda`,
+`cliente` e um valor. Coluna opcional `tipo` (`venda` | `pagamento`). Sinônimos aceitos (ex.: `qtd`, `preço`, `total`)
 em [`leitor_excel.py`](../backend/app/importacao/leitor_excel.py) — a mesma
 lista do frontend ([`importacao.js`](../frontend/src/servicos/importacao.js)).
 
@@ -367,6 +385,55 @@ formato do frontend, gravadas como JSONB) e `criadoEm` (opcional). Resposta:
 
 Conversa de outra pessoa, inexistente ou id malformado: o mesmo `404`
 `conversa_nao_encontrada`, sem sobrescrever nem revelar nada.
+
+### `GET /fiado` e `GET /fiado/extrato` — fiado / contas a receber
+
+**Implementado** (migration 009, [`app/fiado.py`](../backend/app/fiado.py)).
+Mesmas regras de acesso do `/chat` (`empresa_id` opcional; sem ele, a base
+demo, que não tem fiado).
+
+`GET /fiado?empresa_id=...` — `200 OK`:
+```json
+{
+  "referencia": "2026-12-15",
+  "resumo": {
+    "a_receber": 2505.94, "clientes_devendo": 10,
+    "vendido_a_prazo": 2725.94, "recebido": 5010.0,
+    "maior_devedor": "Glaucineia", "mais_antigo_dias": 75,
+    "por_faixa": [{ "faixa": "até 30 dias", "valor": 0, "clientes": 0 }, "..."],
+    "pago_sem_fiado_registrado": 4790.0
+  },
+  "devedores": [{
+    "cliente": "Glaucineia", "comprado_a_prazo": 609.99, "pago": 0, "saldo": 609.99,
+    "ultima_compra": "2026-10-05", "ultimo_pagamento": null,
+    "em_aberto_desde": "2026-10-05", "dias_em_aberto": 71, "faixa": "61 a 90 dias"
+  }],
+  "quitados": [],
+  "pagamentos_sem_fiado": [{ "cliente": "Thaina", "pago": 500, "pago_sem_fiado_registrado": 500, "...": "..." }]
+}
+```
+Saldo = vendas a prazo − pagamentos. `em_aberto_desde`: os pagamentos abatem
+a compra fiada mais antiga primeiro (FIFO); é a data da mais antiga ainda não
+quitada. `dias_em_aberto` conta até hoje (fuso de São Paulo). Pagamento maior
+que o fiado registrado vai para `pagamentos_sem_fiado` (dívida anterior ao
+período da planilha), nunca vira crédito.
+
+`GET /fiado/extrato?cliente=Maria%20Aparecida&empresa_id=...` — `200 OK`:
+```json
+{ "cliente": "Maria Aparecida", "saldo": 404.98, "movimentos": [
+  { "data": "2026-10-01", "tipo": "compra", "descricao": "Tênis Coca-Cola",
+    "forma_pagamento": "A prazo", "valor": 289.99, "saldo": 289.99 },
+  { "data": "2026-10-22", "tipo": "pagamento", "descricao": null,
+    "forma_pagamento": "À vista (Dinheiro)", "valor": 20.0, "saldo": 404.98 } ] }
+```
+O nome do cliente é comparado sem acento/caixa; `"Cliente não identificado"`
+traz as vendas a prazo sem cliente.
+
+No `/chat`, duas consultas novas (refinamentos, sem retreino):
+`contas_a_receber` ("Quem está me devendo?", colunas `cliente`,
+`comprado_a_prazo`, `pago`, `saldo_devedor`; recorte por cliente) e
+`recebimentos_periodo` ("Quanto recebi de fiado em outubro?", colunas
+`periodo`, `recebido_fiado`).
 
 ### `GET /resumo` — panorama do mês (implementado)
 

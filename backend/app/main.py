@@ -15,6 +15,8 @@ from app.conversas import listar as listar_conversas
 from app.conversas import salvar as salvar_conversa
 from app.db import fechar_pool, get_connection
 from app.fallbacks import CONFIANCA_MINIMA, verificar_confianca, verificar_entidades
+from app.fiado import extrato as extrato_fiado
+from app.fiado import painel as painel_fiado
 from app.filtros import aplicar_filtros, carregar_catalogo, sem_acento
 from app.importacao.etl import importar
 from app.importacao.leitor_excel import TAMANHO_MAX_MB, ErroImportacao
@@ -25,7 +27,7 @@ from app.nlu.regras import RuleBasedNLU, usar_referencia
 from app.periodo_dataset import data_referencia, tem_ano_explicito
 from app.planilhas import excluir as excluir_planilha
 from app.planilhas import listar as listar_planilhas
-from app.refino import pede_refino, refinar
+from app.refino import pede_fiado, pede_refino, refinar
 from app.resumo import montar_resumo
 from app.sql.executor import executar_template
 from app.sql.templates import TEMPLATES
@@ -107,6 +109,8 @@ _EXEMPLOS_POR_INTENCAO: dict[str, list[str]] = {
     "vendas_por_pagamento": ["Vendas por forma de pagamento em 2024?", "Quanto foi pago no pix em março de 2024?"],
     "unidades_vendidas": ["Quantas botas de couro vendemos em 2025?", "Quantos itens vendi em março de 2024?"],
     "melhor_mes": ["Qual foi o melhor mês de 2025?", "Em que mês mais vendemos smartwatch em 2025?"],
+    "contas_a_receber": ["Quem está me devendo?", "Quanto a Maria ainda deve de fiado?"],
+    "recebimentos_periodo": ["Quanto recebi de fiado em outubro?", "Quanto os clientes pagaram de fiado em 2026?"],
 }
 
 _LIMITACOES = [
@@ -165,6 +169,7 @@ def chat(pergunta: Pergunta, usuario: UsuarioAtual) -> ResultSet:
         pergunta.contexto is None
         and (not interpretacao.intencao or interpretacao.confianca < CONFIANCA_MINIMA)
         and not pede_refino(sem_acento(texto.lower()))
+        and not pede_fiado(sem_acento(texto.lower()))
     ):
         verificar_confianca(interpretacao)
 
@@ -238,6 +243,43 @@ def resumo(
                 "mensagem": "Serviço temporariamente indisponível. Tente novamente em instantes.",
             },
         )
+
+
+def _indisponivel() -> HTTPException:
+    return HTTPException(
+        status_code=503,
+        detail={
+            "tipo": "banco_indisponivel",
+            "mensagem": "Serviço temporariamente indisponível. Tente novamente em instantes.",
+        },
+    )
+
+
+@app.get("/fiado")
+def fiado(usuario: UsuarioAtual, empresa_id: str | None = None) -> dict:
+    """Fiado / contas a receber (ver app/fiado.py): quem deve, quanto e há
+    quanto tempo. Mesmas regras de acesso do /chat e do /resumo."""
+    try:
+        with get_connection() as conn:
+            empresa = resolver_empresa(conn, empresa_id, usuario)
+            return painel_fiado(conn, empresa)
+    except psycopg.OperationalError:
+        raise _indisponivel()
+
+
+@app.get("/fiado/extrato")
+def fiado_extrato(
+    usuario: UsuarioAtual,
+    cliente: Annotated[str, Query(min_length=1, max_length=200)],
+    empresa_id: str | None = None,
+) -> dict:
+    """Caderneta de um cliente: compras fiadas e pagamentos, com saldo."""
+    try:
+        with get_connection() as conn:
+            empresa = resolver_empresa(conn, empresa_id, usuario)
+            return extrato_fiado(conn, empresa, cliente)
+    except psycopg.OperationalError:
+        raise _indisponivel()
 
 
 @app.post("/import")

@@ -20,7 +20,7 @@ const PASSOS = [
   { id: "analisar", titulo: "Analisar", texto: "Com os dados no sistema, é só perguntar no chat." },
 ];
 
-export default function Importar({ onIrParaChat }) {
+export default function Importar({ onIrParaChat, onIrParaFiado }) {
   const [arquivo, setArquivo] = useState(null);
   const [analise, setAnalise] = useState(null);
   const [estado, setEstado] = useState("vazio");
@@ -274,9 +274,15 @@ export default function Importar({ onIrParaChat }) {
               <li>Dados prontos para análise</li>
             </ul>
             <ResumoDaCarga resultado={resultadoEnvio} />
+            <ResumoDoFiado resultado={resultadoEnvio} />
             <button type="button" className="botao-primario" onClick={onIrParaChat}>
               Fazer perguntas sobre esses dados
             </button>
+            {(resultadoEnvio?.vendas_a_prazo > 0 || resultadoEnvio?.recebimentos > 0) && onIrParaFiado && (
+              <button type="button" className="botao-secundario" onClick={onIrParaFiado}>
+                Ver quem está devendo
+              </button>
+            )}
           </div>
         )}
 
@@ -305,6 +311,63 @@ export default function Importar({ onIrParaChat }) {
       </section>
 
       <SuasPlanilhas key={versaoLista} onIrParaChat={onIrParaChat} />
+    </div>
+  );
+}
+
+const moeda = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+// Fiado na planilha (POST /import: vendas_a_prazo, recebimentos, regras_fiado,
+// avisos; backend/app/importacao/fiado.py). Diz com todas as letras o que
+// virou venda e o que virou pagamento de fiado: pagamento não é faturamento.
+function ResumoDoFiado({ resultado }) {
+  if (!resultado) return null;
+  const aPrazo = resultado.vendas_a_prazo || 0;
+  const recebimentos = resultado.recebimentos || 0;
+  const avisos = Object.entries(resultado.avisos || {});
+  const semProduto = resultado.regras_fiado?.["linha sem produto"] || 0;
+  const cabecalho = resultado.linha_cabecalho || 1;
+  const totais = resultado.linhas_total_ignoradas || 0;
+  if (!aPrazo && !recebimentos && !avisos.length && cabecalho === 1 && !totais) return null;
+  return (
+    <div className="resumo-carga">
+      {(aPrazo > 0 || recebimentos > 0) && (
+        <>
+          <p>
+            <strong>Vendas e fiado:</strong>
+          </p>
+          <ul>
+            <li>
+              {resultado.vendas} {resultado.vendas === 1 ? "venda" : "vendas"} ({moeda(resultado.faturamento)}),
+              {" "}sendo {aPrazo} a prazo ({moeda(resultado.valor_a_prazo)})
+            </li>
+            {recebimentos > 0 && (
+              <li>
+                {recebimentos} {recebimentos === 1 ? "pagamento" : "pagamentos"} de fiado (
+                {moeda(resultado.valor_recebimentos)}). Não entram no faturamento: abatem o que o cliente deve.
+              </li>
+            )}
+          </ul>
+          {semProduto > 0 && (
+            <p className="resumo-carga-nota">
+              {semProduto} {semProduto === 1 ? "linha sem produto foi lida" : "linhas sem produto foram lidas"} como
+              pagamento. Se alguma era venda, inclua uma coluna &quot;tipo&quot; com &quot;venda&quot; ou
+              &quot;pagamento&quot; e importe de novo.
+            </p>
+          )}
+        </>
+      )}
+      {avisos.map(([aviso, n]) => (
+        <p key={aviso} className="resumo-carga-nota">
+          Atenção: {n} × {aviso}.
+        </p>
+      ))}
+      {(cabecalho > 1 || totais > 0) && (
+        <p className="resumo-carga-nota">
+          {cabecalho > 1 && `Cabeçalho encontrado na linha ${cabecalho}; as linhas acima (título, totais) foram ignoradas. `}
+          {totais > 0 && `${totais} ${totais === 1 ? "linha de total foi ignorada" : "linhas de total foram ignoradas"}.`}
+        </p>
+      )}
     </div>
   );
 }

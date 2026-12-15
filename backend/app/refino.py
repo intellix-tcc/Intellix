@@ -11,6 +11,10 @@ só se ajusta o que a frase deixa explícito e o modelo não tem classe para:
     -> total_vendas_periodo filtrado. Uma rosca com uma fatia só, 100%, não
     responde nada; o total do recorte, com a evolução mês a mês, responde.
   - desempenho_vendedor com o vendedor achado no catálogo -> usa o nome exato.
+  - "Quem está me devendo?", "quanto falta a Maria pagar do fiado?"
+    -> contas_a_receber; "quanto recebi de fiado em outubro?"
+    -> recebimentos_periodo (migration 009, app/fiado.py). O modelo não tem
+    essas classes; a frase que fala de dívida/fiado com todas as letras assume.
 
 Regras curtas, determinísticas e testadas (tests/test_refino.py). Se a frase
 não bate com nenhuma, a interpretação do modelo segue intacta.
@@ -42,6 +46,60 @@ _QUANTAS_PEDIDOS = re.compile(
     r"|\b(?:numero|quantidade)\s+de\s+(?:vendas|pedidos|transac)"
 )
 _DINHEIRO = re.compile(r"fatur|receita|r\$|\bvalor|dinheiro|\breais\b|quanto\s+(?:eu\s+|a\s+gente\s+)?vend")
+
+# ---- fiado --------------------------------------------------------------
+# Assunto: dívida de cliente / fiado. "a prazo" sozinho não basta ("quanto
+# vendi a prazo?" é faturamento com o filtro de forma de pagamento, que o
+# catálogo já resolve); só conta junto de uma palavra de dívida ou pagamento.
+_FIADO = re.compile(
+    r"\bfiad[oa]s?\b|\bcaderneta\b|\bpendur\w*|\bcrediario\b"
+    r"|\bdev(e|em|endo|ia|iam|edor|edora|edores|edoras)\b|\bdividas?\b|\binadimpl\w*|\bcalote\w*"
+    r"|\ba\s+receber\b|\bpara\s+receber\b|\bem\s+aberto\b|\bsaldo\s+devedor\b|\bfalta\w*\s+(?:\w+\s+){0,3}pagar\b"
+    r"|\bnao\s+(?:me\s+)?pag(ou|aram)\b|\bainda\s+nao\s+pag\w*"
+)
+_A_PRAZO = re.compile(r"\ba\s+prazo\b")
+# Dinheiro que ENTROU (pagamento já feito), não o que falta receber.
+_RECEBIDO = re.compile(
+    r"\b(recebi|recebemos|recebid[oa]s?|recebimentos?|entrou|entraram|abat\w*|quit(ou|aram|ado|ados))\b"
+    r"|(?<!nao )\b(pagou|pagaram|pagamentos?)\b"
+)
+_VENDA = re.compile(r"\bvend\w*|\bfatur\w*|\btick\w*")
+
+
+def intencao_fiado(t: str) -> str | None:
+    """contas_a_receber / recebimentos_periodo, ou None. `t` sem acento, minúscula."""
+    fiado = _FIADO.search(t)
+    prazo_com_dinheiro = _A_PRAZO.search(t) and (_RECEBIDO.search(t) or "receber" in t)
+    if not (fiado or prazo_com_dinheiro):
+        return None
+    if _RECEBIDO.search(t) and not re.search(r"\b(a|para)\s+receber\b|\bfalta|\bnao\s+(me\s+)?pag|\bainda\s+nao", t):
+        return "recebimentos_periodo"
+    # "quanto vendi fiado em outubro?": é faturamento das vendas a prazo
+    if _VENDA.search(t) and not re.search(r"\bdev|\bdivid|\binadimpl|\bcalote|receber|em\s+aberto|falta", t):
+        return None
+    return "contas_a_receber"
+
+
+def pede_fiado(t: str) -> bool:
+    return intencao_fiado(t) is not None
+
+
+def _refinar_fiado(interp: Interpretacao, t: str, intencao: str) -> Interpretacao:
+    ent = {k: v for k, v in interp.entidades.items() if k == "cliente" or k.startswith("periodo_")}
+    if intencao == "contas_a_receber":
+        # posição de hoje: o período da frase não recorta a dívida
+        ent = {k: v for k, v in ent.items() if k == "cliente"}
+    elif not _um_periodo(ent):
+        ent = {k: v for k, v in ent.items() if not k.startswith("periodo_")}
+        ent.update(_periodo_da_frase(t))
+    else:
+        ent = {k: v for k, v in ent.items() if k in ("cliente", *_UM_PERIODO)}
+    return interp.model_copy(update={
+        "intencao": intencao,
+        "entidades": ent,
+        "confianca": max(interp.confianca, CONFIANCA_MINIMA),
+    })
+
 
 # Intenção que é a "quebra" por uma dimensão -> filtros que a tornam trivial
 # (ranking de produtos de UM produto, categorias de um produto, canais de UM canal).
@@ -82,6 +140,9 @@ def _periodo_da_frase(t: str) -> dict:
 
 def refinar(interp: Interpretacao, texto: str) -> Interpretacao:
     t = sem_acento(texto.lower())
+    fiado = intencao_fiado(t)
+    if fiado:
+        return _refinar_fiado(interp, t, fiado)
     mes_extremo = _pede_mes_extremo(t)
     if not interp.intencao and not mes_extremo:
         return interp

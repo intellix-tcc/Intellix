@@ -31,7 +31,13 @@ const EXTENSOES = [".xlsx", ".xls"];
 // ou espaço — normalizamos antes de comparar.
 const COLUNAS_OBRIGATORIAS = ["data_venda", "produto", "quantidade"];
 const COLUNAS_VALOR = ["valor_unitario", "valor_total"]; // pelo menos uma
+// Caderno de fiado (data, cliente, valor, tipo): sem produto/quantidade, mas
+// com cliente, também vale. Mesma regra do backend (leitor_excel._faltando).
+const COLUNAS_OBRIGATORIAS_FIADO = ["data_venda", "cliente"];
+// O cabeçalho é procurado nas primeiras linhas (título e totais acima dele).
+const LINHAS_PROCURA_CABECALHO = 30;
 const COLUNAS_CONHECIDAS = [
+  "tipo_lancamento",
   "venda_id",
   "data_venda",
   "produto",
@@ -64,7 +70,44 @@ const SINONIMOS = {
   valor_unitario: ["preco", "preco unitario", "valor unit", "unitario"],
   desconto: ["descontos", "abatimento"],
   valor_total: ["total", "valor", "valor da venda", "faturamento"],
+  // venda | pagamento (fiado). Opcional; ver backend/app/importacao/fiado.py.
+  tipo_lancamento: [
+    "tipo", "tipo de lancamento", "lancamento", "operacao", "movimento",
+    "tipo de operacao", "tipo do lancamento",
+  ],
 };
+
+function colunasFaltando(encontradas) {
+  const temValor = COLUNAS_VALOR.some((c) => encontradas.includes(c));
+  if (COLUNAS_OBRIGATORIAS_FIADO.every((c) => encontradas.includes(c)) && temValor) return [];
+  return [
+    ...COLUNAS_OBRIGATORIAS.filter((c) => !encontradas.includes(c)),
+    ...(temValor ? [] : ["valor_total"]),
+  ];
+}
+
+/** Índice da linha de cabeçalho: a 1ª com as colunas obrigatórias, ou a que mais reconhece. */
+function escolherCabecalho(linhas) {
+  let melhor = 0;
+  let melhorQtd = -1;
+  for (let i = 0; i < Math.min(linhas.length, LINHAS_PROCURA_CABECALHO); i++) {
+    const encontradas = linhas[i].map(mapearColuna).filter(Boolean);
+    if (encontradas.length >= 2 && colunasFaltando(encontradas).length === 0) return i;
+    if (encontradas.length > melhorQtd) {
+      melhor = i;
+      melhorQtd = encontradas.length;
+    }
+  }
+  return melhor;
+}
+
+/** "TOTAL GERAL", "Subtotal"… na primeira célula preenchida: linha de soma, não venda. */
+function linhaDeTotal(linha) {
+  const primeira = linha.find((c) => String(c ?? "").trim() !== "");
+  if (primeira === undefined) return false;
+  const t = normalizar(primeira);
+  return ["total", "totais", "subtotal", "soma"].includes(t) || /^(sub)?total_/.test(t);
+}
 
 function normalizar(texto) {
   return String(texto ?? "")
@@ -166,7 +209,15 @@ export async function analisarPlanilha(arquivo) {
       mensagem: `A aba "${aba}" só tem o cabeçalho, sem nenhuma linha de venda.`,
     };
   }
-  if (linhas.length - 1 > LIMITE_LINHAS) {
+  // Cabeçalho pode estar abaixo de um título; linhas de "TOTAL" não são vendas.
+  const iCabecalho = escolherCabecalho(linhas);
+  const corpo = linhas.slice(iCabecalho + 1).filter((l) => !linhaDeTotal(l));
+  if (corpo.length === 0) {
+    throw {
+      mensagem: `A aba "${aba}" só tem o cabeçalho, sem nenhuma linha de venda.`,
+    };
+  }
+  if (corpo.length > LIMITE_LINHAS) {
     throw {
       mensagem:
         `A planilha tem mais de ${LIMITE_LINHAS.toLocaleString("pt-BR")} linhas de venda. ` +
@@ -174,14 +225,11 @@ export async function analisarPlanilha(arquivo) {
     };
   }
 
-  const cabecalho = linhas[0];
+  const cabecalho = linhas[iCabecalho];
   const mapa = cabecalho.map(mapearColuna);
   const encontradas = mapa.filter(Boolean);
 
-  const faltando = [
-    ...COLUNAS_OBRIGATORIAS.filter((c) => !encontradas.includes(c)),
-    ...(COLUNAS_VALOR.some((c) => encontradas.includes(c)) ? [] : ["valor_total"]),
-  ];
+  const faltando = colunasFaltando(encontradas);
   const extras = cabecalho.filter((c, i) => c && !mapa[i]);
 
   return {
@@ -189,11 +237,11 @@ export async function analisarPlanilha(arquivo) {
     tamanho: arquivo.size,
     abas,
     aba,
-    totalLinhas: linhas.length - 1,
+    totalLinhas: corpo.length,
     colunasEncontradas: encontradas,
     colunasFaltando: faltando,
     extras,
-    amostra: linhas.slice(0, 6), // cabeçalho + 5 linhas, para a prévia
+    amostra: [cabecalho, ...corpo.slice(0, 5)], // cabeçalho + 5 linhas, para a prévia
   };
 }
 

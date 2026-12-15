@@ -211,6 +211,71 @@ export async function buscarCapacidades() {
   return cacheCapacidades;
 }
 
+// --- Fiado / contas a receber (migration 009, backend/app/fiado.py) ---------
+
+// Exemplo para o modo mock: o mesmo formato do GET /fiado.
+const FIADO_EXEMPLO = {
+  referencia: "2026-12-15",
+  resumo: {
+    a_receber: 1544.95,
+    clientes_devendo: 3,
+    vendido_a_prazo: 1564.95,
+    recebido: 170,
+    maior_devedor: "Glaucineia",
+    mais_antigo_dias: 75,
+    por_faixa: [
+      { faixa: "até 30 dias", valor: 0, clientes: 0 },
+      { faixa: "31 a 60 dias", valor: 530, clientes: 1 },
+      { faixa: "61 a 90 dias", valor: 1014.95, clientes: 2 },
+      { faixa: "mais de 90 dias", valor: 0, clientes: 0 },
+    ],
+    pago_sem_fiado_registrado: 150,
+  },
+  devedores: [
+    { cliente: "Glaucineia", comprado_a_prazo: 609.99, pago: 0, saldo: 609.99, ultima_compra: "2026-10-05", ultimo_pagamento: null, em_aberto_desde: "2026-10-05", dias_em_aberto: 71, faixa: "61 a 90 dias" },
+    { cliente: "Ivanete", comprado_a_prazo: 530, pago: 0, saldo: 530, ultima_compra: "2026-10-15", ultimo_pagamento: null, em_aberto_desde: "2026-10-15", dias_em_aberto: 61, faixa: "31 a 60 dias" },
+    { cliente: "Maria Aparecida", comprado_a_prazo: 424.98, pago: 20, saldo: 404.98, ultima_compra: "2026-10-01", ultimo_pagamento: "2026-10-22", em_aberto_desde: "2026-10-01", dias_em_aberto: 75, faixa: "61 a 90 dias" },
+  ],
+  quitados: [],
+  pagamentos_sem_fiado: [
+    { cliente: "Gracilda", comprado_a_prazo: 0, pago: 150, saldo: -150, ultima_compra: null, ultimo_pagamento: "2026-10-01", pago_sem_fiado_registrado: 150 },
+  ],
+};
+
+/** Painel de fiado do dataset ativo (GET /fiado): quem deve, quanto, há quanto tempo. */
+export async function buscarFiado() {
+  if (MOCK) {
+    await new Promise((r) => setTimeout(r, 400));
+    return FIADO_EXEMPLO;
+  }
+  const dataset = datasetAtivo();
+  const query = new URLSearchParams();
+  if (dataset?.empresaId) query.set("empresa_id", dataset.empresaId);
+  const qs = query.toString();
+  return chamar(`/fiado${qs ? `?${qs}` : ""}`);
+}
+
+/** Caderneta de um cliente (GET /fiado/extrato): compras fiadas e pagamentos, com saldo. */
+export async function buscarExtratoFiado(cliente) {
+  if (MOCK) {
+    await new Promise((r) => setTimeout(r, 250));
+    return {
+      cliente,
+      saldo: 404.98,
+      movimentos: [
+        { data: "2026-10-01", tipo: "compra", descricao: "Tênis Coca-Cola", forma_pagamento: "A prazo", valor: 289.99, saldo: 289.99 },
+        { data: "2026-10-01", tipo: "compra", descricao: "Blusa (001585)", forma_pagamento: "A prazo", valor: 59.99, saldo: 349.98 },
+        { data: "2026-10-01", tipo: "compra", descricao: "Blusa Farm (2308)", forma_pagamento: "A prazo", valor: 75, saldo: 424.98 },
+        { data: "2026-10-22", tipo: "pagamento", descricao: null, forma_pagamento: "À vista (Dinheiro)", valor: 20, saldo: 404.98 },
+      ],
+    };
+  }
+  const dataset = datasetAtivo();
+  const query = new URLSearchParams({ cliente });
+  if (dataset?.empresaId) query.set("empresa_id", dataset.empresaId);
+  return chamar(`/fiado/extrato?${query.toString()}`);
+}
+
 /**
  * Planilhas importadas pela conta logada (GET /planilhas). No modo mock não
  * há backend nem importação de verdade: a lista vem vazia.
