@@ -11,7 +11,7 @@ São iguais nas quatro: pesos 1.2.1, limiar de 0,70, filtro de palavras do domí
 
 ## Ordem de execução
 
-Antes: banco local conforme `REPRODUZIR.md`, `pip install scikit-learn==1.5.2 openpyxl` e `DATABASE_URL` definida.
+Antes: banco local conforme `REPRODUZIR.md`, `pip install scikit-learn==1.5.2 openpyxl matplotlib` e `DATABASE_URL` definida.
 
 ```bash
 cd experimento
@@ -22,6 +22,7 @@ python rotulacao.py auditar                   # 4. coincidências com treino e d
 python rotulacao.py congelar                  # 5. SHA-256 do teste; fazer commit antes de continuar
 python ajustar_detector.py                    # 6. ajuste do detector, só com dados de desenvolvimento
 python avaliar_abcd.py --gabarito dados/gabarito.jsonl --saida saida   # 7. resultados
+python figuras.py --saida saida               # 8. matrizes de confusão e gráfico das diferenças
 ```
 
 ## Arquivos
