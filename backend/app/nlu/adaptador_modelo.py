@@ -346,6 +346,13 @@ def _resolver_entidades(intencao: str, texto: str, entidades_modelo: dict,
     return entidades
 
 
+def _ligado(variavel: str, padrao: bool) -> bool:
+    valor = os.environ.get(variavel)
+    if valor is None or not valor.strip():
+        return padrao
+    return valor.strip().lower() in ("1", "true", "sim")
+
+
 class ModeloTreinadoNLU:
     """Implementa NLUService (base.py) usando o .pt treinado."""
 
@@ -365,8 +372,34 @@ class ModeloTreinadoNLU:
             caminho_pt = os.path.join(base, "intellix_nlu_v1.2.0.pt")
         self._modelo = ModeloIntellix(caminho_pt)
 
+        # Intervenções avaliadas no experimento do TC (configurações A, B, C e D).
+        # São as únicas diferenças entre as quatro: pesos, limiar, filtro de
+        # palavras do domínio, SQL e regras de parametrização não mudam.
+        #   NLU_SINONIMOS=0/1     sinônimos do domínio (padrão 1, como na produção)
+        #   NLU_FORA_ESCOPO=0/1   detector explícito (padrão 0: a produção não o usa)
+        self.usar_sinonimos = _ligado("NLU_SINONIMOS", True)
+        self.detector = None
+        if _ligado("NLU_FORA_ESCOPO", False):
+            from app.nlu.detector_escopo import DetectorForaEscopo
+            self.detector = DetectorForaEscopo.carregar()
+
+    def _sinonimo(self, texto: str) -> str | None:
+        return _desambiguar_por_dominio(texto) if self.usar_sinonimos else None
+
     def parse(self, texto: str) -> Interpretacao:
         r = self._modelo.prever(texto)
+
+        # Detecção explícita (configurações C e D): o veto vem antes dos
+        # sinônimos, para que um termo do domínio não resgate um pedido que o
+        # sistema não atende ("qual categoria dá mais lucro?").
+        if self.detector is not None and self.detector.fora_do_escopo(texto):
+            return Interpretacao(
+                intencao=None,
+                confianca=0.0,
+                entidades={},
+                texto_original=texto,
+                entidades_modelo=r["entidades"],
+            )
 
         # fallback do modelo (baixa confiança) ou nada reconhecido:
         # devolve confiança baixa e deixa o verificar_confianca/executor cuidarem.
@@ -375,7 +408,7 @@ class ModeloTreinadoNLU:
             # um termo de domínio inequívoco (ex.: "forma de pagamento"), a camada
             # de regras aceita com essa intenção. A confiança reportada passa a
             # refletir a certeza da REGRA léxica (>= limiar), não a da rede.
-            cue = _desambiguar_por_dominio(texto)
+            cue = self._sinonimo(texto)
             if cue and _tem_termo_dominio(texto):
                 entidades = _resolver_entidades(cue, texto.lower(), r["entidades"], texto)
                 return Interpretacao(
@@ -416,7 +449,7 @@ class ModeloTreinadoNLU:
 
         # sinal léxico de domínio de alta precisão corrige a intenção quando o
         # modelo confunde as quebras por atributo (pagamento/categoria/canal).
-        intencao = _desambiguar_por_dominio(texto) or r["intencao"]
+        intencao = self._sinonimo(texto) or r["intencao"]
         entidades = _resolver_entidades(intencao, texto.lower(), r["entidades"], texto)
         return Interpretacao(
             intencao=intencao,
