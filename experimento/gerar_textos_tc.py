@@ -72,7 +72,8 @@ def main():
     kap = {r: (m.group(1), m.group(2)) if m else (PEND, PEND) for r, m in kap.items()}
     coinc = re.findall(r"\| (Treino do modelo 1\.2\.1|Desenvolvimento \(inclui as 148\)|Repetidas dentro do teste) \| \d+ \| (\d+) \|", aud or "")
     coinc = dict(coinc)
-    excl = sum(int(coinc.get(k, 0)) for k in ("Treino do modelo 1.2.1", "Desenvolvimento (inclui as 148)")) if aud else PEND
+    # perguntas excluídas: contadas no arquivo de exclusão (uma pergunta pode coincidir com treino e desenvolvimento)
+    excl = len((ler(DADOS / "excluidas.jsonl") or "").splitlines()) if (DADOS / "excluidas.jsonl").exists() else PEND
     quando = dt.datetime.fromisoformat(cong["congelado_em"]).strftime("%d/%m/%Y, às %Hh%M") if cong else PEND
 
     L = ["# Textos para o TC gerados a partir dos resultados", "",
