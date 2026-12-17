@@ -8,6 +8,8 @@ Como usar:
 2. O parágrafo marcado como opcional só entra se Amanda e Ilana confirmarem a leitura dos rótulos citados. A IA não rotula nem corrige o gabarito.
 3. Faça os ajustes da Parte 2. Sem eles, o texto novo contradiz outras seções ou deixa a declaração de IA errada.
 
+**Situação em 17/12/2026:** a Parte 1 (sem o parágrafo opcional) e os ajustes 2.0 a 2.6 (na 2.6, a opção mais simples) já foram aplicados no Google Doc “TCC entrega final 19/12”, com a redação final registrada neste arquivo. Ficam com a equipe: o parágrafo opcional, as duas datas `[PENDENTE]` da declaração de IA e o item 2.7.
+
 A seção não traz tabelas novas. Assim, a numeração das tabelas (a Tabela 19 é a do Apêndice C) não muda.
 
 ---
@@ -18,7 +20,7 @@ A seção não traz tabelas novas. Assim, a numeração das tabelas (a Tabela 19
 
 Esta seção examina as falhas por categoria, com base nos registros por pergunta, para explicar os resultados das seções 5.10.2 a 5.10.5. Os levantamentos foram feitos depois da execução e têm caráter exploratório. Eles não alteram o gabarito, as configurações nem o resultado da hipótese. Os valores podem ser recalculados pelo programa experimento/analise_falhas.py, que grava o arquivo experimento/saida/analise_falhas.md no repositório do projeto.
 
-Antes das falhas, é preciso registrar um problema da amostra. Das 52 perguntas classificadas como fora do escopo, 18 são respostas de uma palavra só (“Não”, “Sim” e “Certo”), escritas por 3 participantes em campos do formulário. Um deles escreveu apenas esse tipo de resposta. Esses textos não formam pergunta, mas não estavam vazios e foram mantidos. As avaliadoras os rotularam como pedidos a recusar, e as quatro configurações os recusaram. Eles não mudam as diferenças entre as configurações, mas elevam os valores absolutos da classe fora do escopo. Sem eles, restam 190 perguntas de 23 autores. Nesse caso, o F1 macro foi de 0,642 na configuração A e de 0,581 na D, uma diferença de −0,061 (IC95% de −0,141 a 0,020), e a hipótese continua inconclusiva. O acerto global das decisões foi de 42,6% em A e de 51,1% em D, uma diferença de 8,4 pontos percentuais (IC95% de 2,0 a 14,9). A revocação da classe fora do escopo, porém, cai de 0,654 para 0,471 na configuração A e de 0,904 para 0,853 na D. Por isso, os valores dessa classe nas seções 5.10.2 e 5.10.3 devem ser lidos com essa ressalva, e os números sobre pedidos fora do escopo nesta seção se referem às 34 perguntas que formam pergunta.
+Antes das falhas, é preciso registrar um problema da amostra. Das 52 perguntas classificadas como fora do escopo, 18 são respostas de uma palavra só (“Não”, “Sim” e “Certo”), escritas por 3 participantes em campos do formulário. Um deles escreveu apenas esse tipo de resposta. Esses textos não formam pergunta, mas não estavam vazios e foram mantidos. As avaliadoras os rotularam como pedidos a recusar, e as quatro configurações os recusaram. Eles não mudam a conclusão da comparação entre as configurações, mas elevam os valores absolutos da classe fora do escopo. Sem eles, restam 190 perguntas de 23 autores. Nesse caso, o F1 macro foi de 0,642 na configuração A e de 0,581 na D, uma diferença de −0,061 (IC95% de −0,141 a 0,020), e a hipótese continua inconclusiva. O acerto global das decisões foi de 42,6% em A (81 de 190) e de 51,1% em D (97 de 190), uma diferença de 8,4 pontos percentuais (IC95% de 2,0 a 14,9). A revocação da classe fora do escopo, porém, cai de 0,654 para 0,471 na configuração A e de 0,904 para 0,853 na D. Por isso, os valores dessa classe nas seções 5.10.2 e 5.10.3 devem ser lidos com essa ressalva, e os números sobre pedidos fora do escopo nesta seção se referem às 34 perguntas que formam pergunta.
 
 A detecção explícita trocou um tipo de erro por outro. Entre as 208 perguntas, a configuração D decidiu corretamente 25 que a configuração A errou e errou 9 que a A acertou. Os ganhos vieram de 17 pedidos fora do escopo, 6 perguntas ambíguas ou incompletas e 2 perguntas respondíveis. As 9 perdas foram todas de perguntas respondíveis. O efeito não se concentrou em poucos participantes: a configuração D decidiu melhor que a A nas perguntas de 13 dos 24 autores, igual em 7 e pior em 4.
 
@@ -56,14 +58,14 @@ A análise indica onde melhorar sem mudar a arquitetura. O detector pode ser tre
 O gabarito tem 18 textos que não são perguntas: “Não” (7), “Sim” (5), “Certo” (5) e “Nao” (1). Eles vêm de P07 (3), P11 (5) e P15 (10 de 10). Todos estão rotulados como fora do escopo, e as quatro configurações os recusam. Hoje o TC não menciona isso. Como `dados/perguntas.jsonl` é público, a banca pode ver “Certo” repetido cinco vezes como “pergunta”. O texto da Parte 1 já traz a análise sem esses 18 textos: as conclusões se mantêm, mas a revocação de fora do escopo da configuração A cai de 0,654 para 0,471. Faça os ajustes abaixo. O gabarito congelado não muda.
 
 - **4.13.1.** Depois de “Campos vazios não foram considerados perguntas.”, acrescente:
-  > Textos de uma palavra só, como “Sim”, “Não” e “Certo”, não estavam vazios e foram mantidos; os 18 textos desse tipo, de 3 participantes, foram rotulados como pedidos a recusar, e a seção 5.10.6 apresenta os resultados sem eles.
+  > Textos de uma palavra só, como “Sim”, “Não” e “Certo”, não estavam vazios e foram mantidos. Os 18 textos desse tipo, de 3 participantes, foram rotulados como pedidos a recusar. A seção 5.10.6 apresenta os resultados sem eles.
 - **4.13.1.** Troque “Cada participante contribuiu com 4 a 10 perguntas.” por “Cada participante contribuiu com 4 a 10 textos.”
 - **5.10.1.** Depois de “…sendo 133 de alguma das doze intenções e 52 fora do escopo.”, acrescente:
   > Entre as 52 fora do escopo, 18 são respostas de uma palavra, sem pergunta (seção 5.10.6).
 - **5.10.2.** Troque “das 52 perguntas fora do escopo, 34 foram recusadas e 18 foram atribuídas a alguma intenção.” por:
   > das 52 perguntas fora do escopo, 34 foram recusadas, entre elas as 18 respostas de uma palavra, e 18 foram atribuídas a alguma intenção.
-- **Capítulo 6, parágrafo das limitações.** Depois de “…com poucos exemplos por intenção,”, acrescente:
-  > 18 dos textos coletados eram respostas de uma palavra, sem pergunta, o que eleva os valores da classe fora do escopo, embora não mude as conclusões (seção 5.10.6),
+- **Capítulo 6, parágrafo das limitações.** Depois de “…e as conclusões valem para o domínio e as perguntas avaliadas.”, acrescente:
+  > Além disso, 18 dos 208 textos avaliados são respostas de uma palavra, sem pergunta, que elevam os valores absolutos da classe fora do escopo, mas não mudam a conclusão da comparação entre as configurações (seção 5.10.6).
 
 ### 2.1 Seção 4.13.4: declarar a regra de pontuação (obrigatório)
 
@@ -93,11 +95,11 @@ Ainda na declaração, preencha os dois `[PENDENTE]` restantes: o período de us
 
 O ganho no acerto das decisões não veio só dos pedidos fora do escopo: 6 dos 25 ganhos foram perguntas ambíguas ou incompletas.
 
-- **Resumo.** Troque “ao recusar mais pedidos fora do escopo” por “ao recusar mais pedidos fora do escopo e perguntas ambíguas”.
-- **Abstract.** Troque “by refusing more out-of-scope requests” por “by refusing more out-of-scope and ambiguous requests”.
+- **Resumo.** Troque “ao recusar mais pedidos fora do escopo” por “ao recusar mais pedidos fora do escopo e perguntas ambíguas ou incompletas”.
+- **Abstract.** Troque “by refusing more out-of-scope requests” por “by refusing more out-of-scope requests and ambiguous or incomplete questions”.
 - **Resumo**, por transparência, já que as avaliadoras são autoras. Troque “rotuladas, cada uma, por dois avaliadores independentes” por “rotuladas, cada uma, por duas integrantes da equipe, de forma independente”.
 - **Abstract.** Troque “each labelled by two independent annotators” por “each labelled independently by two team members”.
-- **Capítulo 6, 2º parágrafo.** Depois de “com intervalo inteiramente acima de zero,” acrescente: “resultado que depende de contar como adequado o pedido de reformulação em perguntas ambíguas (seção 5.10.6),”.
+- **Capítulo 6, 2º parágrafo.** Depois de “com intervalo inteiramente acima de zero,” acrescente: “resultado que depende de contar como adequado o pedido de reformulação em perguntas ambíguas ou incompletas (seção 5.10.6),”.
 
 ### 2.4 Seção 4.13.3 (recomendado)
 
