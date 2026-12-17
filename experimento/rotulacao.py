@@ -300,7 +300,9 @@ def gabarito():
                     avisos.append(f"{q['id']}: {t} {p!r} não corresponde a um valor único da base; conferir")
         categoria = ("fora_do_escopo" if acao == "recusar" else "respondivel" if acao == "responder"
                      else "incompleta" if x["Clareza"] == "Incompleta" else "ambigua")
-        alt = [c for c in (classe, x["Outra classe possível"]) if c and c not in ("sem_intencao_unica", "fora_do_escopo")]
+        # Pelo manual, "Outra classe possível" só vale para perguntas ambíguas; nas demais o campo é ignorado.
+        outra = x["Outra classe possível"] if x["Clareza"] == "Ambígua" else None
+        alt = [c for c in (classe, outra) if c and c not in ("sem_intencao_unica", "fora_do_escopo")]
         out.append({**q, "acao": acao, "classe": "fora_do_escopo" if acao == "recusar" else classe, "categoria": categoria,
                     "params": params, "entidades": ents, "alternativas": alt})
     gravar_jsonl(DADOS / "gabarito.jsonl", out)
