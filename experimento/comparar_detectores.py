@@ -4,16 +4,21 @@ Só usa dados de desenvolvimento (dados_dev.py). Corte fixo de 0,5 e pesos
 balanceados, decididos antes de olhar os resultados, para não multiplicar
 graus de liberdade com uma amostra pequena.
 """
-import numpy as np
-import torch
-from app.nlu.modelo_nlu import ModeloIntellix, tokenizar
-from dados_dev import RAIZ, carregar
-from scipy.sparse import csr_matrix, hstack
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import precision_recall_fscore_support
-from sklearn.model_selection import RepeatedStratifiedKFold
-from sklearn.preprocessing import StandardScaler
+import sys
+from pathlib import Path
+
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "backend")]
+
+import numpy as np  # noqa: E402
+import torch  # noqa: E402
+from app.nlu.modelo_nlu import ModeloIntellix, tokenizar  # noqa: E402
+from dados_dev import RAIZ, carregar  # noqa: E402
+from scipy.sparse import csr_matrix, hstack  # noqa: E402
+from sklearn.feature_extraction.text import TfidfVectorizer  # noqa: E402
+from sklearn.linear_model import LogisticRegression  # noqa: E402
+from sklearn.metrics import precision_recall_fscore_support  # noqa: E402
+from sklearn.model_selection import RepeatedStratifiedKFold  # noqa: E402
+from sklearn.preprocessing import StandardScaler  # noqa: E402
 
 PESOS = RAIZ / "ia training" / "modelos" / "intellix_nlu_v1.2.1_2026-12-03_sem_sobreposicao.pt"
 

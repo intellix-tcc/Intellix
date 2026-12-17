@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Da planilha do formulário ao gabarito congelado.
 
-  1. python rotulacao.py planilhas respostas.csv      -> dados/perguntas.jsonl e rotulos_Amanda/Erik.xlsx
+  1. python rotulacao.py planilhas respostas.csv      -> dados/perguntas.jsonl e uma planilha por rotulador
   2. python rotulacao.py concordancia                 -> saida/concordancia.md e dados/consenso.xlsx
   3. python rotulacao.py gabarito                     -> dados/gabarito.jsonl
   4. python rotulacao.py auditar                      -> saida/auditoria_coincidencias.md
+     python rotulacao.py auditar excluir              -> tira do gabarito as coincidentes (dados/excluidas.jsonl)
   5. python rotulacao.py congelar                     -> dados/CONGELADO.json (fazer commit em seguida)
 """
 import csv
@@ -26,7 +27,10 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 AQUI = Path(__file__).resolve().parent
 RAIZ, DADOS, SAIDA = AQUI.parent, AQUI / "dados", AQUI / "saida"
-ROTULADORES = ("Amanda", "Erik")
+# O grupo todo rotula: cada pergunta vai para uma dupla, e as duas pessoas da
+# dupla rotulam sem ver o trabalho uma da outra. Para mudar as duplas, altere
+# aqui ANTES de gerar as planilhas.
+DUPLAS = (("Amanda", "Erik"), ("Ilana", "Maria Luiza"))
 
 DECISOES = ["Responder", "Recusar", "Pedir esclarecimento"]
 CLASSES = ["total_vendas_periodo", "top_produtos", "ticket_medio", "quantidade_vendas", "top_clientes",
@@ -58,6 +62,10 @@ def gravar_jsonl(p, linhas):
         f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in linhas)
 
 
+def arquivo_rotulos(nome):
+    return DADOS / f"rotulos_{nome.replace(' ', '_')}.xlsx"
+
+
 # ----------------------------------------------------------------- 1. planilhas
 def planilhas(arquivo):
     with open(arquivo, encoding="utf-8-sig", newline="") as f:
@@ -76,11 +84,15 @@ def planilhas(arquivo):
                 continue
             perguntas.append({"id": f"T{len(perguntas) + 1:03d}", "autor": f"P{n:02d}", "amostra": am,
                               "origem": col, "pergunta": txt})
+    # cada dupla recebe a mesma quantidade de cada campo do formulário
+    for k, q in enumerate(sorted(perguntas, key=lambda z: (z["origem"], z["autor"]))):
+        q["dupla"] = k % len(DUPLAS)
     gravar_jsonl(DADOS / "perguntas.jsonl", perguntas)
-    for k, nome in enumerate(ROTULADORES):
-        ordem = perguntas[:]
+    for k, (d, nome) in enumerate((d, n) for d, dupla in enumerate(DUPLAS) for n in dupla):
+        ordem = [q for q in perguntas if q["dupla"] == d]
         random.Random(2026 + k).shuffle(ordem)   # ordens diferentes, sem mostrar autor nem origem
-        planilha(DADOS / f"rotulos_{nome}.xlsx", nome, [{"id": q["id"], "Pergunta": q["pergunta"]} for q in ordem])
+        planilha(arquivo_rotulos(nome), nome, [{"id": q["id"], "Pergunta": q["pergunta"]} for q in ordem])
+        print(f"{arquivo_rotulos(nome).name}: {len(ordem)} perguntas")
     print(f"{len(linhas)} envios, {len(recusas)} sem aceite; {len(perguntas)} perguntas de "
           f"{len({q['autor'] for q in perguntas})} pessoas; {vazias} campos vazios")
 
@@ -123,7 +135,7 @@ def planilha(caminho, titulo, linhas, extras=()):
             dv.add(f"{L}2:{L}{n}")
     aj = wb.create_sheet("Como preencher")
     for t in ("Preencha só as colunas amarelas. O manual de rotulação tem as regras completas.",
-              "Não converse com o outro rotulador antes de os dois terminarem.",
+              "Não converse com ninguém do grupo sobre as perguntas antes de todos terminarem.",
               "Datas no formato dia/mês/ano. Deixe em branco quando a pergunta não tem período.",
               "Nos trechos, copie a parte da pergunta exatamente como foi escrita. Se houver dois do mesmo tipo, separe com ponto e vírgula.", "",
               "EXEMPLO: Quanto a Carla vendeu de tênis em maio de 2025?",
@@ -176,19 +188,26 @@ def normal(col, v):
 
 
 def concordancia():
-    a, b = (ler_planilha(DADOS / f"rotulos_{n}.xlsx") for n in ROTULADORES)
     qs = ler_jsonl(DADOS / "perguntas.jsonl")
-    falta = [(n, i["id"]) for n, r in zip(ROTULADORES, (a, b)) for i in qs if not (r[i["id"]]["Decisão"] and r[i["id"]]["Classe"])]
+    lidas = [tuple(ler_planilha(arquivo_rotulos(n)) for n in dupla) for dupla in DUPLAS]
+    a, b = ({q["id"]: lidas[q["dupla"]][lado][q["id"]] for q in qs} for lado in (0, 1))
+    falta = [(DUPLAS[q["dupla"]][lado], q["id"]) for lado, r in enumerate((a, b)) for q in qs
+             if not (r[q["id"]]["Decisão"] and r[q["id"]]["Classe"] and r[q["id"]]["Clareza"])]
     if falta:
-        raise SystemExit(f"{len(falta)} perguntas sem Decisão ou Classe, por exemplo: {falta[:8]}")
-    L = ["# Concordância antes do consenso", "", f"{len(qs)} perguntas, rotuladas por {' e '.join(ROTULADORES)} sem comunicação.", "",
-         "| Rótulo | Concordância | Kappa de Cohen |", "|---|---:|---:|"]
+        raise SystemExit(f"{len(falta)} perguntas sem Decisão, Classe ou Clareza, por exemplo: {falta[:8]}")
+    L = ["# Concordância antes do consenso", "",
+         f"{len(qs)} perguntas. Cada uma foi rotulada por duas pessoas, sem comunicação entre elas.", "",
+         "| Rótulo | Grupo | Perguntas | Concordância | Kappa de Cohen |", "|---|---|---:|---:|---:|"]
     for col in ("Decisão", "Classe", "Clareza"):
-        po, k = kappa([a[q["id"]][col] or "" for q in qs], [b[q["id"]][col] or "" for q in qs])
-        L.append(f"| {col} | {100 * po:.1f}% | {k:.2f} |".replace(".", ","))
+        for d, nomes in [*enumerate(" e ".join(x) for x in DUPLAS), (None, "Todas")]:
+            g = [q["id"] for q in qs if d is None or q["dupla"] == d]
+            if not g:
+                continue
+            po, k = kappa([a[i][col] for i in g], [b[i][col] for i in g])
+            L.append(f"| {col} | {nomes} | {len(g)} | {100 * po:.1f}% | {k:.2f} |".replace(".", ","))
     for nome, cols in (("Período em datas", DATAS), ("Trechos de entidade", [f"Trecho {t}" for t in TRECHOS])):
         iguais = sum(all(normal(c, a[q["id"]][c]) == normal(c, b[q["id"]][c]) for c in cols) for q in qs)
-        L.append(f"| {nome} (todas as colunas iguais) | {100 * iguais / len(qs):.1f}% | — |".replace(".", ","))
+        L.append(f"| {nome} (todas as colunas iguais) | Todas | {len(qs)} | {100 * iguais / len(qs):.1f}% | — |".replace(".", ","))
     cons, n_div = [], 0
     for q in qs:
         x, y = a[q["id"]], b[q["id"]]
@@ -201,7 +220,7 @@ def concordancia():
     cons.sort(key=lambda z: not z["Divergências"])
     planilha(DADOS / "consenso.xlsx", "Consenso", cons, extras=("Divergências",))
     L += ["", f"Perguntas com alguma divergência: {n_div}. Cada divergência está em `dados/consenso.xlsx` "
-          f"({ROTULADORES[0]} × {ROTULADORES[1]}) e foi decidida em conjunto."]
+          "(primeira pessoa da dupla × segunda) e foi decidida em conjunto."]
     SAIDA.mkdir(exist_ok=True)
     (SAIDA / "concordancia.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
@@ -270,7 +289,7 @@ def gabarito():
 
 
 # ------------------------------------------------------------------ 4. auditoria
-def auditar():
+def auditar(excluir=False):
     teste = ler_jsonl(DADOS / "perguntas.jsonl")
     ds = RAIZ / "ia training" / "dados" / "dataset.jsonl"
     if not ds.exists():
@@ -291,6 +310,15 @@ def auditar():
     SAIDA.mkdir(exist_ok=True)
     (SAIDA / "auditoria_coincidencias.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
+    if excluir:
+        if (DADOS / "CONGELADO.json").exists():
+            raise SystemExit("O teste já foi congelado: o gabarito não pode mais mudar.")
+        fora, gab = {q["id"] for _, q in achadas}, ler_jsonl(DADOS / "gabarito.jsonl")
+        tiradas = [g for g in gab if g["id"] in fora]
+        if tiradas:
+            gravar_jsonl(DADOS / "excluidas.jsonl", tiradas)
+            gravar_jsonl(DADOS / "gabarito.jsonl", [g for g in gab if g["id"] not in fora])
+        print(f"\n{len(tiradas)} excluídas; {len(gab) - len(tiradas)} no gabarito")
 
 
 # ------------------------------------------------------------------ 5. congelar
@@ -307,7 +335,9 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "planilhas":
         planilhas(sys.argv[2])
-    elif cmd in ("concordancia", "gabarito", "auditar", "congelar"):
+    elif cmd == "auditar":
+        auditar(sys.argv[2:] == ["excluir"])
+    elif cmd in ("concordancia", "gabarito", "congelar"):
         globals()[cmd]()
     else:
         print(__doc__)

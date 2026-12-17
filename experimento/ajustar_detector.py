@@ -4,15 +4,20 @@ Ordem do protocolo: rodar DEPOIS de congelar o teste final. O programa só lê
 dados de desenvolvimento (dados_dev.py) e é determinístico: rodar de novo com
 os mesmos dados grava os mesmos pesos.
 """
-import hashlib
-import json
+import sys
+from pathlib import Path
 
-import numpy as np
-from app.nlu.detector_escopo import ARQUIVO, DetectorForaEscopo
-from dados_dev import RAIZ, carregar
-from scipy.sparse import hstack
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "backend")]
+
+import hashlib  # noqa: E402
+import json  # noqa: E402
+
+import numpy as np  # noqa: E402
+from app.nlu.detector_escopo import ARQUIVO, DetectorForaEscopo  # noqa: E402
+from dados_dev import RAIZ, carregar  # noqa: E402
+from scipy.sparse import hstack  # noqa: E402
+from sklearn.feature_extraction.text import TfidfVectorizer  # noqa: E402
+from sklearn.linear_model import LogisticRegression  # noqa: E402
 
 CORTE = 0.5
 

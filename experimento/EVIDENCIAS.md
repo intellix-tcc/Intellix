@@ -7,7 +7,7 @@ A base de vendas é sintética, o repositório é público e os participantes s�
 |---|---|---|---|
 | Coleta e termo de consentimento | `criar_formulario_intellix.gs` | Texto do termo e das perguntas | pronto |
 | Amostra inédita | `dados/perguntas.jsonl` | Código do autor, amostra e pergunta | depois da coleta |
-| Rótulos independentes | `dados/rotulos_Amanda.xlsx`, `dados/rotulos_Erik.xlsx` | Uma planilha por avaliador, antes do consenso | depois da rotulação |
+| Rótulos independentes | `dados/rotulos_*.xlsx` | Uma planilha por integrante; cada pergunta foi rotulada por uma dupla, antes do consenso | depois da rotulação |
 | Concordância | `saida/concordancia.md` | Kappa de Cohen antes do consenso | depois da rotulação |
 | Divergências | `dados/consenso.xlsx` | Os dois rótulos e a decisão final | depois da rotulação |
 | Gabarito | `dados/gabarito.jsonl` | Ação, intenção, entidades, filtros e período | depois do consenso |

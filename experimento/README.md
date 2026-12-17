@@ -18,7 +18,7 @@ cd experimento
 python rotulacao.py planilhas respostas.csv   # 1. respostas do formulário -> uma planilha por rotulador
 python rotulacao.py concordancia              # 2. kappa antes do consenso e planilha de divergências
 python rotulacao.py gabarito                  # 3. depois do consenso
-python rotulacao.py auditar                   # 4. coincidências com treino e desenvolvimento
+python rotulacao.py auditar excluir           # 4. tira do gabarito as coincidências com treino e desenvolvimento
 python rotulacao.py congelar                  # 5. SHA-256 do teste; fazer commit antes de continuar
 python ajustar_detector.py                    # 6. ajuste do detector, só com dados de desenvolvimento
 python avaliar_abcd.py --gabarito dados/gabarito.jsonl --saida saida   # 7. resultados
