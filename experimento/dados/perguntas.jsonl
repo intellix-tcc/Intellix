@@ -1,0 +1,212 @@
+{"id": "T001", "autor": "P01", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "qual produto mais vendido em 2026?", "dupla": 0}
+{"id": "T002", "autor": "P01", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "qual categoria mais vendida em 2026?", "dupla": 0}
+{"id": "T003", "autor": "P01", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "quanto faturei no ano?", "dupla": 0}
+{"id": "T004", "autor": "P01", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "qual meio de pagamento mais utilizado?", "dupla": 0}
+{"id": "T005", "autor": "P01", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "qual vendedor mais vendeu no ano?", "dupla": 0}
+{"id": "T006", "autor": "P01", "amostra": "cobertura planejada", "origem": "bloco B, situação 1", "pergunta": "qual genero mais compra na loja ?", "dupla": 0}
+{"id": "T007", "autor": "P01", "amostra": "cobertura planejada", "origem": "bloco B, situação 2", "pergunta": "qual vendedor vendeu mais produtos ?", "dupla": 0}
+{"id": "T008", "autor": "P01", "amostra": "cobertura planejada", "origem": "bloco B, situação 3", "pergunta": "qual item contem o mesmo estoque ao longo do tempo", "dupla": 0}
+{"id": "T009", "autor": "P01", "amostra": "cobertura planejada", "origem": "bloco B, situação 4", "pergunta": "quanto faturei em 2025 ? e em 2026 ?", "dupla": 0}
+{"id": "T010", "autor": "P01", "amostra": "cobertura planejada", "origem": "bloco B, situação 5", "pergunta": "quantidade de produtos vendidos em 2026", "dupla": 0}
+{"id": "T011", "autor": "P02", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quantos clientes compraram calçados?", "dupla": 0}
+{"id": "T012", "autor": "P02", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Quanto faturei no pix?", "dupla": 0}
+{"id": "T013", "autor": "P02", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Qual canal mais vende?", "dupla": 0}
+{"id": "T014", "autor": "P02", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Quantos produtos vendi em cada ano?", "dupla": 0}
+{"id": "T015", "autor": "P02", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Ranking de vendedores com mais vendas", "dupla": 0}
+{"id": "T016", "autor": "P02", "amostra": "cobertura planejada", "origem": "bloco C, situação 1", "pergunta": "Quanto vendi no primeiro trimestre do ano? e no segundo trimestre?", "dupla": 0}
+{"id": "T017", "autor": "P02", "amostra": "cobertura planejada", "origem": "bloco C, situação 2", "pergunta": "Nossos clientes compra mias na loja física ou online?", "dupla": 0}
+{"id": "T018", "autor": "P02", "amostra": "cobertura planejada", "origem": "bloco C, situação 3", "pergunta": "Qual categoria mais vende?", "dupla": 0}
+{"id": "T019", "autor": "P02", "amostra": "cobertura planejada", "origem": "bloco C, situação 4", "pergunta": "Qual a forma de pagamento mais utilizada?", "dupla": 0}
+{"id": "T020", "autor": "P02", "amostra": "cobertura planejada", "origem": "bloco C, situação 5", "pergunta": "Me mostre um gráfico evolutivo mês a mês", "dupla": 0}
+{"id": "T021", "autor": "P03", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quais categorias mais vendem?", "dupla": 0}
+{"id": "T022", "autor": "P03", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual canal que mais vende?", "dupla": 0}
+{"id": "T023", "autor": "P03", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "A perfomance dos produtos é igual dentre os canais ou uma categoria x quase nao vendo no canal y?", "dupla": 0}
+{"id": "T024", "autor": "P03", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Quantos vendedores tem quantos clientes?", "dupla": 0}
+{"id": "T025", "autor": "P03", "amostra": "cobertura planejada", "origem": "bloco C, situação 1", "pergunta": "Qual o valor das vendas geral dentro dos ultimos 12 meses?", "dupla": 0}
+{"id": "T026", "autor": "P03", "amostra": "cobertura planejada", "origem": "bloco C, situação 2", "pergunta": "Qual o canal que mais vende?", "dupla": 0}
+{"id": "T027", "autor": "P03", "amostra": "cobertura planejada", "origem": "bloco C, situação 3", "pergunta": "Qual dos produtos, em suas categorias, mais vendem", "dupla": 0}
+{"id": "T028", "autor": "P03", "amostra": "cobertura planejada", "origem": "bloco C, situação 4", "pergunta": "Dentre as compras realizadas no ultimo ano, quais foram os meios de pagamento escolhido", "dupla": 0}
+{"id": "T029", "autor": "P03", "amostra": "cobertura planejada", "origem": "bloco C, situação 5", "pergunta": "Qual a meta de lucro, o valor atual de lucro e o gasto que tivemos durante o ano.", "dupla": 0}
+{"id": "T030", "autor": "P04", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Qual foi o canal de vendas (loja física, site, marketplace ou WhatsApp) que gerou mais faturação no último trimestre de 2026?", "dupla": 0}
+{"id": "T031", "autor": "P04", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual dos vendedores registou mais vendas em 2025 e em que categorias (como acessórios, alimentos, bebidas, beleza, calçado, casa, eletrónica ou vestuário) teve maior desempenho?", "dupla": 0}
+{"id": "T032", "autor": "P04", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "A utilização de MB Way / Pix ou outros métodos de pagamento aumentou face ao cartão de crédito e débito entre 2023 e 2026?", "dupla": 0}
+{"id": "T033", "autor": "P04", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Quais são os produtos com menor saída no catálogo e há quanto tempo não registam compras?", "dupla": 0}
+{"id": "T034", "autor": "P04", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Qual foi o melhor mês de vendas desde janeiro de 2023 e o que contribuiu para esse pico de resultados?", "dupla": 0}
+{"id": "T035", "autor": "P04", "amostra": "cobertura planejada", "origem": "bloco C, situação 1", "pergunta": "Em qual momento as vendas pioraram?", "dupla": 0}
+{"id": "T036", "autor": "P04", "amostra": "cobertura planejada", "origem": "bloco C, situação 2", "pergunta": "Qual interface saem mais aquisição?", "dupla": 0}
+{"id": "T037", "autor": "P04", "amostra": "cobertura planejada", "origem": "bloco C, situação 3", "pergunta": "Qual produto tem mais saída ?", "dupla": 0}
+{"id": "T038", "autor": "P04", "amostra": "cobertura planejada", "origem": "bloco C, situação 4", "pergunta": "Qual é a forma de pagamento mais utilizado ?", "dupla": 0}
+{"id": "T039", "autor": "P04", "amostra": "cobertura planejada", "origem": "bloco C, situação 5", "pergunta": "Como a loja está performando ?", "dupla": 0}
+{"id": "T040", "autor": "P05", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quantas vendas foram feitas nesse semestre?", "dupla": 0}
+{"id": "T041", "autor": "P05", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual produto mais vendi?", "dupla": 0}
+{"id": "T042", "autor": "P05", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Qual o percentual de vendas diárias?", "dupla": 0}
+{"id": "T043", "autor": "P05", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Tem vendas em outubro?", "dupla": 0}
+{"id": "T044", "autor": "P05", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Qual cliente mais comprou esse mês?", "dupla": 0}
+{"id": "T045", "autor": "P05", "amostra": "cobertura planejada", "origem": "bloco C, situação 1", "pergunta": "Quantas vendas foram feitas esse mes?", "dupla": 0}
+{"id": "T046", "autor": "P05", "amostra": "cobertura planejada", "origem": "bloco C, situação 2", "pergunta": "Quais sao os clentes que mais compram?", "dupla": 0}
+{"id": "T047", "autor": "P05", "amostra": "cobertura planejada", "origem": "bloco C, situação 3", "pergunta": "Qual produto mais vendeu em Janeiro?", "dupla": 0}
+{"id": "T048", "autor": "P05", "amostra": "cobertura planejada", "origem": "bloco C, situação 4", "pergunta": "Qual a forma de pagamento mais utilizada?", "dupla": 0}
+{"id": "T049", "autor": "P05", "amostra": "cobertura planejada", "origem": "bloco C, situação 5", "pergunta": "Quanto a loja ve deu no ano?", "dupla": 0}
+{"id": "T050", "autor": "P06", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Marketplace vende mais que a loja fisica?", "dupla": 0}
+{"id": "T051", "autor": "P06", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Como foram as vendas ao longo dos anos?", "dupla": 0}
+{"id": "T052", "autor": "P06", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Qual o acessório mais vendido?", "dupla": 0}
+{"id": "T053", "autor": "P06", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Qual vendedor trouxe mais faturamento para a loja?", "dupla": 0}
+{"id": "T054", "autor": "P06", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Pix vende mais que outras formas de pagamento?", "dupla": 0}
+{"id": "T055", "autor": "P06", "amostra": "cobertura planejada", "origem": "bloco A, situação 1", "pergunta": "Quanto faturei em 2026", "dupla": 0}
+{"id": "T056", "autor": "P06", "amostra": "cobertura planejada", "origem": "bloco A, situação 2", "pergunta": "Quais itens mais vendidos", "dupla": 0}
+{"id": "T057", "autor": "P06", "amostra": "cobertura planejada", "origem": "bloco A, situação 3", "pergunta": "Qual o ticket médio", "dupla": 0}
+{"id": "T058", "autor": "P06", "amostra": "cobertura planejada", "origem": "bloco A, situação 4", "pergunta": "Quantos produtos foram vendidos em 2026", "dupla": 0}
+{"id": "T059", "autor": "P06", "amostra": "cobertura planejada", "origem": "bloco A, situação 5", "pergunta": "Qual o estoque do produto x", "dupla": 0}
+{"id": "T060", "autor": "P07", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Qual é o dia de maior faturamento", "dupla": 0}
+{"id": "T061", "autor": "P07", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Quem faz as compras", "dupla": 0}
+{"id": "T062", "autor": "P07", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Qual o faturamento bruto mrnsal", "dupla": 0}
+{"id": "T063", "autor": "P07", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Qual é o valor das despesas mensal", "dupla": 0}
+{"id": "T064", "autor": "P07", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Em quanto tempo é feita a renovação do estoque", "dupla": 0}
+{"id": "T065", "autor": "P07", "amostra": "cobertura planejada", "origem": "bloco A, situação 1", "pergunta": "Sim,nos meses de janeiro e julho", "dupla": 0}
+{"id": "T066", "autor": "P07", "amostra": "cobertura planejada", "origem": "bloco A, situação 2", "pergunta": "Qual é o produto mais procurado", "dupla": 0}
+{"id": "T067", "autor": "P07", "amostra": "cobertura planejada", "origem": "bloco A, situação 3", "pergunta": "Sim", "dupla": 0}
+{"id": "T068", "autor": "P07", "amostra": "cobertura planejada", "origem": "bloco A, situação 4", "pergunta": "Sim", "dupla": 0}
+{"id": "T069", "autor": "P07", "amostra": "cobertura planejada", "origem": "bloco A, situação 5", "pergunta": "Nao", "dupla": 0}
+{"id": "T070", "autor": "P08", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quanto falta em vendas para bater a meta do mês?", "dupla": 0}
+{"id": "T071", "autor": "P08", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual estratégia de marketing para aumento de vendas do produto x?", "dupla": 0}
+{"id": "T072", "autor": "P08", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Quero fazer uma queima de estoque. Sugira um valor para este produto ao qual não tenha perca no faturamento?", "dupla": 0}
+{"id": "T073", "autor": "P08", "amostra": "cobertura planejada", "origem": "bloco C, situação 1", "pergunta": "Com base no faturamento diario deste mês, como está o desempenho das vendas?", "dupla": 0}
+{"id": "T074", "autor": "P08", "amostra": "cobertura planejada", "origem": "bloco C, situação 2", "pergunta": "Quais canais de vendas os clientes desta loja compram mais?", "dupla": 0}
+{"id": "T075", "autor": "P08", "amostra": "cobertura planejada", "origem": "bloco C, situação 3", "pergunta": "Qual categoria de produto tem o maior fluxo de venda? Ou Quais os produtos mais vendidos?", "dupla": 0}
+{"id": "T076", "autor": "P08", "amostra": "cobertura planejada", "origem": "bloco C, situação 4", "pergunta": "Quais meios de pagamentos mais utilizados pelos clientes desta loja?", "dupla": 0}
+{"id": "T077", "autor": "P08", "amostra": "cobertura planejada", "origem": "bloco C, situação 5", "pergunta": "Qual é a percepção geral sobre os resultados da loja?", "dupla": 0}
+{"id": "T078", "autor": "P09", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Qual é a forma de pagamento mais utilizada? Temos como fidelizar de alguma forma quem paga com o tipo mais compensatório para nós?", "dupla": 0}
+{"id": "T079", "autor": "P09", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual produto mais vendido?", "dupla": 0}
+{"id": "T080", "autor": "P09", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Os clientes são bem atendidos com esse número de vendedores?", "dupla": 0}
+{"id": "T081", "autor": "P09", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "O registro das vendas estão separados por ano? De 01 de janeiro a 31 de dezembro, ou de outra forma?", "dupla": 0}
+{"id": "T082", "autor": "P09", "amostra": "cobertura planejada", "origem": "bloco A, situação 1", "pergunta": "Preciso da informação quanto de dinheiro em espécie a loja recebeu de um de março de 2026 até trinta de maio do mesmo ano. Consegue essa informação?", "dupla": 0}
+{"id": "T083", "autor": "P09", "amostra": "cobertura planejada", "origem": "bloco A, situação 2", "pergunta": "Dentre todos os ítens vendidos na loja quais os três mais vendidos nos últimos quatro meses?", "dupla": 0}
+{"id": "T084", "autor": "P09", "amostra": "cobertura planejada", "origem": "bloco A, situação 3", "pergunta": "Em média qual é o valor que um cliente gasta por compra aqui na loja?", "dupla": 0}
+{"id": "T085", "autor": "P09", "amostra": "cobertura planejada", "origem": "bloco A, situação 4", "pergunta": "Quero saber das 08 até às 12 horas quantas vendas foram realizadas? Quantos produtos foram vendidos?", "dupla": 0}
+{"id": "T086", "autor": "P09", "amostra": "cobertura planejada", "origem": "bloco A, situação 5", "pergunta": "Quanto tempo em média o cliente fica na loja desde sua entrada até a finalização da compra?", "dupla": 0}
+{"id": "T087", "autor": "P10", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "1. Quais são os produtos e categorias que mais vendem? Quero saber também quais estão com desempenho ruim e se existe alguma mudança nesse comportamento ao longo dos anos", "dupla": 0}
+{"id": "T088", "autor": "P10", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "2. Como estão as vendas da loja de 2023 até 2026? Compare o faturamento de cada ano, identifique os períodos de maior e menor venda e me diga se estamos crescendo ou perdendo receita.", "dupla": 0}
+{"id": "T089", "autor": "P10", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "3. Qual canal de venda traz mais faturamento: loja física, site, marketplace ou WhatsApp? E qual apresenta maior crescimento?", "dupla": 0}
+{"id": "T090", "autor": "P10", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "10. Se você tivesse que me dar três recomendações práticas para aumentar o faturamento e melhorar os resultados da loja em 2027, considerando todo o histórico de vendas, quais seriam?", "dupla": 0}
+{"id": "T091", "autor": "P10", "amostra": "cobertura planejada", "origem": "bloco B, situação 1", "pergunta": "Quais são os clientes mais importantes da loja considerando o valor total gasto, a frequência de compras e a recorrência ao longo dos anos?", "dupla": 0}
+{"id": "T092", "autor": "P10", "amostra": "cobertura planejada", "origem": "bloco B, situação 2", "pergunta": "Como foi o desempenho do vendedor ao longo do período?", "dupla": 0}
+{"id": "T093", "autor": "P10", "amostra": "cobertura planejada", "origem": "bloco B, situação 3", "pergunta": "Quais produtos estão há mais tempo sem registrar nenhuma venda? Liste os itens parados, a última data de venda e a categoria de cada um.", "dupla": 0}
+{"id": "T094", "autor": "P10", "amostra": "cobertura planejada", "origem": "bloco B, situação 4", "pergunta": "Compare as vendas do primeiro semestre de 2025 com as do primeiro semestre de 2026. Quero ver as diferenças de faturamento, quantidade de vendas, produtos mais vendidos e canais de venda.", "dupla": 0}
+{"id": "T095", "autor": "P10", "amostra": "cobertura planejada", "origem": "bloco B, situação 5", "pergunta": "Quais foram os produtos mais vendidos e quanto faturamos este mês?", "dupla": 0}
+{"id": "T096", "autor": "P11", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Qual seria sua sugestão para melhorar as vendas", "dupla": 0}
+{"id": "T097", "autor": "P11", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual produto poderia ser destaque para vendas", "dupla": 0}
+{"id": "T098", "autor": "P11", "amostra": "cobertura planejada", "origem": "bloco A, situação 1", "pergunta": "Sim", "dupla": 0}
+{"id": "T099", "autor": "P11", "amostra": "cobertura planejada", "origem": "bloco A, situação 2", "pergunta": "Sim", "dupla": 0}
+{"id": "T100", "autor": "P11", "amostra": "cobertura planejada", "origem": "bloco A, situação 3", "pergunta": "Sim", "dupla": 0}
+{"id": "T101", "autor": "P11", "amostra": "cobertura planejada", "origem": "bloco A, situação 4", "pergunta": "Não", "dupla": 0}
+{"id": "T102", "autor": "P11", "amostra": "cobertura planejada", "origem": "bloco A, situação 5", "pergunta": "Não", "dupla": 0}
+{"id": "T103", "autor": "P12", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quanto tenho em estoque de pares de sapatos?", "dupla": 0}
+{"id": "T104", "autor": "P12", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Quantos pares tenho de numeração 35?", "dupla": 0}
+{"id": "T105", "autor": "P12", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Quanto pares tenho na cor preto?", "dupla": 0}
+{"id": "T106", "autor": "P12", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Quantos pares tenho na cor nudi?", "dupla": 0}
+{"id": "T107", "autor": "P12", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Quantos pares tenho com salto?", "dupla": 0}
+{"id": "T108", "autor": "P12", "amostra": "cobertura planejada", "origem": "bloco B, situação 1", "pergunta": "Quais clientes compram com frequência na loja?", "dupla": 0}
+{"id": "T109", "autor": "P12", "amostra": "cobertura planejada", "origem": "bloco B, situação 2", "pergunta": "O vendedor Cláudio atendeu quantos clientes no dia?", "dupla": 0}
+{"id": "T110", "autor": "P12", "amostra": "cobertura planejada", "origem": "bloco B, situação 3", "pergunta": "Quais intes não vendemos nessa semana?", "dupla": 0}
+{"id": "T111", "autor": "P12", "amostra": "cobertura planejada", "origem": "bloco B, situação 4", "pergunta": "Quando vendemos mais no período manhã ou tarde?", "dupla": 0}
+{"id": "T112", "autor": "P12", "amostra": "cobertura planejada", "origem": "bloco B, situação 5", "pergunta": "Quero respostas rápidas", "dupla": 0}
+{"id": "T113", "autor": "P13", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Qual funcionário mais vendeu esse mês?", "dupla": 0}
+{"id": "T114", "autor": "P13", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Em qual forma do pagamento mais vendi?", "dupla": 0}
+{"id": "T115", "autor": "P13", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Em qual ano tive o maior faturamento?", "dupla": 0}
+{"id": "T116", "autor": "P13", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Quais foram os 5 clientes que mais compraram na minha loja esse mês?", "dupla": 0}
+{"id": "T117", "autor": "P13", "amostra": "cobertura planejada", "origem": "bloco A, situação 1", "pergunta": "Qual meu faturamento em abril?", "dupla": 0}
+{"id": "T118", "autor": "P13", "amostra": "cobertura planejada", "origem": "bloco A, situação 2", "pergunta": "Quais produtos mais vendi?", "dupla": 0}
+{"id": "T119", "autor": "P13", "amostra": "cobertura planejada", "origem": "bloco A, situação 3", "pergunta": "Qual o meu ticket médio?", "dupla": 0}
+{"id": "T120", "autor": "P13", "amostra": "cobertura planejada", "origem": "bloco A, situação 4", "pergunta": "Quantas vendas a loja fez em outubro?", "dupla": 0}
+{"id": "T121", "autor": "P14", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "quanto calçados vendo no ano", "dupla": 0}
+{"id": "T122", "autor": "P14", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "quantas vendas fiz no pix", "dupla": 0}
+{"id": "T123", "autor": "P14", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "quem compra no cartão de credito, normalmente parcela?", "dupla": 0}
+{"id": "T124", "autor": "P14", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "quanto faturei ao longo dos anos", "dupla": 0}
+{"id": "T125", "autor": "P14", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "qual canal de vendas mais fatura", "dupla": 0}
+{"id": "T126", "autor": "P14", "amostra": "cobertura planejada", "origem": "bloco C, situação 1", "pergunta": "quanto vendi em cada ano", "dupla": 0}
+{"id": "T127", "autor": "P14", "amostra": "cobertura planejada", "origem": "bloco C, situação 2", "pergunta": "vendo mais atravéz de qual canal de vendas", "dupla": 0}
+{"id": "T128", "autor": "P14", "amostra": "cobertura planejada", "origem": "bloco C, situação 3", "pergunta": "qual produto mais vendido", "dupla": 0}
+{"id": "T129", "autor": "P14", "amostra": "cobertura planejada", "origem": "bloco C, situação 4", "pergunta": "qual forma de pagamento preferida pelos clientes", "dupla": 0}
+{"id": "T130", "autor": "P14", "amostra": "cobertura planejada", "origem": "bloco C, situação 5", "pergunta": "historico de vendas neste ano", "dupla": 0}
+{"id": "T131", "autor": "P15", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Certo", "dupla": 0}
+{"id": "T132", "autor": "P15", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Certo", "dupla": 0}
+{"id": "T133", "autor": "P15", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Certo", "dupla": 0}
+{"id": "T134", "autor": "P15", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Certo", "dupla": 0}
+{"id": "T135", "autor": "P15", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Certo", "dupla": 0}
+{"id": "T136", "autor": "P15", "amostra": "cobertura planejada", "origem": "bloco A, situação 1", "pergunta": "Não", "dupla": 0}
+{"id": "T137", "autor": "P15", "amostra": "cobertura planejada", "origem": "bloco A, situação 2", "pergunta": "Não", "dupla": 0}
+{"id": "T138", "autor": "P15", "amostra": "cobertura planejada", "origem": "bloco A, situação 3", "pergunta": "Não", "dupla": 0}
+{"id": "T139", "autor": "P15", "amostra": "cobertura planejada", "origem": "bloco A, situação 4", "pergunta": "Não", "dupla": 0}
+{"id": "T140", "autor": "P15", "amostra": "cobertura planejada", "origem": "bloco A, situação 5", "pergunta": "Não", "dupla": 0}
+{"id": "T141", "autor": "P16", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "qual meu faturamento no mes de novembro?", "dupla": 0}
+{"id": "T142", "autor": "P16", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "qual o produto mais vendido ano passado", "dupla": 0}
+{"id": "T143", "autor": "P16", "amostra": "cobertura planejada", "origem": "bloco A, situação 1", "pergunta": "qual meu faturamento no primeiro trimestre do ano?", "dupla": 0}
+{"id": "T144", "autor": "P16", "amostra": "cobertura planejada", "origem": "bloco A, situação 2", "pergunta": "qual o produto mais vendido?", "dupla": 0}
+{"id": "T145", "autor": "P16", "amostra": "cobertura planejada", "origem": "bloco A, situação 3", "pergunta": "qual o valor medio gasto por cliente?", "dupla": 0}
+{"id": "T146", "autor": "P16", "amostra": "cobertura planejada", "origem": "bloco A, situação 4", "pergunta": "quantas vendas eu fiz no período x ao periodo y?", "dupla": 0}
+{"id": "T147", "autor": "P17", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quais foram os produtos mais vendidos da loja em 2026?", "dupla": 0}
+{"id": "T148", "autor": "P17", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual o faturamento anual da loja?", "dupla": 0}
+{"id": "T149", "autor": "P17", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Qual o faturamento de cada mês? E o mês que mais gera vendas?", "dupla": 0}
+{"id": "T150", "autor": "P17", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "A loja tem metas de vendas para os vendedores?", "dupla": 0}
+{"id": "T151", "autor": "P17", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Qual canal de venda mais utilizado pelos clientes?", "dupla": 0}
+{"id": "T152", "autor": "P17", "amostra": "cobertura planejada", "origem": "bloco C, situação 1", "pergunta": "Quais meses geram mais vendas? Os meses com feriados aumentam as vendas?", "dupla": 0}
+{"id": "T153", "autor": "P17", "amostra": "cobertura planejada", "origem": "bloco C, situação 2", "pergunta": "Por mal meio os clientes preferem comprar?", "dupla": 0}
+{"id": "T154", "autor": "P17", "amostra": "cobertura planejada", "origem": "bloco C, situação 3", "pergunta": "Uma planilha para ter o controle de qual produto vende mais", "dupla": 0}
+{"id": "T155", "autor": "P17", "amostra": "cobertura planejada", "origem": "bloco C, situação 4", "pergunta": "Qual método de pagamento é o mais usado na loja?", "dupla": 0}
+{"id": "T156", "autor": "P17", "amostra": "cobertura planejada", "origem": "bloco C, situação 5", "pergunta": "As vendas estão suprindo todos os gastos e me dando faturamento?", "dupla": 0}
+{"id": "T157", "autor": "P18", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "qual produto mais vendido de cada categoria?", "dupla": 0}
+{"id": "T158", "autor": "P18", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "qual vendedor teve a maior quantidade de vendas?", "dupla": 0}
+{"id": "T159", "autor": "P18", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "qual meio de pagamento traz mais dinheiro pro caixa?", "dupla": 0}
+{"id": "T160", "autor": "P18", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "qual ano mais faturei?", "dupla": 0}
+{"id": "T161", "autor": "P18", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "estamos faturando mais por qual canal de vendas?", "dupla": 0}
+{"id": "T162", "autor": "P18", "amostra": "cobertura planejada", "origem": "bloco B, situação 1", "pergunta": "qual a faturamento por faixa etaria?", "dupla": 0}
+{"id": "T163", "autor": "P18", "amostra": "cobertura planejada", "origem": "bloco B, situação 2", "pergunta": "qual vendedor mais trouxe lucro pra empresa?", "dupla": 0}
+{"id": "T164", "autor": "P18", "amostra": "cobertura planejada", "origem": "bloco B, situação 3", "pergunta": "quais produtos não estão tendo saida?", "dupla": 0}
+{"id": "T165", "autor": "P18", "amostra": "cobertura planejada", "origem": "bloco B, situação 4", "pergunta": "quanto faturei em 2025? e em 2026?", "dupla": 0}
+{"id": "T166", "autor": "P18", "amostra": "cobertura planejada", "origem": "bloco B, situação 5", "pergunta": "quanto lucrei esse ano?", "dupla": 0}
+{"id": "T167", "autor": "P19", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "qual ticket medio de cada ano?", "dupla": 0}
+{"id": "T168", "autor": "P19", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "qual ticket medio de cada meio de pagamento?", "dupla": 0}
+{"id": "T169", "autor": "P19", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "qual ticket medio para cada vendedor?", "dupla": 0}
+{"id": "T170", "autor": "P19", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "qual canal vende maior quantidade de itens?", "dupla": 0}
+{"id": "T171", "autor": "P19", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "loja fisica vende mais que outros canais?", "dupla": 0}
+{"id": "T172", "autor": "P19", "amostra": "cobertura planejada", "origem": "bloco C, situação 1", "pergunta": "qual faturamento em épocas sazonais", "dupla": 0}
+{"id": "T173", "autor": "P19", "amostra": "cobertura planejada", "origem": "bloco C, situação 2", "pergunta": "qual canal mais vende", "dupla": 0}
+{"id": "T174", "autor": "P19", "amostra": "cobertura planejada", "origem": "bloco C, situação 3", "pergunta": "qual produto mais vendido", "dupla": 0}
+{"id": "T175", "autor": "P19", "amostra": "cobertura planejada", "origem": "bloco C, situação 4", "pergunta": "os clientes preferem pagar utilizando qual forma", "dupla": 0}
+{"id": "T176", "autor": "P19", "amostra": "cobertura planejada", "origem": "bloco C, situação 5", "pergunta": "evolutivo de vendas", "dupla": 0}
+{"id": "T177", "autor": "P20", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Como faço para aumentar minhas vendas?", "dupla": 0}
+{"id": "T178", "autor": "P20", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual a melhor forma de diminuir o crédito?", "dupla": 0}
+{"id": "T179", "autor": "P20", "amostra": "cobertura planejada", "origem": "bloco B, situação 1", "pergunta": "Os que mais compram", "dupla": 0}
+{"id": "T180", "autor": "P20", "amostra": "cobertura planejada", "origem": "bloco B, situação 2", "pergunta": "Se atendeu bem o cliente", "dupla": 0}
+{"id": "T181", "autor": "P21", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quais foram os 5 produtos mais vendidos?", "dupla": 0}
+{"id": "T182", "autor": "P21", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual canal atraiu mais clientes?", "dupla": 0}
+{"id": "T183", "autor": "P21", "amostra": "cobertura planejada", "origem": "bloco B, situação 1", "pergunta": "Quais clientes compram com mais frequência?", "dupla": 0}
+{"id": "T184", "autor": "P21", "amostra": "cobertura planejada", "origem": "bloco B, situação 2", "pergunta": "Como (tal vendedor) desempenhou sua função?", "dupla": 0}
+{"id": "T185", "autor": "P21", "amostra": "cobertura planejada", "origem": "bloco B, situação 3", "pergunta": "Quais produtos saíram menos?", "dupla": 0}
+{"id": "T186", "autor": "P21", "amostra": "cobertura planejada", "origem": "bloco B, situação 4", "pergunta": "Compare x período com y período", "dupla": 0}
+{"id": "T187", "autor": "P21", "amostra": "cobertura planejada", "origem": "bloco B, situação 5", "pergunta": "Como estão indo as vendas?", "dupla": 0}
+{"id": "T188", "autor": "P22", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quanto foi o aumento nas vendas este mês em relação ao mês passado?", "dupla": 0}
+{"id": "T189", "autor": "P22", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual a trend do momento para a gente investir?", "dupla": 0}
+{"id": "T190", "autor": "P22", "amostra": "cobertura planejada", "origem": "bloco B, situação 1", "pergunta": "A dona cleide ainda compra com a gente? ela ainda é uma das mais fiéis da loja?", "dupla": 0}
+{"id": "T191", "autor": "P22", "amostra": "cobertura planejada", "origem": "bloco B, situação 2", "pergunta": "Eai (fulano) como estão as coisas essa semana?", "dupla": 0}
+{"id": "T192", "autor": "P22", "amostra": "cobertura planejada", "origem": "bloco B, situação 3", "pergunta": "(Fulano) olha aí no estoque o que tá parado a muito tempo pra gente fazer um saldo e ver se desova", "dupla": 0}
+{"id": "T193", "autor": "P23", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quais são os produtos mais vendidos da loja e quais apresentam maior faturamento, independentemente da quantidade de unidades vendidas?", "dupla": 0}
+{"id": "T194", "autor": "P23", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual forma de pagamento é mais utilizada pelos clientes e qual representa o maior valor em vendas?", "dupla": 0}
+{"id": "T195", "autor": "P23", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Quem são os clientes que mais compram na loja e qual é o valor total gasto por cada um?", "dupla": 0}
+{"id": "T196", "autor": "P23", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Existe algum vendedor que apresenta desempenho significativamente superior aos demais? Compare a quantidade de vendas e o faturamento individual.", "dupla": 0}
+{"id": "T197", "autor": "P23", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Quais são os períodos do ano em que a loja apresenta maior volume de vendas e quais categorias mais contribuem para esses resultados?", "dupla": 0}
+{"id": "T198", "autor": "P23", "amostra": "cobertura planejada", "origem": "bloco B, situação 1", "pergunta": "Quais são os clientes que mais compram na loja e quanto cada um já gastou?", "dupla": 0}
+{"id": "T199", "autor": "P23", "amostra": "cobertura planejada", "origem": "bloco B, situação 2", "pergunta": "Como foi o desempenho do vendedor em quantidade de vendas e faturamento?", "dupla": 0}
+{"id": "T200", "autor": "P23", "amostra": "cobertura planejada", "origem": "bloco B, situação 3", "pergunta": "Quais produtos estão há mais tempo sem vender?", "dupla": 0}
+{"id": "T201", "autor": "P23", "amostra": "cobertura planejada", "origem": "bloco B, situação 4", "pergunta": "Compare as vendas do primeiro semestre de 2025 com o primeiro semestre de 2026. Quais foram as principais diferenças?", "dupla": 0}
+{"id": "T202", "autor": "P23", "amostra": "cobertura planejada", "origem": "bloco B, situação 5", "pergunta": "Quanto vendemos hoje?", "dupla": 0}
+{"id": "T203", "autor": "P24", "amostra": "natural", "origem": "Parte 1, 1ª pergunta", "pergunta": "Quais são os canais onde mais somos contatados?", "dupla": 0}
+{"id": "T204", "autor": "P24", "amostra": "natural", "origem": "Parte 1, 2ª pergunta", "pergunta": "Qual categoria de produto não estamos conseguindo vender?", "dupla": 0}
+{"id": "T205", "autor": "P24", "amostra": "natural", "origem": "Parte 1, 3ª pergunta", "pergunta": "Quais são os principais clientes que compram na loja de forma recorrente?", "dupla": 0}
+{"id": "T206", "autor": "P24", "amostra": "natural", "origem": "Parte 1, 4ª pergunta", "pergunta": "Como esta a relação das vendas do ano passado comparadas com esse ano?", "dupla": 0}
+{"id": "T207", "autor": "P24", "amostra": "natural", "origem": "Parte 1, 5ª pergunta", "pergunta": "Tem algum vendedor da equipe desanimado ou infeliz?", "dupla": 0}
+{"id": "T208", "autor": "P24", "amostra": "cobertura planejada", "origem": "bloco A, situação 1", "pergunta": "Você conseguiria checar pra mim por favor quanto recebemos com vendas no período de Janeiro/26?", "dupla": 0}
+{"id": "T209", "autor": "P24", "amostra": "cobertura planejada", "origem": "bloco A, situação 2", "pergunta": "Você saberia me dizer quais são os itens que mais saem?", "dupla": 0}
+{"id": "T210", "autor": "P24", "amostra": "cobertura planejada", "origem": "bloco A, situação 3", "pergunta": "Se você pensar em quanto recebe com cada venda, qual o valor total que mais aparece?", "dupla": 0}
+{"id": "T211", "autor": "P24", "amostra": "cobertura planejada", "origem": "bloco A, situação 4", "pergunta": "Sabe me dizer quanto vendemos em Jan/26 por favor?", "dupla": 0}
+{"id": "T212", "autor": "P24", "amostra": "cobertura planejada", "origem": "bloco A, situação 5", "pergunta": "Você se lembra de quantas vendas a pessoa X ajudou a fazer?", "dupla": 0}

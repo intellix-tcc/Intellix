@@ -1,11 +1,11 @@
 # Manual de rotulação
 
-O grupo todo rotula. Cada pergunta vai para uma dupla, e as duas pessoas rotulam sem ver o trabalho uma da outra.
+Amanda e Ilana rotulam todas as perguntas, cada uma sem ver o trabalho da outra.
 
 ## Como trabalhar
 
 1. Leia o manual inteiro antes de abrir a planilha.
-2. Rotule sozinho, sem conversar com o grupo sobre as perguntas e sem usar IA.
+2. Rotule sozinha, sem conversar com ninguém sobre as perguntas e sem usar IA.
 3. Não teste as perguntas no Intellix. O rótulo é o que o sistema deveria fazer, não o que ele faz.
 4. Preencha só as colunas amarelas. Decisão, Classe e Clareza são obrigatórias em todas as linhas.
 5. Na dúvida, escolha a opção mais próxima e explique em Observação.

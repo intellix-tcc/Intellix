@@ -27,10 +27,10 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 AQUI = Path(__file__).resolve().parent
 RAIZ, DADOS, SAIDA = AQUI.parent, AQUI / "dados", AQUI / "saida"
-# O grupo todo rotula: cada pergunta vai para uma dupla, e as duas pessoas da
+# Cada pergunta vai para uma dupla, e as duas pessoas da
 # dupla rotulam sem ver o trabalho uma da outra. Para mudar as duplas, altere
 # aqui ANTES de gerar as planilhas.
-DUPLAS = (("Amanda", "Erik"), ("Ilana", "Maria Luiza"))
+DUPLAS = (("Amanda", "Ilana"),)
 
 DECISOES = ["Responder", "Recusar", "Pedir esclarecimento"]
 CLASSES = ["total_vendas_periodo", "top_produtos", "ticket_medio", "quantidade_vendas", "top_clientes",
@@ -41,9 +41,12 @@ TIPOS = ["Clara", "Ambígua", "Incompleta"]
 TRECHOS = ["PERIODO", "DATA", "PRODUTO", "CATEGORIA", "CLIENTE", "VENDEDOR", "CANAL", "PAGAMENTO", "NUMERO"]
 DATAS = ["Início", "Fim", "Início 2", "Fim 2"]
 COLUNAS = ["id", "Pergunta", "Decisão", "Classe", "Clareza"] + DATAS + [f"Trecho {t}" for t in TRECHOS] + ["Outra classe possível", "Observação"]
-AMOSTRA = [("Pergunta livre", "natural"), ("Pergunta com pressa", "cobertura planejada"),
-           ("Pergunta sobre um produto", "cobertura planejada"), ("Pergunta além", "cobertura planejada"),
-           ("Situação", "cobertura planejada")]
+# Colunas do formulário usado na coleta (criar_formulario_intellix.gs): a Parte 1 tem até cinco
+# perguntas livres (amostra natural) e a Parte 2, cinco situações de um dos três blocos, escolhido
+# pelo mês de aniversário (amostra de cobertura planejada).
+AMOSTRA = [("Parte 1", "natural"), ("bloco", "cobertura planejada")]
+ACEITE, EQUIPE, EMAIL, MES = "Declaro que tenho 18 anos", "Você faz parte da equipe", "Seu e-mail", "Em que mês"
+BLOCOS = {"Janeiro": "bloco A", "Maio": "bloco B", "Setembro": "bloco C"}
 
 
 def chave(t):
@@ -68,22 +71,30 @@ def arquivo_rotulos(nome):
 
 # ----------------------------------------------------------------- 1. planilhas
 def planilhas(arquivo):
+    """Lê o CSV baixado do Forms (que tem e-mails e NÃO vai ao repositório) e aplica as regras de inclusão:
+    aceite do termo; quem marcou que faz parte da equipe é excluído; campos vazios não viram pergunta.
+    Os e-mails viram códigos de autor (P01, P02...) e não são gravados."""
     with open(arquivo, encoding="utf-8-sig", newline="") as f:
         linhas = list(csv.DictReader(f))
-    aceite = next(c for c in linhas[0] if c.startswith("Você tem 18 anos"))
-    recusas = [x for x in linhas if not x[aceite].startswith("Sim")]
-    perguntas, vazias = [], 0
-    for n, x in enumerate((x for x in linhas if x[aceite].startswith("Sim")), 1):
-        for col, txt in x.items():
-            am = next((a for pref, a in AMOSTRA if col.startswith(pref)), None)
-            if am is None:
+    col = lambda pref: next(c for c in linhas[0] if c.startswith(pref))
+    aceite, equipe, email, mes = col(ACEITE), col(EQUIPE), col(EMAIL), col(MES)
+    sem_aceite = [x for x in linhas if not x[aceite].startswith("Concordo")]
+    da_equipe = [x for x in linhas if x[aceite].startswith("Concordo") and x[equipe].strip() == "Sim"]
+    validos = [x for x in linhas if x[aceite].startswith("Concordo") and x[equipe].strip() != "Sim"]
+    autores, perguntas, vazias = {}, [], 0
+    for x in validos:
+        autor = autores.setdefault(x[email].strip().lower(), f"P{len(autores) + 1:02d}")
+        bloco = next(b for m, b in BLOCOS.items() if x[mes].startswith(m))
+        for c, txt in x.items():
+            am = next((a for pref, a in AMOSTRA if c.startswith(pref)), None)
+            if am is None or (am != "natural" and not c.startswith(bloco)):
                 continue
             txt = " ".join((txt or "").split())
             if not txt:
-                vazias += not col.startswith("Situação")  # cada pessoa só vê um dos três grupos
+                vazias += 1
                 continue
-            perguntas.append({"id": f"T{len(perguntas) + 1:03d}", "autor": f"P{n:02d}", "amostra": am,
-                              "origem": col, "pergunta": txt})
+            perguntas.append({"id": f"T{len(perguntas) + 1:03d}", "autor": autor, "amostra": am,
+                              "origem": c, "pergunta": txt})
     # cada dupla recebe a mesma quantidade de cada campo do formulário
     for k, q in enumerate(sorted(perguntas, key=lambda z: (z["origem"], z["autor"]))):
         q["dupla"] = k % len(DUPLAS)
@@ -93,8 +104,17 @@ def planilhas(arquivo):
         random.Random(2026 + k).shuffle(ordem)   # ordens diferentes, sem mostrar autor nem origem
         planilha(arquivo_rotulos(nome), nome, [{"id": q["id"], "Pergunta": q["pergunta"]} for q in ordem])
         print(f"{arquivo_rotulos(nome).name}: {len(ordem)} perguntas")
-    print(f"{len(linhas)} envios, {len(recusas)} sem aceite; {len(perguntas)} perguntas de "
-          f"{len({q['autor'] for q in perguntas})} pessoas; {vazias} campos vazios")
+    por = Counter(q["amostra"] for q in perguntas)
+    resumo = [f"# Preparação das perguntas ({dt.datetime.now():%d/%m/%Y %H:%M})", "",
+              f"- Arquivo de origem (SHA-256): `{hashlib.sha256(open(arquivo, 'rb').read()).hexdigest()}`",
+              f"- Envios: {len(linhas)}; sem aceite do termo: {len(sem_aceite)}; "
+              f"excluídos por marcar que fazem parte da equipe: {len(da_equipe)}",
+              f"- Envios válidos: {len(validos)}, de {len(autores)} participantes",
+              f"- Perguntas: {len(perguntas)} (natural: {por['natural']}; "
+              f"cobertura planejada: {por['cobertura planejada']}); campos vazios: {vazias}"]
+    SAIDA.mkdir(exist_ok=True)
+    (SAIDA / "preparacao.md").write_text("\n".join(resumo) + "\n", encoding="utf-8")
+    print("\n".join(resumo[2:]))
 
 
 def planilha(caminho, titulo, linhas, extras=()):
