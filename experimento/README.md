@@ -29,6 +29,7 @@ python figuras.py --saida saida               # 8. matrizes de confusão e gráf
 
 - `dados_dev.py`: conjunto de desenvolvimento, com 437 perguntas anteriores à coleta.
 - `comparar_detectores.py`: validação cruzada usada para escolher o desenho do detector.
+- `analise_falhas.py`: levantamentos da seção 5.10.6 do TC, feitos depois da execução; grava `saida/analise_falhas.md`. Não precisa de banco de dados.
 - `dados/ensaio_148.jsonl`: as 148 perguntas de novembro no formato do avaliador. Serve só para diagnóstico: o detector foi ajustado com elas, então os resultados de C e D nesse conjunto são otimistas.
 
-A versão de `detector_escopo.json` anterior ao congelamento é um ensaio. O passo 6 a grava de novo; com os mesmos dados de desenvolvimento, o arquivo sai idêntico.
+Os pesos de `detector_escopo.json` foram gravados em 16/12/2026 (commit `dffbe44`), antes da coleta, e não mudaram até a execução. O passo 6 refaz o arquivo a partir dos mesmos dados de desenvolvimento. Em outro ambiente, só o último dígito do viés pode mudar: com scikit-learn 1.5.2 e Python 3.13, a diferença foi de 1e-16, com os mesmos pesos arredondados e nenhuma decisão diferente nas 208 perguntas.
