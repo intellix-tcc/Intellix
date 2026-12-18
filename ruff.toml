@@ -1,0 +1,5 @@
+# O detector de fora do escopo é mantido exatamente como foi executado no
+# experimento de 17/12/2026 (seção 4.13 do TC), por isso a regra que sugere
+# itertools.pairwise não é aplicada a ele. O comportamento seria o mesmo.
+[lint.per-file-ignores]
+"backend/app/nlu/detector_escopo.py" = ["RUF007"]
