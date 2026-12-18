@@ -1,8 +1,8 @@
 # Orientações da professora: o que está feito e o que falta
 
-Situação em 17/12/2026, à noite. Cada ponto do PDF “Intellix — Adequação do TC científico” foi conferido contra:
+Situação em 18/12/2026. A primeira conferência foi feita em 17/12, à noite. Em 18/12, os pontos que dependiam só de texto ou de arquivo foram corrigidos e conferidos de novo (ver “O que mudou em 18/12”). Cada ponto do PDF “Intellix — Adequação do TC científico” foi conferido contra:
 
-- o Google Doc “TCC entrega final 19/12”, lido depois das edições de hoje;
+- o Google Doc “TCC entrega final 19/12”, lido depois das edições de 18/12;
 - o repositório `intellix-tcc/Intellix`, nas ramificações `main`, `experimento-abcd` e `experimento-analise-falhas`.
 
 Legenda:
@@ -16,34 +16,55 @@ Legenda:
 
 | Status | Pontos |
 |---|---:|
-| ✅ Atendido | 43 |
-| ⚠️ Em parte | 7 |
-| ❌ Falta | 3 |
+| ✅ Atendido | 50 |
+| ⚠️ Em parte | 2 |
+| ❌ Falta | 1 |
 | ⏳ Entrega | 3 |
 | **Total** | **56** |
 
 ## O que falta, por ordem de prioridade
 
-1. **❌ Evidências fora do endereço que a banca vai abrir.**
-   - Os Apêndices C e E mandam a banca para `https://github.com/intellix-tcc/Intellix`. Esse link abre a `main`.
-   - A `main` não tem a pasta `experimento/` nem o código do detector (`detector_escopo.py` e `detector_escopo.json`). Tudo isso está só na `experimento-abcd`.
-   - O programa citado na 5.10.6 (`experimento/analise_falhas.py`) está só na `experimento-analise-falhas`.
-   - O que fazer: levar a `experimento-analise-falhas` para a `experimento-abcd` e a `experimento-abcd` para a `main`, por pull request. Se não der tempo, citar no TC e no e-mail o link da ramificação: `https://github.com/intellix-tcc/Intellix/tree/experimento-abcd`.
-2. **⚠️ Conclusão sem a situação da meta de 80% e da validação em campo.** O PDF pede as duas coisas na conclusão (item 5, “Conclusão”, e item 6, “Conclusão”). Texto sugerido no item 5d abaixo.
-3. **⚠️ Revisão humana da 5.10.6.** O texto entrou hoje, redigido com apoio de IA. A declaração de IA afirma que ele “foi revisada e ajustada pelos autores”. Isso precisa ser verdade antes do envio.
-4. **❌ Formatação final.**
-   - Atualizar o sumário: ele ainda mostra a 5.10 na página 114 e o capítulo 6 na 116, mas a Tabela 18 já está na 123.
-   - Atualizar as listas de figuras, quadros e tabelas.
-   - Conferir “153 f.” na ficha catalográfica. A lista de quadros já põe o Quadro 16 na página 155.
-   - Preencher as duas datas `[PENDENTE]` da declaração de IA.
-5. **⚠️ Evidência dos detectores.** Os F1 de 0,837 e 0,865 citados na 4.13.3 não têm arquivo de saída no repositório. O Erik roda `comparar_detectores.py` e grava a saída em `experimento/saida/`.
-6. **⚠️ “74 perguntas sem período” (4.13.2).** O número não sai do gabarito congelado. Pelo gabarito, as perguntas a responder sem trecho de período são 85, e 78 delas usam o ano corrente. Quem calculou o 74 confere o critério ou corrige o número.
-7. **⏳ Envio.** E-mail aos dois endereços da orientação, com o PDF, o link do repositório (ver item 1), o link da pasta restrita e os nomes dos integrantes, até 23h59 de 19/12.
-8. **⚠️ Ajustes opcionais, de uma frase cada:**
-   - ablação da cabeça de entidades (2.2e);
-   - resultado do SHA-256 do SQL nas quatro configurações (6j);
-   - citação do método bootstrap (6b);
-   - agradecimentos (4a).
+1. **⚠️ Fazer o merge dos dois pull requests, nesta ordem:**
+   1. [#59](https://github.com/intellix-tcc/Intellix/pull/59), `experimento-analise-falhas` → `experimento-abcd`. Traz `analise_falhas.py`, a saída dos detectores e o `ruff.toml`.
+   2. [#60](https://github.com/intellix-tcc/Intellix/pull/60), `experimento-abcd` → `main`. Leva a pasta `experimento/` e o detector para a ramificação padrão, sem mudar a produção: o detector fica desligado por padrão.
+   - O Apêndice C já aponta para a ramificação `experimento-abcd`. Por isso o #59 é o que importa para a banca. Não apaguem essa ramificação.
+2. **⚠️ Revisão humana da 5.10.6 e das frases novas.** A declaração de IA diz que o texto “foi revisado e ajustado pelos autores”. Isso precisa ser verdade antes do envio.
+3. **❌ Formatação final, no Google Docs:**
+   - atualizar o sumário (clicar no sumário e em “Atualizar”);
+   - atualizar as páginas das listas de figuras, quadros e tabelas depois de gerar o PDF;
+   - conferir “153 f.” na ficha catalográfica (a lista de quadros já põe o Quadro 16 na página 155);
+   - preencher as duas datas `[PENDENTE]` da declaração de IA.
+4. **⏳ Envio.** E-mail aos dois endereços da orientação, até 23h59 de 19/12, com:
+   - o PDF;
+   - o link `https://github.com/intellix-tcc/Intellix/tree/experimento-abcd`;
+   - o link da pasta restrita, depois de o Erik trocar os integrantes para “Can view”;
+   - os nomes dos integrantes.
+5. **Decisão das avaliadoras (opcional).** Amanda e Ilana decidem se entra o parágrafo sobre os 9 rótulos (ver o fim deste arquivo).
+6. **Opcional, sem risco:** a frase dos Agradecimentos (item 4a).
+
+## O que mudou em 18/12
+
+No Google Doc, cada mudança foi conferida em uma nova leitura e aparece uma única vez:
+
+- **4.13.2:** tirado o “74”, que não sai do gabarito. O texto ficou “Nas perguntas a responder que não mencionavam período”.
+- **4.13.3:** citado o arquivo `experimento/saida/comparacao_detectores.txt`.
+- **4.13.5:** citação do bootstrap (Efron; Tibshirani, 1993).
+- **5.9:** citação do intervalo de Wilson (Wilson, 1927) e uma frase que separa o que as ablações mediram do que não mediram.
+- **Abertura da 5.10:** SHA-256 das consultas igual nas quatro configurações, e duas execuções idênticas, com o arquivo `resultados.md` como fonte.
+- **5.10.5:** “A rodada admitiu uma única interação por pergunta.”
+- **Capítulo 6:** novo parágrafo, depois da resposta à pergunta, com a situação da meta de 80% e a ausência de validação com usuários.
+- **Referências:**
+  - EFRON, B.; TIBSHIRANI, R. J. *An introduction to the bootstrap*. Chapman & Hall, 1993;
+  - WILSON, E. B. *Journal of the American Statistical Association*, v. 22, n. 158, 1927;
+  - as duas foram conferidas em catálogos de biblioteca e na editora, em ordem alfabética, no estilo das demais.
+- **Apêndice C:** o link das evidências agora abre a ramificação `experimento-abcd`.
+- **Tabelas 10 a 18:** cabeçalho repetido na quebra de página, como nas Tabelas 1 a 9 e 19.
+
+No repositório, na ramificação `experimento-analise-falhas`:
+
+- `experimento/saida/comparacao_detectores.txt`, gerado com `comparar_detectores.py`. Os números batem com a 4.13.3, e duas execuções dão o mesmo arquivo.
+- Linha correspondente em `experimento/EVIDENCIAS.md`.
+- `ruff.toml`: o lint da CI passa sem alterar o arquivo do detector usado no experimento.
 
 ---
 
@@ -51,12 +72,12 @@ Legenda:
 
 - ⏳ **Ea. Entrega até 23h59 de 19/12/2026.**
   - Por quê: ainda não foi enviada.
-  - O que fazer: enviar com folga, depois dos itens 1 a 6 da lista de prioridades.
+  - O que fazer: enviar com folga, depois dos itens 1 a 3 da lista de prioridades.
 - ⏳ **Eb. Enviar aos dois e-mails da orientação.**
   - Por quê: ainda não foi enviado.
 - ⏳ **Ec. Identificar o projeto e os integrantes no e-mail, com anexos ou links das evidências.**
   - Por quê: ainda não foi enviado.
-  - Atenção: o link do repositório precisa abrir uma ramificação que tenha a pasta `experimento/` (item 1 das prioridades).
+  - Link do repositório: `https://github.com/intellix-tcc/Intellix/tree/experimento-abcd`, o mesmo do Apêndice C.
   - A pasta restrita do OneDrive também vai no e-mail. Antes disso, o Erik troca os integrantes de editor para “Can view”.
   - Para o corpo do e-mail, este arquivo pode virar o “quadro de atendimento às orientações” sugerido no status.
 
@@ -122,12 +143,11 @@ Legenda:
     - o texto diz que o modelo avaliado é o 1.2.1;
     - a 4.13.3 agora diz que a produção corresponde à configuração B com os pesos 1.2.0;
     - a 5.9 documenta a sobreposição do 1.2.0 (9 frases) e a limpeza do 1.2.1.
-- ⚠️ **2.1j. Gabarito com ação, intenção, entidades, filtros, período e valor, este conferido fora do SQL do sistema.**
+- ✅ **2.1j. Gabarito com ação, intenção, entidades, filtros, período e valor, este conferido fora do SQL do sistema.**
   - Onde: 4.13.2.
   - Arquivos: `experimento/dados/gabarito.jsonl` e `scripts/gabarito_numerico.py`, que recalcula os valores em Python, sem SQL, a partir da mesma base com semente 42.
   - Por que está atendido: todos os campos estão no gabarito, e o valor vem de um procedimento independente.
-  - Por que é só em parte: a 4.13.2 diz “Nas 74 perguntas a responder que não mencionavam período”, e esse número não sai do gabarito. Pelo gabarito, são 85 perguntas a responder sem trecho de período, e 78 delas com o ano corrente.
-  - O que fazer: quem calculou o 74 confere o critério ou corrige o número.
+  - Corrigido em 18/12: a 4.13.2 dizia “Nas 74 perguntas a responder que não mencionavam período”, e esse número não sai do gabarito. Pelo gabarito, são 85 perguntas a responder sem trecho de período, e 78 delas com o ano corrente. O número foi retirado, e a regra continua descrita.
 - ✅ **2.1k. Dois avaliadores independentes, concordância antes do consenso e registro das divergências.**
   - Onde: 4.13.2, 5.10.1 e Tabela 11.
   - Arquivos: `rotulos_Amanda.xlsx`, `rotulos_Ilana.xlsx`, `consenso.xlsx` e `concordancia.md`.
@@ -147,15 +167,14 @@ Legenda:
   - Onde: 4.13.5.
   - Arquivo: `experimento/saida/resultados.md`, com pesos 1.2.1 e seu SHA-256, detector com SHA-256 e corte de 0,5, limiar de 0,70, semente 42, Python 3.12, PyTorch 2.4.1 e PostgreSQL 16.
   - Por quê: está tudo registrado.
-  - Atenção: só na `experimento-abcd` (item 1 das prioridades).
+  - Atenção: hoje só na `experimento-abcd`, que é a ramificação citada no Apêndice C. Na `main`, depois do merge do #60.
 - ✅ **2.2d. Rodada assistida separada, com o número de interações.**
   - Onde: último parágrafo da 5.10.5.
   - Por quê: A fez 12 pedidos de confirmação e D fez 9, com uma interação cada. Os resultados aparecem à parte das Tabelas 17 e 18.
-  - Opcional: escrever “uma interação por pergunta” com todas as letras.
-- ⚠️ **2.2e. (Opcional) Ablação da cabeça de entidades: separar o efeito na extração, na sugestão de entidades e no valor depois da confirmação.**
+  - Desde 18/12 o texto diz: “A rodada admitiu uma única interação por pergunta.”
+- ✅ **2.2e. (Opcional) Ablação da cabeça de entidades: separar o efeito na extração, na sugestão de entidades e no valor depois da confirmação.**
   - Onde: 5.9.
-  - Por que é só em parte: a 5.9 mede o efeito no valor (7 de 24 com e sem a cabeça) e no acerto conjunto. Não separa a extração da sugestão. A sugestão de entidades nem existia na versão avaliada, e a ablação não faz parte do experimento A a D.
-  - O que fazer, se quiserem fechar o ponto: uma frase na 5.9 dizendo que a ablação mediu só o valor devolvido, e que o efeito na sugestão não foi medido porque a sugestão veio depois.
+  - Por quê: a 5.9 mede o efeito no valor (7 de 24 com e sem a cabeça) e no acerto conjunto. Desde 18/12, uma frase no fim da discussão separa o que foi medido (extração e valor sem interação, efeito nulo) do que não foi (sugestão de entidades e valor após confirmação, que vieram depois). A frase diz também que as ablações não fazem parte do experimento da 4.13.
 
 ## 3. Métricas obrigatórias e critérios de acerto
 
@@ -186,14 +205,13 @@ Legenda:
 - ✅ **3.1b. Análise das falhas por categoria e evidências que sustentam a hipótese ou a deixam inconclusiva.**
   - Onde: 5.10.6, colada hoje, e capítulo 6.
   - Por quê: a 5.10.6 trata das 18 respostas de uma palavra, da troca de erros entre A e D, da regra de pontuação, do custo do detector, da origem misturada com o rótulo, da palavra “loja”, dos pedidos fora do escopo, das ambíguas, das falhas do modelo, dos sinônimos e das entidades.
-  - Atenção: os autores precisam revisar o texto (item 3 das prioridades).
+  - Atenção: os autores precisam revisar o texto (item 2 das prioridades).
 - ✅ **3.1c. Separar os 88% de regressão dos 43% e 51% e usar a comparação controlada para o efeito.**
   - Onde: Introdução, abertura do capítulo 5, 5.8 e 5.9.
   - Por quê: o texto diz que são amostras e versões diferentes, e o efeito vem só da 5.10.
 - ✅ **3.1d. Se mantiverem a meta de 80%, dizer a métrica e a população.**
   - Onde: Quadro 12 (“A meta vale para esse repertório, e não para perguntas livres”) e 5.9.
-  - Por quê: a meta ficou presa à bateria de regressão.
-  - Atenção: a conclusão ainda não diz a situação da meta (item 5d).
+  - Por quê: a meta ficou presa à bateria de regressão. Desde 18/12, a conclusão também diz a situação da meta (item 5d).
 
 ## 4. Validação com o público-alvo
 
@@ -220,57 +238,59 @@ Legenda:
 - ✅ **5c. Resultados e discussão: precisão, revocação, F1, suporte, matrizes, comparação, intervalos, ponta a ponta e análise de erros.**
   - Onde: 5.10.1 a 5.10.6.
   - Por quê: estão todos.
-- ⚠️ **5d. Conclusão: resposta à pergunta, limites da generalização e situação da meta de desempenho e da validação em campo.**
+- ✅ **5d. Conclusão: resposta à pergunta, limites da generalização e situação da meta de desempenho e da validação em campo.**
   - Onde: capítulo 6.
-  - O que está lá: a resposta à pergunta (2º parágrafo), os objetivos (4º) e os limites (5º).
-  - O que falta: a meta de 80% e a validação em campo. O plano de 16/12 previa uma frase para cada uma.
-  - Texto sugerido, para o fim do 5º parágrafo. Todos os números estão no TC:
-    > A meta de 80% de acerto funcional, definida para o repertório de cem perguntas usado nas correções, foi atingida nesse repertório (88%), mas não mede a generalização. Nas perguntas inéditas do experimento, a medida mais próxima, o acerto global das decisões, foi de 47,6% na configuração A e de 55,3% na D. O trabalho não incluiu validação com usuários, e as conclusões valem para a avaliação técnica aqui descrita.
-- ❌ **5e. Apêndices e evidências suficientes para reproduzir os indicadores, com as condições de conferência se houver restrição.**
+  - O que está lá: a resposta à pergunta, os objetivos e os limites. Desde 18/12, há também um parágrafo sobre a meta e a validação em campo, logo antes do parágrafo das limitações:
+    > Quanto à meta de desempenho, os 80% de acerto funcional foram definidos para o repertório de cem perguntas usado nas correções e foram atingidos nesse repertório (88%), mas esse valor não mede a generalização. Nas perguntas inéditas do experimento, a medida mais próxima, o acerto global das decisões, foi de 47,6% na configuração A e de 55,3% na D. O trabalho não incluiu validação com usuários, e as conclusões valem para a avaliação técnica aqui descrita.
+  - Os números conferem com `resultados.md` (99/208 e 115/208) e com a Tabela 8.
+- ⚠️ **5e. Apêndices e evidências suficientes para reproduzir os indicadores, com as condições de conferência se houver restrição.**
   - Onde: Apêndices C e E e a pasta `experimento/` do repositório.
   - O que está pronto:
     - o conteúdo existe: versões, scripts, registros por pergunta, gabarito, saídas e `EVIDENCIAS.md`;
     - a restrição (arquivo com e-mails) está documentada no Apêndice C, com pasta restrita para a banca.
-  - Por que está marcado como falta: o link do TC abre a `main`, que não tem nada disso. Ver o item 1 das prioridades. Também faltam a saída da comparação dos detectores (item 5 das prioridades) e o `analise_falhas.py` na ramificação que a banca vai ver.
+  - Desde 18/12, o Apêndice C aponta para `https://github.com/intellix-tcc/Intellix/tree/experimento-abcd`, que tem a pasta `experimento/` e o detector. A saída da comparação dos detectores foi gerada.
+  - Por que ainda está em parte: `analise_falhas.py` e `comparacao_detectores.txt` só chegam à `experimento-abcd` com o merge do [#59](https://github.com/intellix-tcc/Intellix/pull/59). Depois desse merge, o ponto fica ✅.
 
 ## 6. Avaliação final (critérios da banca)
 
 - ✅ **6a. Enquadramento científico.**
   - Por quê: ver 1c a 1h.
-- ⚠️ **6b. Base conceitual: classificação de intenções, entidades, fora do escopo e escolha das métricas.**
+- ✅ **6b. Base conceitual: classificação de intenções, entidades, fora do escopo e escolha das métricas.**
   - Onde: 3.4, 3.9 e 3.10.
   - Por que está atendido: os quatro temas estão fundamentados, com Jurafsky e Martin, Larson et al., Goo et al., Cohen, e Artstein e Poesio.
-  - Por que é só em parte: o bootstrap por autor, que sustenta toda a inferência, não tem citação. O intervalo de Wilson, usado na 5.9, também não.
-  - O que fazer: citar uma fonte do bootstrap. Por exemplo, EFRON, Bradley; TIBSHIRANI, Robert J. *An introduction to the bootstrap*. New York: Chapman & Hall, 1993. Conferir na fonte antes de incluir.
+  - Desde 18/12, o bootstrap cita Efron e Tibshirani (1993), na 4.13.5, e o intervalo de Wilson cita Wilson (1927), na 5.9. As duas obras estão nas Referências.
 - ✅ **6c. Amostra inédita.**
   - Por quê: ver 2.1a a 2.1e.
 - ✅ **6d. Independência dos conjuntos.**
   - Por quê: ver 2.1f a 2.1i.
-- ⚠️ **6e. Gabarito de referência.**
-  - Por quê: ver 2.1j e 2.1k. O ponto em aberto é o número 74 da 4.13.2.
+- ✅ **6e. Gabarito de referência.**
+  - Por quê: ver 2.1j e 2.1k.
 - ✅ **6f. Comparação experimental.**
   - Por quê: ver 2.2a e 2.2b.
-- ❌ **6g. Reprodutibilidade, com acesso às evidências pela banca.**
-  - Por quê: ver 5e. Tudo está registrado, mas não no endereço que o TC indica.
+- ⚠️ **6g. Reprodutibilidade, com acesso às evidências pela banca.**
+  - Por quê: ver 5e. O endereço do TC já está certo. Falta o merge do #59.
 - ✅ **6h. Precisão, revocação e F1.**
   - Por quê: ver 3a a 3d.
 - ✅ **6i. Validação ponta a ponta.**
   - Por quê: ver 3e e 3f.
-- ⚠️ **6j. Interação e determinismo: resposta inicial separada da resposta após confirmação, com evidência de que o SQL e as regras foram preservados.**
+- ✅ **6j. Interação e determinismo: resposta inicial separada da resposta após confirmação, com evidência de que o SQL e as regras foram preservados.**
   - Por que está atendido: a rodada assistida é separada (2.2d). O SHA-256 do arquivo de consultas é o mesmo nas quatro configurações (`resultados.md`). O teste `backend/tests/test_experimento_abcd.py` confere que as configurações diferem só nas duas chaves, a dos sinônimos e a do detector.
-  - Por que é só em parte: a 4.13.5 diz que o SHA “é registrado”, mas a 5.10 não diz o resultado.
-  - O que fazer: uma frase na abertura da 5.10: “O resumo SHA-256 do arquivo de consultas foi o mesmo nas quatro configurações.”
+  - Desde 18/12, a abertura da 5.10 diz o resultado: o SHA-256 do arquivo de consultas foi o mesmo nas quatro configurações, e as duas execuções de cada configuração foram idênticas.
 - ✅ **6k. Análise dos resultados: intervalos, falhas por categoria e 88% separado do teste inédito.**
   - Por quê: ver 3.1a a 3.1c.
-- ⚠️ **6l. Conclusão: pergunta, hipótese, meta de generalização, objetivos e limitações.**
-  - Por quê: falta a meta e a validação em campo. Ver 5d.
+- ✅ **6l. Conclusão: pergunta, hipótese, meta de generalização, objetivos e limitações.**
+  - Por quê: ver 5d.
 - ❌ **6m. Apresentação acadêmica: ABNT, seções, paginação, citações, referências, tabelas, figuras e revisão.**
-  - O que está pronto: tabelas e figuras numeradas e com fonte, numeração de página no cabeçalho, referências em ABNT e resumo dentro do limite.
-  - O que falta:
+  - O que está pronto:
+    - tabelas e figuras numeradas e com fonte;
+    - numeração de página no cabeçalho;
+    - referências em ABNT;
+    - resumo dentro do limite;
+    - desde 18/12, cabeçalho repetido em todas as tabelas.
+  - O que falta. A API do Google Docs não atualiza sumário nem números de página, então isso fica com o grupo:
     - sumário e listas desatualizados;
     - “153 f.” na ficha;
     - duas datas `[PENDENTE]`;
-    - cabeçalho da Tabela 13 na quebra de página e da Tabela 12 (“Exemplos”);
     - leitura completa por quem não escreveu cada parte.
 
 ---
