@@ -17,10 +17,12 @@ O arquivo original das respostas contém os e-mails dos participantes e não est
 | Coincidências entre conjuntos | `saida/auditoria_coincidencias.md` | Critério e quantidade | antes do congelamento |
 | Teste congelado antes dos ajustes | `dados/CONGELADO.json` e histórico do Git | SHA-256 e data do commit, anterior ao ajuste do detector | antes do ajuste |
 | Configurações A, B, C e D | `../backend/app/nlu/adaptador_modelo.py`, `../backend/tests/test_experimento_abcd.py` | Só as duas intervenções mudam | pronto |
-| Detector de fora do escopo | `ajustar_detector.py`, `comparar_detectores.py`, `dados_dev.py` | Dados e desenho usados no ajuste | pronto; ajuste final depois do congelamento |
+| Detector de fora do escopo | `ajustar_detector.py`, `comparar_detectores.py`, `dados_dev.py`, `../backend/app/nlu/detector_escopo.json` | Dados e desenho usados no ajuste. Os pesos foram gravados uma única vez, no commit `dffbe44` (16/12/2026, 12h49), antes do primeiro envio do formulário (14h11), e não mudaram depois: o SHA-256 `036511fd…` é o mesmo no commit e no cabeçalho de `saida/resultados.md` | pronto |
+| Comparação dos desenhos do detector (seção 4.13.3) | `comparar_detectores.py`, `saida/comparacao_detectores.txt` | Validação cruzada de dez partes, repetida dez vezes, só com os dados de desenvolvimento; resultados nas 148 externas: texto F1 0,849, rede 0,837, texto e rede 0,865, e recusa indevida de 0,202 com o texto. Gerado com Python 3.12, PyTorch 2.4.1 (CPU) e scikit-learn 1.5.2; duas execuções dão o mesmo arquivo | pronto |
 | SQL e parametrização preservados | cabeçalho de `saida/resultados.md`; `git diff main -- backend/app/sql backend/app/filtros.py backend/app/refino.py` | SHA-256 das consultas; a comparação deve sair vazia | conferência disponível |
 | Valor correto fora do SQL | `../scripts/gabarito_numerico.py` | Recalcula os valores em Python | pronto |
 | Métricas, matrizes e intervalos | `saida/resultados.md`, `saida/*.png` | Precisão, revocação, F1, exemplos e IC95% | depois da execução |
 | Registro por pergunta | `saida/registros_por_pergunta.csv` | Resposta de cada configuração a cada pergunta | depois da execução |
+| Análise das falhas (seção 5.10.6) | `analise_falhas.py`, `saida/analise_falhas.md` | Levantamentos exploratórios feitos depois da execução, sem alterar o gabarito: mudanças de decisão entre A e D, sensibilidade à regra de pontuação e às 18 respostas de uma palavra, detector no teste, origem dos dados do detector, palavra “loja”, entidades | pronto |
 | Versões, pesos, sementes e limiares | cabeçalho de `saida/resultados.md` | Identificação da execução | depois da execução |
 | Reprodução | `README.md`, `../REPRODUZIR.md` | Comandos, na ordem | pronto |

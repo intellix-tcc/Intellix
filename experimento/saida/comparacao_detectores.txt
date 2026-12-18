@@ -1,0 +1,6 @@
+desenvolvimento: 437 perguntas, 118 fora do escopo
+
+desenho        precisao  recall     F1  recusa indevida   (só nas 148 externas)
+texto             0.898   0.805  0.849            0.202
+rede              0.866   0.811  0.837            0.278
+texto+rede        0.894   0.838  0.865            0.220
