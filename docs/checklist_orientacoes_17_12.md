@@ -1,6 +1,6 @@
 # Orientações da professora: o que está feito e o que falta
 
-Situação em 18/12/2026. A primeira conferência foi feita em 17/12, à noite. Em 18/12, os pontos que dependiam só de texto ou de arquivo foram corrigidos e conferidos de novo (ver “O que mudou em 18/12”). Cada ponto do PDF “Intellix — Adequação do TC científico” foi conferido contra:
+Situação em 18/12/2026. A primeira conferência foi feita em 17/12, à noite. Em 18/12, os pontos que dependiam só de texto ou de arquivo foram corrigidos e conferidos de novo (ver “O que mudou em 18/12”), e os pull requests #61 e #60 entraram na `experimento-abcd` e na `main`. Cada ponto do PDF “Intellix — Adequação do TC científico” foi conferido contra:
 
 - o Google Doc “TCC entrega final 19/12”, lido depois das edições de 18/12;
 - o repositório `intellix-tcc/Intellix`, nas ramificações `main`, `experimento-abcd` e `experimento-analise-falhas`.
@@ -16,18 +16,21 @@ Legenda:
 
 | Status | Pontos |
 |---|---:|
-| ✅ Atendido | 50 |
-| ⚠️ Em parte | 2 |
+| ✅ Atendido | 52 |
+| ⚠️ Em parte | 0 |
 | ❌ Falta | 1 |
 | ⏳ Entrega | 3 |
 | **Total** | **56** |
 
 ## O que falta, por ordem de prioridade
 
-1. **⚠️ Fazer o merge dos dois pull requests, nesta ordem:**
-   1. [#61](https://github.com/intellix-tcc/Intellix/pull/61), `experimento-analise-falhas` → `experimento-abcd`. Traz `analise_falhas.py`, a saída dos detectores e o `ruff.toml`.
-   2. [#60](https://github.com/intellix-tcc/Intellix/pull/60), `experimento-abcd` → `main`. Leva a pasta `experimento/` e o detector para a ramificação padrão, sem mudar a produção: o detector fica desligado por padrão.
-   - O Apêndice C já aponta para a ramificação `experimento-abcd`. Por isso o #61 é o que importa para a banca. Não apaguem essa ramificação.
+1. **✅ Merge dos pull requests, feito em 18/12:**
+   - [#61](https://github.com/intellix-tcc/Intellix/pull/61) entrou na `experimento-abcd`;
+   - [#60](https://github.com/intellix-tcc/Intellix/pull/60) entrou na `main`;
+   - a CI da `main` passou depois do merge;
+   - as duas ramificações têm o mesmo conteúdo, com a pasta `experimento/`, o detector, `analise_falhas.py` e a saída dos detectores;
+   - o detector fica desligado por padrão, então a produção não muda;
+   - não apaguem a `experimento-abcd`, porque o Apêndice C aponta para ela.
 2. **⚠️ Revisão humana da 5.10.6 e das frases novas.** A declaração de IA diz que o texto “foi revisado e ajustado pelos autores”. Isso precisa ser verdade antes do envio.
 3. **❌ Formatação final, no Google Docs:**
    - atualizar o sumário (clicar no sumário e em “Atualizar”);
@@ -167,7 +170,7 @@ No repositório, na ramificação `experimento-analise-falhas`:
   - Onde: 4.13.5.
   - Arquivo: `experimento/saida/resultados.md`, com pesos 1.2.1 e seu SHA-256, detector com SHA-256 e corte de 0,5, limiar de 0,70, semente 42, Python 3.12, PyTorch 2.4.1 e PostgreSQL 16.
   - Por quê: está tudo registrado.
-  - Atenção: hoje só na `experimento-abcd`, que é a ramificação citada no Apêndice C. Na `main`, depois do merge do #60.
+  - Está na `experimento-abcd`, citada no Apêndice C, e na `main`.
 - ✅ **2.2d. Rodada assistida separada, com o número de interações.**
   - Onde: último parágrafo da 5.10.5.
   - Por quê: A fez 12 pedidos de confirmação e D fez 9, com uma interação cada. Os resultados aparecem à parte das Tabelas 17 e 18.
@@ -243,13 +246,13 @@ No repositório, na ramificação `experimento-analise-falhas`:
   - O que está lá: a resposta à pergunta, os objetivos e os limites. Desde 18/12, há também um parágrafo sobre a meta e a validação em campo, logo antes do parágrafo das limitações:
     > Quanto à meta de desempenho, os 80% de acerto funcional foram definidos para o repertório de cem perguntas usado nas correções e foram atingidos nesse repertório (88%), mas esse valor não mede a generalização. Nas perguntas inéditas do experimento, a medida mais próxima, o acerto global das decisões, foi de 47,6% na configuração A e de 55,3% na D. O trabalho não incluiu validação com usuários, e as conclusões valem para a avaliação técnica aqui descrita.
   - Os números conferem com `resultados.md` (99/208 e 115/208) e com a Tabela 8.
-- ⚠️ **5e. Apêndices e evidências suficientes para reproduzir os indicadores, com as condições de conferência se houver restrição.**
+- ✅ **5e. Apêndices e evidências suficientes para reproduzir os indicadores, com as condições de conferência se houver restrição.**
   - Onde: Apêndices C e E e a pasta `experimento/` do repositório.
   - O que está pronto:
     - o conteúdo existe: versões, scripts, registros por pergunta, gabarito, saídas e `EVIDENCIAS.md`;
     - a restrição (arquivo com e-mails) está documentada no Apêndice C, com pasta restrita para a banca.
   - Desde 18/12, o Apêndice C aponta para `https://github.com/intellix-tcc/Intellix/tree/experimento-abcd`, que tem a pasta `experimento/` e o detector. A saída da comparação dos detectores foi gerada.
-  - Por que ainda está em parte: `analise_falhas.py` e `comparacao_detectores.txt` só chegam à `experimento-abcd` com o merge do [#61](https://github.com/intellix-tcc/Intellix/pull/61). Depois desse merge, o ponto fica ✅.
+  - Desde o merge de 18/12, `analise_falhas.py` e `comparacao_detectores.txt` estão na `experimento-abcd` e na `main`.
 
 ## 6. Avaliação final (critérios da banca)
 
@@ -267,8 +270,8 @@ No repositório, na ramificação `experimento-analise-falhas`:
   - Por quê: ver 2.1j e 2.1k.
 - ✅ **6f. Comparação experimental.**
   - Por quê: ver 2.2a e 2.2b.
-- ⚠️ **6g. Reprodutibilidade, com acesso às evidências pela banca.**
-  - Por quê: ver 5e. O endereço do TC já está certo. Falta o merge do #61.
+- ✅ **6g. Reprodutibilidade, com acesso às evidências pela banca.**
+  - Por quê: ver 5e. O endereço do TC está certo, e as evidências estão nele.
 - ✅ **6h. Precisão, revocação e F1.**
   - Por quê: ver 3a a 3d.
 - ✅ **6i. Validação ponta a ponta.**
