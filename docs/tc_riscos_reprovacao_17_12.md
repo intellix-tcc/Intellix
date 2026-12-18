@@ -65,7 +65,7 @@ O que foi conferido e está correto:
 
 Os pull requests já estão abertos. Façam o merge nesta ordem:
 
-1. [#59](https://github.com/intellix-tcc/Intellix/pull/59): este ramo → `experimento-abcd`.
+1. [#61](https://github.com/intellix-tcc/Intellix/pull/61): este ramo → `experimento-abcd`.
 2. [#60](https://github.com/intellix-tcc/Intellix/pull/60): `experimento-abcd` → `main`.
 
 Nada foi enviado diretamente para a `main`.

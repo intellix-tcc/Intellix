@@ -25,9 +25,9 @@ Legenda:
 ## O que falta, por ordem de prioridade
 
 1. **⚠️ Fazer o merge dos dois pull requests, nesta ordem:**
-   1. [#59](https://github.com/intellix-tcc/Intellix/pull/59), `experimento-analise-falhas` → `experimento-abcd`. Traz `analise_falhas.py`, a saída dos detectores e o `ruff.toml`.
+   1. [#61](https://github.com/intellix-tcc/Intellix/pull/61), `experimento-analise-falhas` → `experimento-abcd`. Traz `analise_falhas.py`, a saída dos detectores e o `ruff.toml`.
    2. [#60](https://github.com/intellix-tcc/Intellix/pull/60), `experimento-abcd` → `main`. Leva a pasta `experimento/` e o detector para a ramificação padrão, sem mudar a produção: o detector fica desligado por padrão.
-   - O Apêndice C já aponta para a ramificação `experimento-abcd`. Por isso o #59 é o que importa para a banca. Não apaguem essa ramificação.
+   - O Apêndice C já aponta para a ramificação `experimento-abcd`. Por isso o #61 é o que importa para a banca. Não apaguem essa ramificação.
 2. **⚠️ Revisão humana da 5.10.6 e das frases novas.** A declaração de IA diz que o texto “foi revisado e ajustado pelos autores”. Isso precisa ser verdade antes do envio.
 3. **❌ Formatação final, no Google Docs:**
    - atualizar o sumário (clicar no sumário e em “Atualizar”);
@@ -249,7 +249,7 @@ No repositório, na ramificação `experimento-analise-falhas`:
     - o conteúdo existe: versões, scripts, registros por pergunta, gabarito, saídas e `EVIDENCIAS.md`;
     - a restrição (arquivo com e-mails) está documentada no Apêndice C, com pasta restrita para a banca.
   - Desde 18/12, o Apêndice C aponta para `https://github.com/intellix-tcc/Intellix/tree/experimento-abcd`, que tem a pasta `experimento/` e o detector. A saída da comparação dos detectores foi gerada.
-  - Por que ainda está em parte: `analise_falhas.py` e `comparacao_detectores.txt` só chegam à `experimento-abcd` com o merge do [#59](https://github.com/intellix-tcc/Intellix/pull/59). Depois desse merge, o ponto fica ✅.
+  - Por que ainda está em parte: `analise_falhas.py` e `comparacao_detectores.txt` só chegam à `experimento-abcd` com o merge do [#61](https://github.com/intellix-tcc/Intellix/pull/61). Depois desse merge, o ponto fica ✅.
 
 ## 6. Avaliação final (critérios da banca)
 
@@ -268,7 +268,7 @@ No repositório, na ramificação `experimento-analise-falhas`:
 - ✅ **6f. Comparação experimental.**
   - Por quê: ver 2.2a e 2.2b.
 - ⚠️ **6g. Reprodutibilidade, com acesso às evidências pela banca.**
-  - Por quê: ver 5e. O endereço do TC já está certo. Falta o merge do #59.
+  - Por quê: ver 5e. O endereço do TC já está certo. Falta o merge do #61.
 - ✅ **6h. Precisão, revocação e F1.**
   - Por quê: ver 3a a 3d.
 - ✅ **6i. Validação ponta a ponta.**
