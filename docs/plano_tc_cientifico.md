@@ -1,5 +1,22 @@
 # Plano do TC científico: Intellix como objeto de estudo experimental
 
+> **Nota de 19/12/2026: registro de desvios.** Este plano foi escrito em 16/12/2026, a partir das 11h, como proposta de trabalho, e não foi atualizado depois. O formulário já tinha sido publicado em 15/12, com outro desenho (`experimento/criar_formulario_intellix.gs`), e o protocolo executado é o da seção 4.13 do TC, implementado na pasta `experimento/`. O `docs/experimento/preregistro.md` e as tags previstas aqui não foram criados: a análise e o critério de decisão ficaram gravados no próprio código, antes da execução.
+>
+> | Ponto | Plano | Executado | Onde conferir |
+> |---|---|---|---|
+> | Formulário | Sem e-mail, até 4 perguntas livres e termo de respostas anônimas | E-mail obrigatório, para agrupar as perguntas por autor; até 5 perguntas livres e 3 blocos de situações, até 10 textos por pessoa; TCLE do Apêndice F do TC | `experimento/criar_formulario_intellix.gs` |
+> | Amostra | 40 respondentes, com piso de 25 | 24 participantes e 212 textos. O TC (seção 4.13.1) registra o planejamento de 30 participantes e 300 perguntas e o encerramento da coleta em 16/12, pelo prazo | `experimento/saida/preparacao.md` |
+> | Exclusões | Excluir textos que não são pergunta (ex.: "ok") e duplicatas do mesmo autor; manter as coincidências com treino e desenvolvimento para uma análise de sensibilidade | Mantidas as 18 respostas de uma palavra e as repetições; excluídas as 4 perguntas que coincidiam com o treino ou o desenvolvimento | `experimento/dados/excluidas.jsonl`; `experimento/saida/auditoria_coincidencias.md` |
+> | Filtro de palavras do domínio | Na configuração C (decisão D7) | Igual nas quatro configurações, como parte da referência | `experimento/README.md`; seção 4.13.3 do TC |
+> | Análise principal | D − A no F1 macro só na amostra de cobertura, com semente 20261218 | D − A no F1 macro nas 208 perguntas, com semente 42, já gravado em `experimento/avaliar_abcd.py` em 16/12 (commit `a991ccd`), antes da rotulação | `experimento/saida/resultados.md` |
+> | Critério de decisão | Sustentada, refutada ou inconclusiva | Os mesmos três desfechos, gravados com o congelamento do teste (commit `30c0c24`, 17/12, 18h34), antes da execução (18h36) | `experimento/gerar_textos_tc.py`, função `veredito` |
+> | Análises secundárias | McNemar com correção de Holm, correlação entre perguntas do mesmo autor e sensibilidades sem as situações marcadas e só com as perguntas de concordância antes do consenso | Não foram feitas. As análises feitas depois da execução estão em `experimento/saida/analise_falhas.md` | — |
+> | Rodada assistida | Usuário simulado e conferência humana de 10 casos na interface | Só o usuário simulado | `experimento/saida/resultados.md` |
+> | Valor de referência | Programa em Python e conferência manual de 20% das perguntas em planilha | Só o programa em Python, sem SQL; o período foi resolvido pelas avaliadoras no gabarito | `scripts/gabarito_numerico.py` |
+> | Meta de 80% (decisão D5) | Redefinida para o acerto global na amostra natural | Mantida só para a bateria de regressão (Quadro 12 do TC) | — |
+>
+> A análise principal prevista aqui foi refeita depois da execução, com a semente do plano: na amostra de cobertura, D − A no F1 macro é de −0,069 (IC95% de −0,187 a 0,048), e o intervalo também inclui o zero. O cálculo está na seção 14 de `experimento/saida/analise_falhas.md`.
+
 - **Elaborado em:** 16/12/2026, 11h (Brasília), no branch `experimento-analise-falhas`.
 - **Fonte de verdade:** *Transcrição integral: orientações para adequação do TC científico (Intellix)*, PDF de 6 páginas. Quando este plano diz "PDF §x", refere-se à seção desse documento.
 - **Natureza:** só planejamento. Nada de código, experimento ou texto do TC foi alterado.

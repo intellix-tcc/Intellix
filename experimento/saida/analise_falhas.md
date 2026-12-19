@@ -238,3 +238,47 @@ Detector sozinho: marcou 34/52 (65,4%) dos fora do escopo e 39/156 (25,0%) dos d
 Revocação da classe fora do escopo: A 16/34 (47,1%), D 29/34 (85,3%). Pedidos fora do escopo atribuídos a uma intenção em A: 18/34 (52,9%).
 Detector sozinho: marcou 24/34 (70,6%) dos fora do escopo e 39/156 (25,0%) dos demais; precisão 0,381, revocação 0,706, F1 0,495. Proporção de fora do escopo: 0,179 aqui e 0,689 nas 148 externas; com as mesmas taxas, a precisão na proporção das 148 seria 0,862.
 
+## 14. Complementos feitos depois da execução
+
+Cálculos sobre os mesmos registros, sem alterar o gabarito, as configurações nem o critério da hipótese.
+
+### Reamostragens com ganho da configuração D
+
+Mesmo bootstrap pareado por autor da Tabela 13 (10.000 repetições, semente 42), nas 208 perguntas de 24 autores. D − A no F1 macro: -0,066 (IC95% de -0,146 a +0,014). Em 486 das 10.000 reamostragens (4,9%), o F1 macro de D ficou acima do de A.
+
+### Análise prevista no plano de 16/12/2026
+
+O plano (`docs/plano_tc_cientifico.md`, §4.13) previa como análise principal a diferença D − A no F1 macro só na amostra de cobertura planejada, com bootstrap por autor e semente 20261218, e a mesma diferença na amostra natural como análise secundária. A execução usou as 208 perguntas (seção 4.13.5 do TC). Os dois cálculos do plano, com a semente do plano:
+
+| Amostra | Perguntas | Autores | D − A | IC95% | Reamostragens com ganho de D |
+|---|---:|---:|---:|---:|---:|
+| cobertura planejada | 110 | 24 | -0,069 | -0,187 a +0,048 | 11,3% |
+| natural | 98 | 24 | -0,035 | -0,113 a +0,104 | 38,7% |
+
+Nos dois casos, o intervalo inclui o zero, como na análise das 208 perguntas.
+
+### Precisão macro quando uma classe não recebe previsão
+
+| Config. | Classes sem previsão | Precisão macro sem essas classes | Precisão macro contando-as como zero |
+|---|---|---:|---:|
+| A | — | 0,693 | 0,693 |
+| B | — | 0,685 | 0,685 |
+| C | variacao_periodo | 0,805 | 0,743 |
+| D | variacao_periodo | 0,797 | 0,736 |
+
+A precisão macro de `resultados.md` é a média das classes com previsão (terceira coluna). O F1 macro não muda: a classe sem previsão entra com F1 zero.
+
+### Repetições dentro do teste
+
+A auditoria (`auditoria_coincidencias.md`) conta 20 repetições entre as 212 perguntas, pelo mesmo critério (sem acento, maiúscula e pontuação). Entre as 208 perguntas avaliadas, há 19; a outra saiu com as coincidências com o treino ou o desenvolvimento (`dados/excluidas.jsonl`).
+
+| Texto (normalizado) | Ocorrências | Entre as avaliadas | Autores |
+|---|---:|---:|---|
+| nao | 8 | 8 | P07, P11, P15 |
+| certo | 5 | 5 | P15 |
+| sim | 5 | 5 | P07, P11 |
+| qual produto mais vendido | 3 | 3 | P09, P14, P19 |
+| qual a forma de pagamento mais utilizada | 2 | 0 | P02, P05 |
+| qual canal mais vende | 2 | 2 | P02, P19 |
+| quanto faturei em 2025 e em 2026 | 2 | 2 | P01, P18 |
+
