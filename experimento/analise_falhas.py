@@ -72,6 +72,17 @@ def n3(x):
     return f"{x:+.3f}".replace(".", ",") if x < 0 or x > 0 else "0,000"
 
 
+def por_cento(k, total=10000):
+    return f"{100 * k / total:.1f}%".replace(".", ",")
+
+
+def f1_macro(m):
+    """F1 macro nas 13 classes, como em avaliar_abcd.f1_macro: classe sem exemplo nem previsão fica de fora."""
+    tp, real, prev = np.diagonal(m, axis1=-2, axis2=-1), m.sum(-1), m.sum(-2)
+    with np.errstate(all="ignore"):
+        return np.nanmean(2 * tp / (real + prev), axis=-1)
+
+
 def main():
     gab = {q["id"]: q for q in map(json.loads, open(AQUI / "dados" / "gabarito.jsonl", encoding="utf-8"))}
     R = defaultdict(dict)
@@ -407,6 +418,77 @@ def main():
 
     L += ["### Todas as 208 perguntas (conferência)", ""] + medidas(list(gab))
     L += [f"### Sem as {len(uma)} respostas de uma palavra", ""] + medidas([i for i in gab if i not in uma])
+
+    # 14. Complementos: ganho de D, análise do plano, precisão macro e repetições --
+    def dif_f1(ids, semente):
+        """D − A no F1 macro com bootstrap pareado por autor (10.000 repetições), como em avaliar_abcd.comparar."""
+        auts = sorted({gab[i]["autor"] for i in ids})
+        ix, ic = {a: k for k, a in enumerate(auts)}, {c: k for k, c in enumerate(classes)}
+        m = {c: np.zeros((len(auts), 13, 13)) for c in "AD"}
+        for c in "AD":
+            for i in ids:
+                if gab[i]["classe"] in ic:
+                    m[c][ix[gab[i]["autor"]], ic[gab[i]["classe"]], ic[R[c][i]["classe_prevista"]]] += 1
+        w = np.random.default_rng(semente).multinomial(
+            len(auts), np.full(len(auts), 1 / len(auts)), size=10000).astype(float)
+        d = f1_macro(np.tensordot(w, m["D"], axes=(1, 0))) - f1_macro(np.tensordot(w, m["A"], axes=(1, 0)))
+        lo, hi = np.nanpercentile(d, [2.5, 97.5])
+        return (len(ids), len(auts), float(f1_macro(m["D"].sum(0)) - f1_macro(m["A"].sum(0))),
+                lo, hi, int((d > 0).sum()))
+
+    n, na, dif, lo, hi, ganho_d = dif_f1(list(gab), 42)
+    L += ["## 14. Complementos feitos depois da execução", "",
+          "Cálculos sobre os mesmos registros, sem alterar o gabarito, as configurações nem o critério da hipótese.", "",
+          "### Reamostragens com ganho da configuração D", "",
+          (f"Mesmo bootstrap pareado por autor da Tabela 13 (10.000 repetições, semente 42), nas {n} perguntas de {na} autores. "
+           f"D − A no F1 macro: {n3(dif)} (IC95% de {n3(lo)} a {n3(hi)}). "
+           f"Em {ganho_d} das 10.000 reamostragens ({por_cento(ganho_d)}), o F1 macro de D ficou acima do de A."), ""]
+
+    L += ["### Análise prevista no plano de 16/12/2026", "",
+          ("O plano (`docs/plano_tc_cientifico.md`, §4.13) previa como análise principal a diferença D − A no F1 macro "
+           "só na amostra de cobertura planejada, com bootstrap por autor e semente 20261218, e a mesma diferença na "
+           "amostra natural como análise secundária. A execução usou as 208 perguntas (seção 4.13.5 do TC). "
+           "Os dois cálculos do plano, com a semente do plano:"), "",
+          "| Amostra | Perguntas | Autores | D − A | IC95% | Reamostragens com ganho de D |",
+          "|---|---:|---:|---:|---:|---:|"]
+    for nome in ("cobertura planejada", "natural"):
+        n, na, dif, lo, hi, ganho_d = dif_f1([i for i in gab if R["A"][i]["amostra"] == nome], 20261218)
+        L.append(f"| {nome} | {n} | {na} | {n3(dif)} | {n3(lo)} a {n3(hi)} | {por_cento(ganho_d)} |")
+    L += ["", "Nos dois casos, o intervalo inclui o zero, como na análise das 208 perguntas.", ""]
+
+    L += ["### Precisão macro quando uma classe não recebe previsão", "",
+          "| Config. | Classes sem previsão | Precisão macro sem essas classes | Precisão macro contando-as como zero |",
+          "|---|---|---:|---:|"]
+    for c in "ABCD":
+        m = np.zeros((13, 13))
+        for i, q in gab.items():
+            if q["classe"] in classes:
+                m[classes.index(q["classe"]), classes.index(R[c][i]["classe_prevista"])] += 1
+        prev_c = m.sum(0)
+        with np.errstate(all="ignore"):
+            p = np.diagonal(m) / prev_c
+        sem = [classes[k] for k in range(13) if prev_c[k] == 0]
+        L.append(f"| {c} | {', '.join(sem) or '—'} | {d3(float(np.nanmean(p)))} | {d3(float(np.nan_to_num(p).mean()))} |")
+    L += ["", ("A precisão macro de `resultados.md` é a média das classes com previsão (terceira coluna). "
+               "O F1 macro não muda: a classe sem previsão entra com F1 zero."), ""]
+
+    with open(AQUI / "dados" / "perguntas.jsonl", encoding="utf-8") as f:
+        teste = [json.loads(x) for x in f]
+    grupos = defaultdict(list)
+    for q in teste:
+        grupos[chave(q["pergunta"])].append(q)
+    rep = {k: v for k, v in grupos.items() if len(v) > 1}
+    fica = {k: sum(q["id"] in gab for q in v) for k, v in rep.items()}
+    total, ficam = sum(len(v) - 1 for v in rep.values()), sum(max(k - 1, 0) for k in fica.values())
+    sairam = "a outra saiu" if total - ficam == 1 else f"as outras {total - ficam} saíram"
+    L += ["### Repetições dentro do teste", "",
+          (f"A auditoria (`auditoria_coincidencias.md`) conta {total} repetições entre as {len(teste)} perguntas, "
+           f"pelo mesmo critério (sem acento, maiúscula e pontuação). Entre as {len(gab)} perguntas avaliadas, há "
+           f"{ficam}; {sairam} com as coincidências com o treino ou o desenvolvimento (`dados/excluidas.jsonl`)."), "",
+          "| Texto (normalizado) | Ocorrências | Entre as avaliadas | Autores |", "|---|---:|---:|---|"]
+    for k, v in sorted(rep.items(), key=lambda x: (-len(x[1]), x[0])):
+        L.append(f"| {k} | {len(v)} | {fica[k]} | {', '.join(sorted({q['autor'] for q in v}))} |")
+    L.append("")
 
     saida = AQUI / "saida" / "analise_falhas.md"
     saida.write_text("\n".join(L) + "\n", encoding="utf-8")

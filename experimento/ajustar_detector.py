@@ -1,8 +1,9 @@
 """Ajusta o detector de fora do escopo e grava backend/app/nlu/detector_escopo.json.
 
-Ordem do protocolo: rodar DEPOIS de congelar o teste final. O programa só lê
-dados de desenvolvimento (dados_dev.py) e é determinístico: rodar de novo com
-os mesmos dados grava os mesmos pesos.
+No experimento, os pesos foram gravados em 16/12/2026, antes da rotulação e do
+congelamento do teste (17/12/2026). O programa só lê dados de desenvolvimento
+(dados_dev.py) e é determinístico: rodar de novo, antes ou depois do
+congelamento, grava os mesmos pesos.
 """
 import sys
 from pathlib import Path
